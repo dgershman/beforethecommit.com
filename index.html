@@ -3,6 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-696K938QK8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-696K938QK8');
+  </script>
   <title>Before The Commit</title>
   <meta name="description" content="Before The Commit — the show about what happens before the code ships.">
   <link rel="canonical" href="https://beforethecommit.com/">
@@ -18,24 +26,120 @@
   <meta name="twitter:description" content="Before The Commit — the show about what happens before the code ships.">
   <style>
     html, body { margin: 0; height: 100%; overflow: hidden; }
+    body {
+      display: flex; flex-direction: column;
+      height: 100vh; height: 100dvh;
+      background: #0d1117;
+    }
+
+    /* Book purchase bar: one fixed-height row. On narrow screens it scrolls
+       sideways instead of wrapping, so the iframe below keeps a stable height. */
+    .books {
+      flex: none;
+      display: flex; align-items: center; gap: 20px;
+      padding: 8px 16px;
+      background: #0d1117; color: #e6edf3;
+      border-bottom: 1px solid #30363d;
+      font: 13px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
+      white-space: nowrap;
+      overflow-x: auto; overflow-y: hidden;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .books::-webkit-scrollbar { display: none; }
+    .books-label {
+      color: #8b949e; font-size: 11px; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase;
+    }
+    .book { display: flex; align-items: center; gap: 8px; }
+    .book-title { font-weight: 600; }
+    .book-subtitle { color: #8b949e; font-weight: 400; }
+    .book a {
+      display: inline-block;
+      padding: 3px 10px;
+      border: 1px solid #30363d; border-radius: 999px;
+      color: #e6edf3; text-decoration: none;
+      transition: background-color .15s, border-color .15s;
+    }
+    .book a:hover, .book a:focus-visible {
+      background: #f0883e; border-color: #f0883e; color: #0d1117;
+      outline: none;
+    }
+    .divider { width: 1px; align-self: stretch; background: #30363d; }
+
+    @media (max-width: 1180px) { .book-subtitle { display: none; } }
+    @media (max-width: 600px) {
+      .books { gap: 14px; padding: 6px 12px; }
+      .books-label { display: none; }
+    }
+
+    /* Iframe fills whatever height the bar leaves. */
+    .stage { position: relative; flex: 1 1 auto; min-height: 0; }
     /* Fallback sits behind the iframe; visible only if the frame fails to paint. */
     .fallback {
-      position: fixed; inset: 0; z-index: -1;
+      position: absolute; inset: 0; z-index: 0;
       display: flex; align-items: center; justify-content: center;
+      background: #fff;
       font: 16px/1.5 system-ui, sans-serif;
     }
     .fallback a { color: #0969da; text-decoration: none; }
-    iframe { position: relative; border: 0; width: 100%; height: 100%; display: block; }
+    iframe {
+      position: absolute; inset: 0; z-index: 1;
+      border: 0; width: 100%; height: 100%; display: block;
+    }
   </style>
 </head>
 <body>
-  <div class="fallback">
-    <p><a href="https://beforethecommit.riverside.com">Open Before The Commit →</a></p>
-  </div>
-  <iframe
-    src="https://beforethecommit.riverside.com"
-    title="Before The Commit"
-    allow="autoplay; fullscreen; clipboard-write; encrypted-media"
-    allowfullscreen></iframe>
+  <nav class="books" aria-label="Books">
+    <span class="books-label">Books</span>
+    <div class="book">
+      <span class="book-title">Before The Commit<span class="book-subtitle">: Securing AI in the Age of Autonomous Code</span></span>
+      <a href="https://www.amazon.com/dp/B0G7J6BN6V" target="_blank" rel="noopener noreferrer"
+         data-book="Before The Commit" data-format="Paperback" data-retailer="Amazon">Paperback</a>
+      <a href="https://www.amazon.com/dp/B0G62XX5K5" target="_blank" rel="noopener noreferrer"
+         data-book="Before The Commit" data-format="Kindle" data-retailer="Amazon">Kindle</a>
+      <a href="https://www.amazon.com/dp/B0GL521989" target="_blank" rel="noopener noreferrer"
+         data-book="Before The Commit" data-format="Audiobook" data-retailer="Amazon">Audiobook</a>
+      <a href="https://bookshop.org/p/books/before-the-commit-securing-ai-in-the-age-of-autonomous-code-a-practical-guide-to-modsecops-danny-gershman/18db9dbec902f430" target="_blank" rel="noopener noreferrer"
+         data-book="Before The Commit" data-format="Paperback" data-retailer="Bookshop.org">Bookshop.org</a>
+    </div>
+    <span class="divider" aria-hidden="true"></span>
+    <div class="book">
+      <span class="book-title">Notable Past</span>
+      <a href="https://www.amazon.com/dp/B0G2SQKDV7" target="_blank" rel="noopener noreferrer"
+         data-book="Notable Past" data-format="Paperback" data-retailer="Amazon">Paperback</a>
+      <a href="https://www.amazon.com/dp/B0G2NP7F4B" target="_blank" rel="noopener noreferrer"
+         data-book="Notable Past" data-format="Kindle" data-retailer="Amazon">Kindle</a>
+    </div>
+  </nav>
+
+  <main class="stage">
+    <div class="fallback">
+      <p><a href="https://beforethecommit.riverside.com">Open Before The Commit →</a></p>
+    </div>
+    <iframe
+      src="https://beforethecommit.riverside.com"
+      title="Before The Commit"
+      allow="autoplay; fullscreen; clipboard-write; encrypted-media"
+      allowfullscreen></iframe>
+  </main>
+
+  <script>
+    // GA4: record every book purchase link click (left click, or middle click to open a tab).
+    function trackBookClick(e) {
+      if (e.type === 'auxclick' && e.button !== 1) return;
+      var link = e.target.closest('a[data-book]');
+      if (!link) return;
+      gtag('event', 'book_link_click', {
+        book_title: link.dataset.book,
+        book_format: link.dataset.format,
+        retailer: link.dataset.retailer,
+        link_url: link.href
+      });
+    }
+    var bar = document.querySelector('.books');
+    bar.addEventListener('click', trackBookClick);
+    bar.addEventListener('auxclick', trackBookClick);
+  </script>
 </body>
 </html>
