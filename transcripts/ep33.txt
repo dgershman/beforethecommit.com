@@ -1,0 +1,734 @@
+speaker-0 (00:44.75)
+Welcome everybody to Before the Commit, Episode 33. This week we'll be talking about goal and loop, or just loops in general, which is a really interesting concept that's getting a lot of buzz for the last few weeks. Also, Amazon just announced they've throwing a billion dollars into a new division called FDE forward to plate engineering, not a new thing, but new for them.
+
+
+Also, companies are not sure how to govern AI usage. we'll have an interesting conversation about that. With me as usual I have my friend Dustin Hillgartner. Hey Dustin, how's it going?
+
+
+speaker-1 (01:28.066)
+Mm-hmm.
+
+
+speaker-0 (01:31.978)
+So yeah, before we get into the tool of the week, so
+
+
+So Amazon is basically taking the page from a bunch of the AI companies. I mean, you know, I know you've mentioned it before, AWS is really not doing very much. I mean, they've integrated like AI into Amazon.com. You know, they host models on AWS. I'm sure they have a lot of tools, you know, but they're not in the model game. They're not a model provider.
+
+
+They might have like a foundational model. I'm not sure about that. They might have one that they're working on internally. So I'm not 100% sure about that. But they're certainly not like you know, you don't they're not like an open AI or Google or you know, SpaceX. But earlier this year, OpenAI and Anthropic announced their own FDE teams, you know, like similar to SRE FDE forward deploy engineer.
+
+
+And obviously Palantir's been doing this for, you know, a long time. And so yeah, I mean I think the general premise is like they know that people are even even the model providers know that this stuff is really new, people are not sure how to integrate it, and there's a lot of value in it's a utility. It's like, you know, you're teaching somebody how to use electricity for the first time.
+
+
+You need to teach people like, you can build lamps and you can build, you know, dishwashers and washing machines or microwaves. And these things will consume the electricity and then we'll make money that way. so for deployed engineering's premise is like you really need to like kind of like usher people into an era or usher people into its usage and integrate them into it, and then sort of like, you know, you're kind of
+
+
+speaker-0 (03:40.95)
+I mean it's a little bit like dealing drugs, I guess you could say. You're getting them on the hook, you know, you're getting them hooked into your product, with the end goal of you, you know, you're making money on the pro serves, but you're also making money on, you know, token consumption, if you will.
+
+
+speaker-1 (03:59.01)
+Yeah, I mean I have a little I have a couple of thoughts about the Amazons and the Metas and the Googles and and categories I feel like they're falling into. But as far as forward deployed engineers go,
+
+
+You know, I think I think some of it is like getting people, you know, kind of like your your analogy, it's getting them enticed and getting them sort of hooked on it. But I think a lot another aspect of it is is that you have to go through like a hyper ex education loop because everything's moving so quickly that like you don't have time to like educate the market over time with like a marketing strategy. and
+
+
+to go through like the normal cycle of like trying to introduce a new technology and get people comfortable around it. Like you have to move at a breakneck speed. So I think the forward deployed engineers is kind of like, okay, I get there's an Overton window. I get there's, you know, maybe no one internal in your organization who's ready for this stuff yet. But we can put people on the ground and then you can learn through watching those people. You can
+
+
+have things rub off on your team. and I think that's probably like if I were to think about it from a perspective of like me purchasing that, that would be my thought process as a leader. Like if I were a CTO, I'd be less interested in the idea of like, wow, there's a team that's going to implement it for me. It saves me some engineering cycles. Or
+
+
+You know, I wouldn't think of it as a traditional contracting arrangement where I'm getting some extra heads. I would think of it as like a way of injecting knowledge about how to operate in these areas to my organization where it doesn't exist. It's like getting teachers, you know, it's almost like you know, like agile coaching. You're you're getting those folks to come in and and kind of in inject a new culture.
+
+
+speaker-1 (06:03.916)
+And that kind of leads into what I was thinking before about the two categories of companies. Like I think, you know, you can see Google starting to fall behind. Meta, of course, has had a sort of struggle with it. Amazon seems like they fell behind. I mean, obviously they have a cloud computing angle and everything like that, but what do all these companies have in common versus the companies that are forging ahead at breakneck speeds?
+
+
+Is whether the company was started in the era AI era or before. And I think what that means is that you can't just throw money at this problem. Like you have to turn all your thousands of employees into this like completely new paradigm shift. And the reality is some of those p employees are going to be resistant and not come along. and then, you know, even if they ultimately would come along, like
+
+
+These big organizations act as like, you know, if they don't have a strong leader really pushing everyone, like someone who's gonna kick down the door and say, No, no, no, we're doing this, then like the organization is really slow to move because there's like layers and layers and layers of meetings and people doing, you know, fear, uncertainty, and doubt by asking questions. And what about this? And what about this edge case or this client? How are we gonna support this? And what about this legacy system?
+
+
+And you get like mired in like you know, leadership, you know, if they're not completely on board and and have the confidence to know where they're going, they're going to be mired by all those questions and it's gonna slow you down. So I think a lot of these organizations, like Google is a good example. It's almost like every step forward they take in the AI direction comes at the expense of like existing business. And you know, I imagine at the very least,
+
+
+Their existing business is a distraction, where these other companies who have started in the AI era, they built their whole org chart from the beginning with the idea that we don't know where we're going, we're going to evolve, we're going to quickly iterate. and they don't have the legacy business as a distraction. They can keep laser focused on on the the problem at hand. And I think that's why Meta and Google, you'd think Google would be, you know, if you were on like
+
+
+speaker-1 (08:28.374)
+a betting market, you would have put all your money on Google because they've been working on this for over a generation. So but the reality is is that the company it takes to be able to operate in this new world is like a complete table. You have to wipe the table almost. And you know it's it's difficult to do that.
+
+
+speaker-0 (08:51.276)
+Let's let's talk about the well I'm curious the s the the market signal around these models are amazing, right? We're you know, whatever. I mean, businesses aside, they're amazing, right? by the way, Amazon has Nova, it's their own multi they have their own model. you never heard of it probably until now. but
+
+
+speaker-1 (09:17.054)
+When was in when I was in school, Nova was like when you needed extra help and they put you in the Nova classes when I was a kid in my
+
+
+speaker-0 (09:24.242)
+That was like a T V show on PBS. yeah, Nova. Anyway, but just the the the idea that you need engineers like out in front, like kinda you know, slinging this, like kinda like crack, you know? It's in a way you're like out on the street trying to sell your product. Like for Amazon, like
+
+
+Or any company. I mean, at the end of the day, like you're making money on both sides. You're making money on pro serves, you're making money on on consumption, because you're gonna be getting people to use your infrastructure, whether it's tokens or or whatever, servers, and you're paying for the pro serves. So, you know, it's almost like a glorified sales engineer, you know, in a in a new sense, but like a forward-deployed engineer seems like
+
+
+the new sales engineer. I'm not only going to and maybe sales engineer's not the right word, maybe it's not an apples to apples, but yeah, I'm just you know, just it's an interesting
+
+
+speaker-1 (10:32.942)
+Well you make a good point is one of the things that I've seen startups do very effectively and they have to do it by necessity because they don't have the head count is that
+
+
+You know, in a traditional startup, like you used you'd have to s have someone who's customer facing, and then typically you'd have engineers back, like hopefully heads down, working on things twenty four hours a day, and they don't have enough time to come up for air or go talk to clients, et cetera. But in this new world, an engineer can move a mountain and then they're often, especially in a startup, there's a lot of synergies that come with the engineer actually being the person who talks to the customer, understands the pain, and then can not have to go through a translation layer.
+
+
+You know, people forget that humans are actually horrible at communicating with each other. So like anytime you have something complex and you have to communicate it to somebody else, like nobody's a perfect communicator to begin with, but then you know, you have to truncate like gigs of data in your mind into like kilobytes per second, you know, bites per second.
+
+
+speaker-0 (11:36.384)
+It's like Tom Smikowski from Office Space. I talk to the engineers. I'm good with people.
+
+
+speaker-1 (11:45.432)
+So every one, every one of those layers you have to go through, you're gonna have it's loss. There's loss in that layer. And that loss comes at the expen the expense of like aligning the application you're building with the intent behind it that the customer has and you know, the gap between them being satisfied or not. So a forward deployed engineer is of great value because you are removing translation layers
+
+
+Between, you know, all the product folks and the non technical folks trying to explain in non technical language to an engineer what the customer wants. so I think there's a lot of benefit to that as well. Like get your smartest engineers into the field and they can still beat the productivity they had when they were doing coding 100% of the time by hand, you know? So I think maybe instead of a twenty X engineer, they're a 10X engineer, but
+
+
+That alignment is is of great benefit, you know.
+
+
+speaker-0 (12:47.96)
+Well, I think the difference is is that if if you're like an AWS or you're an anthropic or open AI, there is no product like other than the API, right? Or the models themselves. Like to me, you know, like if you want to dumb down AI, it's another API, right? It's a long polling API. There's tools you wrap around it, a harness, an agent, whatever you want to call it.
+
+
+They're selling they're selling API usage. So to me, the forward deployed engineer's job is to get into an organization and figure out how AI could better improve the business process, right? Whether it be automating things or, you know, helping to do semi automated processes. essentially augmenting the bus your business to automate things further.
+
+
+Right. So I think it's slightly different than traditional professional services where you do have a product and the the sales engineer is trying to wrap the product around their use case, or as you said, like trying to translate requirements back to the product team to get it onto the roadmap, to like, you know, get engineers to like pay attention to it, to somehow translate the initial request from the end the
+
+
+The product person was probably a much simple way to do it, but then the sales engineer interpreted it a certain way. And you know, through the t the tel I don't know if you remember playing the telephone game, right? Essentially that's what it is. So yeah, I it's slightly different because you're really I mean, they're really just selling usage and then taking the usage and building, you know, some kind of automation or applications that help solve your business use cases.
+
+
+speaker-1 (14:44.246)
+Yeah. I I might be minimizing pro serve a little bit, you know, professional services, but at least in my experience, when I worked in businesses that had professional services that they would sell.
+
+
+I kind of nowadays I always think back of it as kind of like
+
+
+speaker-1 (15:08.214)
+You're you're selling shortcuts past your design debt, right? Like you wish your product could do that automatically for them, but it can't. So you fill the gap by putting heads there and charging for a service for them to generate this report or do something like that. So like in this new world, like is there really design debt anymore? Is it it it's harder to set up a professional services team than it is to just build that into your product at this point? So it's like, I wonder if ProServe
+
+
+is really a thing anymore, but I'm probably missing some sort of like really good example of a professional services that doesn't fall into that category.
+
+
+speaker-0 (15:43.136)
+on the I'm see, I'm on the other end of the spectrum. I'm starting to I'm starting to think and feel that everything is pro serve because buying a platform is is mostly not needed. Like what are the things you actually buy are utilities like you buy AI consumption or you buy a database. Like you're not gonna write a database. Like
+
+
+Or you buy like, you know, SSO integration or credit card processing. And you stitch all of these utilities together to solve a unique use case for you. So to me, if the model providers are assembling all of these like teams, they have all they they could build any SaaS system they want. Why are they doing that? Because they can go and build something custom for somebody.
+
+
+and embed them deeper. So to me, I yeah, I think everything is I think the way the new generation of SaaS or whatever it is, utility, like if you're building a utility, like if you're building a database company, like you want to get people, you want to get people to integrate into your utility so that they're embedded in it. It's e it's harder for them to eject out of it. that's to me really where the value is is utilities.
+
+
+Not SAS, not, you know, wrapping your use case around a customer's, you know, like that. If you start trying to charge people for pro serves around your SAS use case, it becomes desirable to just build your own thing, right? Like build your own CRM, build your own chat platform, whatever it might be.
+
+
+speaker-1 (17:32.32)
+Yeah. I go back and forth. I mean, on the one hand, I understand what you're saying about utilities, but I also think that like the critical mass for what you can sell is a lot larger now. I a lot higher rung on the ladder. The first rung is a lot higher. Like it's harder to sell, you know, a small utility nowadays because people can just generate it in a few seconds. so it's almost like you're
+
+
+I'm try I try to figure out like what is where is the stopping ground in sophistication before you've hit the critical mass of what someone will pay for in this new world.
+
+
+speaker-0 (18:10.754)
+Like are you gonna write Postgres?
+
+
+speaker-1 (18:14.242)
+I mean, well, a good example is you said you wouldn't write your own database, but I almost feel like we have written our own database to some
+
+
+speaker-0 (18:20.022)
+I mean like yeah, sure, yeah. Like I mean more of like at a primitive level. Like where it becomes
+
+
+Yeah, I think there's like a chart of complexity. Like building Postgres or building Redis is probably not worth it, right? Or building a message queue, like a an enterprise level. Yeah, go ahead.
+
+
+speaker-1 (18:51.0)
+Sorry, I I think typically like
+
+
+speaker-1 (18:57.26)
+I mean, I think it maybe is just a rearticulation of what we already said that the build versus buy has changed, but it leaks down into utilities too, like
+
+
+speaker-1 (19:08.588)
+Like it may be absolutely bonkers for you to make your own Postgres if you're like selling sneakers and building e-commerce websites. but like I think that there's probably startups out there that before AI would never try to build their own database. They'd be on like a buy search or looking through open source projects for finding somebody who did an academic project of some database that fits their need that they have that other databases don't.
+
+
+But nowadays they might just make it themselves. You know, a good example is like you might be doing some sort of financial company, and there's no database that handles your particular use case at the performance that you need. You know, I'm I it's a contrived example from the past of a company I w I work for. you know, FactSet Research Systems had developed their own database for precisely that reason. so
+
+
+I think what I'm saying is is the is is the bar to do that has become a lot easier, right? so I think people will do it. So I think that you're right, there are utilities that people will buy and I think there's still a market for that. But I think there's also like going to be far more utilities and you're gonna have to be much more niche. Like it's gonna be
+
+
+It's gonna be it's not gonna be like, we're gonna use Postgres. There's gonna be like thousands of different examples of databases in the future because people had some sort of reason to do it and then they open sourced it or they put it out there as a product to try to sell their pieces. Sure. You know? Who knows?
+
+
+speaker-0 (20:48.802)
+Yeah, and I on the flip side, I think more people are into writing software than ever before. So the marketplace, you could argue, is larger than it was for these utilities. So But yeah, I mean I think I think I think there is some kind of there's some kind of formula that every person goes through to decide whether or not it's worth building or buying. And it depends. It really does. It's not
+
+
+I would just say that I think that the idea of the behemoth SaaS company that you're wrapping professional services around and trying to pigeonhole the the the marketplace for those types of things doesn't have the type of mode it used to because you because many companies or organizations can choose to do it and build their own
+
+
+at a at a much smaller price point, and not be bound to like, you know, whatever hourly or fixed rate pricing a professional services team might, which is never gonna fully solve your problem as it wasn't designed for you. It's still gonna be a hack. Like you're basically hiring people to hack their own solution, as you said.
+
+
+speaker-1 (22:08.161)
+Mm-hmm.
+
+
+I wonder if sometimes I think though, I wonder if like the idea that SAS is done is not specific enough. Like I don't think it's all of SAS that's done. There's like a subset of SAS that's done that I don't think has quite been identified yet. and I yeah, for me it feels like if you had an app that tries to be everything for everyone, you're gonna have
+
+
+A lot of trouble because that means that your users are probably using a small subset of your features and the moat isn't as big as what you thought. Whereas if you're a very niche software that's like got incredible market fit with a specific niche, I think it's probably harder to displace you because
+
+
+speaker-1 (22:59.49)
+How much pain are you causing if your application's working great? And, you know, at a root level, people don't want to reinvent the wheel if it's working great. They want to have that responsibility taken off of their shoulders and say, hey, it works, right? Yeah. so I think if your application like threads the needle very well for a very for a niche or or a very well trodden workflow, and it
+
+
+And people have come to rely on it, I think it's probably, you know, unless your pricing was completely out of whack and you were milking people, you might want to lower your pricing.
+
+
+speaker-0 (23:37.71)
+Like there's definitely economies of scale here. You can't just charge people infantile in I think of like this law application called Clio that a lot of attorneys use. And, you know, it helps with doing a lot of the back and forth of gathering evidence and, you know, whatever have you, communication. And, you know, if you have a very large law firm, like and you're paying a premium, I'm not saying that that you know, I'm not picking on that company, but you might at some point decide, hey, you know, like
+
+
+Might as well build our own thing. There's features missing. it's it'll be less expensive. It's worth for us to go and go and build our own thing and deal with the pain of a migration versus like continuing to pay a third party to get something that we're not happy. I think one thing for certain is that there is an impact on the marketplace for for SaaS companies. And what I thought of is like platforms are more valuable and probably have much more, much more of a foothold.
+
+
+Platforms that are not designed necessarily for a specific use case, but are more like utilities are probably are less impacted because, like, for example, like a Stripe, right? It's an API, you know, getting a it's not really a SAS company, it's more of a platform company. And it's much more difficult to go and get accredited. Now that could change.
+
+
+You know, getting PCI DSS and, you know, the infrastructure and the security associated with housing the data and the credit card numbers, most people don't want to have to deal with that, right? They don't want to have to deal with most companies don't want to have to deal with that. So, you know, things like that I think have a much greater chance of surviving in the near term versus companies that are pigeon-holed for a very specific use case.
+
+
+speaker-1 (25:33.462)
+I think
+
+
+speaker-1 (25:37.462)
+You make some good points, but do they have staying power forever because it's just complicated and people don't want to do it? Or is the tail just longer for them because eventually like their complicated thing will be boiled down to modules where other people will do those modules and eventually someone will just trivially put them together. So it's like I think their tail is longer, but they eventually succumb to the same thing. I think the staying power is like proprietary data.
+
+
+Like if you have data that nobody else has, then there's no way for anyone else to set up shop. And then I think the other staying power is what I would call a gentic SaaS, right? Deterministic SaaS, like the idea that like your SaaS critical critical mass is that you went through all the trouble to integrate all these vendors and you have like an integration page that's nine yards long. And like who else is going to integrate with all those APIs? They don't have enough time to do it, so they're just gonna buy what we have.
+
+
+is gone because now you can integrate with all the the writing deterministic code is just the simplest thing ever. So you can just generate that stuff pretty quickly. Now what is emote is agentic SaaS, where your SaaS product is now delivering something amazing and the only way for it to possibly deliver it is it's going through agentic workflows with tool calling and React loops and and you know prompts and and everything like that. Because the long tail to that is that the fine tuning of the prompts
+
+
+And the dialing in of, you know, all the long tail of the meta of an agentic application, you know, dialing in the the prompts, choosing the correct models, you know, the failover of different models, the you know, the self-improving loops, the
+
+
+speaker-1 (27:24.578)
+You know, everything that comes to comes to bear when you're fine-tuning an application that's relying on LLMs to make decisions, that becomes a moat because people can't just generate that overnight because there's learning baked into the the configuration of it, the data of it itself. You can't just you can't just say one shot clawed code and you're gonna have all your prompts dialed in properly to do the tool calls. Your first version of it is gonna have a lot of tool call failures, just like clawed code did.
+
+
+and so you're gonna have to go through that learning experience and that, you know, sort of iterative approach. So like the faster you get on that self-im improving flywheel iteration in a SaaS an agentic SaaS product, the further you gain in a moat. But outside of that, like if your SaaS product is just deterministic code that aggregates a whole bunch of things and builds a workflow, it's basically crud on a database with some great business logic. Like you're
+
+
+You don't have a great mode anymore. Unless
+
+
+speaker-0 (28:26.814)
+I am I am I'm hesitant to project further out than six months because if I told you like a year and a half ago that you would not be writing any more code, you would look you probably wouldn't believe me, or maybe you would, I don't know. But anyway, that's a good transition into the tool of the week. You started talking about agentic loops. I've been seeing a lot of there's, you know, I think it started with like the slash loop command and
+
+
+You know, certainly Ralph Wiggum loops we've talked about back, who knows, twenty or so episodes ago, which is now just like a first class citizen essentially of most of the agentic harnesses, or the coding harnesses rather. but there's a lot of hype around loops. I mean, I saw I've been seeing a lot of things like Andre Carpathy and you know, who's the guy that writes open claw, that works for OpenAI.
+
+
+Basically like their the yeah, they they their whole thing is like they you don't want to sit there in front of a in front of a terminal and be prompting your agents all day. So that's that's where loops come into play. So yeah, curious to hear what you've found. You know, I know that we use loops every day and it's just not in the way that maybe most people think of them.
+
+
+It's more of a concept than a command, but yeah.
+
+
+speaker-1 (29:58.782)
+Yeah, I mean conceptually, I think the topic is much more interesting conceptually than it is specific about the feature of Clog Code because like I said, you know, Codex and others have these features. you know, we're even probably a little bit late to the feature, it's been out for a while.
+
+
+speaker-0 (30:13.154)
+Cursor has it. Yeah.
+
+
+speaker-1 (30:15.704)
+But the concept itself is is really fascinating and really kind of the meta behind it is is pretty awesome. but just for to get everyone up to speed, you know, the slash loop command in Claude essentially allows you to take your session and and set like an interval, a cron job kind of concept to it where you can say run this prompt every 15 minutes or something like that. And you know, it seems kind of basic, but it has a lot of power. You can use it for things like
+
+
+for like QA checks and like a good example is a loop I would use. And we built our own looping system so that can run out of band of a session in Claude code because our sessions are really short lived. We have work trees that are constantly being created and deleted as as they finish tickets. So y you need like kind of a session that is long lived. But regardless
+
+
+you can use it for doing things like maintenance work, like things that you would do on a recurring basis or you would hope to do. You know, it can eliminate alert fatigue. You know, there's so many things that you have to look at on a recurring basis to go see if there's, you know, errors in the logs or you know, any sort of weird patterns in your in your traffic or or CPU usage or memory, et cetera. sometimes you're correlating issues together and looking at multiple sources to try to see what might cause this or what
+
+
+might have happened during that period of time. You're you know, you you'd love to go look through the docs every day and see where your your docs are old, but you maybe only do it once a month. there's a whole bunch of recurring tasks
+
+
+speaker-0 (31:59.712)
+I feel like loops is like the bat it's like not a great word.
+
+
+speaker-1 (32:05.878)
+Yeah, it's I kinda think of it as like
+
+
+Because it's not like a loop in the sense that it's a for loop where it's going through something very deterministic. It's like you're asking something which could be very sophisticated, you're asking. It could be a whole bunch of steps, it could have branching, it could be a whole DAG of things you're asking for, because the agent's gonna go and work on it. So essentially it's kind of like delegating something to an agent to go do on a recurring basis.
+
+
+And that thing could be pretty sophisticated. It could be like go look through all the tickets and find things that are unblocked by other tickets and and change their statuses. Or it could be as sophisticated as go through the logs and find errors and then look in our ticket history and see if you know we filed a bug for that already. you know, it could there it there's an unlimited amount of tasks you can think of that you would love to do and maybe you do occasionally, but you would
+
+
+You know, there's always a lag of when the last time you did it. So it brings all those things into sync and they can be done on a more recurring basis. So it's actually super powerful because
+
+
+You know, once you get your your AI development to a level of th four or five in terms of sophistication and maturity, you're not even looking at code anymore. Things are going into production or you know, they're going into, you know, at least dev and staging very swiftly without many humans looking at it, if any at all. And having that loop of maintenance and monitoring and all kinds of things happening.
+
+
+speaker-1 (33:46.38)
+maybe to the right of the development process, looking at dev servers and things like that helps you find the gaps in what has come out of your factory that wasn't perhaps complete or you know less likely complete nowadays, but more likely it has some sort of edge case or some sort of bug or some sort of thing that it couldn't have d figured out in dev, but now that it's deployed it can figure it out. So it c it helps clean up all those things for you. And once you have a mechanism that takes a P takes an
+
+
+an issue and drives it to PR and to merge, you know, automatically via you know an agentic pipeline, then you use loops to kind of feed new tickets into that machine. And it becomes like a self a self-improving loop where you know you're sort of feeding off of the output of your code and the output of your code running in servers. And
+
+
+And and then you're feeding it back in ingested in in new tickets that then improve those things. So once you have something like that operating, you find yourself in a position where you're where you're finding out that something you delivered had a bug when you're reading about it being fixed. And you know, it was delivered a couple of hours ago. So these loops are pretty cool and they're pretty tight. and then even loops around like smoke testing and integration testing, like
+
+
+It's surprisingly powerful to have like a playwright CLI or some sort of headless browser capability running in clawed code or running in codecs on a recurring basis, maybe every, you know, three times a day or maybe once a day. And it goes through your app and then goes through like a whole bunch of natural language things, like I'm a user, I'm gonna go do this. And it and it really, you know.
+
+
+It runs and you forget about it until one week, you know, you delivered something major and now a whole bunch of tickets come in from like things that you wouldn't have caught unless you opened up the app and went through some tortured use case or some sort of side page that you never go to and you never, you know, add add this or add that like a user would do. So you discover a lot of things that way. And then once again you feed all those things back into the machine and the machine pumps out fixes and pumps out new patches and new updates. So it's
+
+
+speaker-1 (36:07.682)
+You know, a lot of people are caught up on this c sort of waterfall approach that they think if they just get their initial prompts better and their tickets better, that the coding piece will never make a mistake. It'll come out pristine. It'll be like, God blessed it, you know? but that's not the reality. The whole thing is probabilistic. So you want to have like iterative loops. It's almost like you're putting the AI through its own agile approach. And you have to build these agenda these
+
+
+I was gonna try to combine agile and agentic into an an agi agile agentic loop. I wish there was a more you know, I could have just made a catchphrase there. But I think you s I think you understand what I'm saying. Like yeah, you're building a process as opposed to just like a means to an end.
+
+
+speaker-0 (36:57.39)
+It's just like humans. Like you'd have human beings that were writing code and then, you know, you have your static code analysis. The coding agents are not good at necessarily projecting what will happen when the code runs in production, when it's actually using production databases. You could certainly build digital twins and things of that nature, but you would have human beings looking at alerts, looking at logs. It's an eventual consistency. So
+
+
+doing everything doing everything in a in a in a Claude Code prompt or co-work or sorry codex prompt is not going to see those things. You could certainly sleep and do those things, but the point is is that like you want to be able to give it the same abilities that a human being would have to go and investigate these things and like you said, open tickets for them and fix them.
+
+
+speaker-1 (37:51.502)
+Yeah. I mean, the best thing about loops is they can go do tedious work on a recurring basis for you, right? Like we all know that they it can go do tedious work on a ticket. Like you have a ticket, finishes the ticket for you. Great, it did all the tedious work. But like there's a lot of tedious work that you do on a recurring basis and you and you should automate those two with loops. and then you can run them more often than you would. Imagine documentation that was guaranteed to be up to date every day.
+
+
+You know? Yeah. that's
+
+
+speaker-0 (38:24.492)
+Or self improving prompts.
+
+
+speaker-1 (38:27.468)
+Yeah, it's it there's even more advanced things like you're saying, like self improving prompts and things like that.
+
+
+speaker-0 (38:32.888)
+Right. So what it what about gold?
+
+
+speaker-1 (38:37.102)
+So goals are, you know, it could have just been a parameter on the loop, honestly, because it's really no different than a loop, other than the fact that a loop is in cloud code, a loop is interval based, you know, like every fifteen minutes run this or once a day run this. whereas a goal is like a verifiable end state. So that it's like you give it some sort of way that it can
+
+
+verify that it's done. So it has to have some sort of like goal to achieve that's it's able to verify. So you could say, you know,
+
+
+speaker-1 (39:22.05)
+Like work on this until all the unit tests are finished, or or write unit tests until you have a certain percentage of coverage. You know, I don't know if I'd recommend that, but you know, it's it's when you have some sort of way that the agent can look at on each loop and say, Am I done yet? So it could be you have a list of things you want it to do and you say, keep on working on it until it's done. You know, a common use case for it.
+
+
+Which is a little bit dated because I don't actually do things this way anymore. But used to generate plans and markdown files, and it would give you like phase one, phase two, phase three, phase four. And then you would be like, okay, let's build the plan. And it would be like, okay, I'm done. I wor I did the first two phases. And you'd be like, there's five phases, do the next three. So a goal could immediately give you a way of solving that by saying, make sure, you know, complete all of the phases. So now it has a
+
+
+a goal in mind and it will continue working all throughout the night. and I think you can put guardrails on it where like don't do more than like twenty turns or something like that. but overall it'll continue working until it hits one of your criteria for completion.
+
+
+speaker-0 (40:35.094)
+Is it n I mean, is it even necessary? Doesn't it just do that by default? Like it sounds like a Ralph Wiggum loop almost like keep
+
+
+speaker-1 (40:42.392)
+It is exactly a rock it's it's basically anthropics rock voob and lube.
+
+
+speaker-0 (40:48.098)
+I mean I I've I very rarely need to tell like something to complete. I mean I would argue that like you could make a ticket too large and you should probably decompose it. Yeah. And that's probably a a a like a smell, if you will. Like an anti pattern is like you need to use goal.
+
+
+speaker-1 (41:13.762)
+You know, the where the place where I could see goal being useful is
+
+
+speaker-0 (41:18.348)
+Penetration testing. Do not stop until you until you get
+
+
+speaker-1 (41:23.896)
+Do not stop until our adversary has been defeated. Yes. yeah, you know, other than the fact that you're down before you hack the planet.
+
+
+speaker-0 (41:33.447)
+You reach a hundred percent of your token. Or you reach a hundred percent of your token limit and
+
+
+speaker-1 (41:39.854)
+Don't stop until we've compromised a hundred percent of the computers on the internet.
+
+
+speaker-0 (41:46.793)
+Use all my tokens.
+
+
+speaker-1 (41:48.619)
+Yeah.
+
+
+But I think it's it's probably useful for I could see myself using it for greenfield projects where you're at like you you're at like empty repo and you're in the idea of like I want to lay out the MVP and it gives you like the five phases, but you can't paralyze them you can't have them run in parallel yet because your project's so new, so everything builds upon the last one because you're setting it a ri So then a goal is awesome because otherwise Claude will be like
+
+
+I finished th a third of it. Do you want me to continue? It's like, duh. So I could see it being useful there. But I can't I I honestly and it's you know, hopefully people out there can probably point out some things I'm missing, but I don't see myself using goals out outside of that thing. Like once you're once you're running at full speed with a project that's that people are using,
+
+
+There's very few like waterfall type things that you run into where you have some sort of elaborate plan that's gonna take a long time. A lot of what you're doing is like incremental things or, you know, maybe a major refactor, but it's it's not like you know, it's not something that happens often, I would say, that I that I would reach out for the goal and say, Let's do it.
+
+
+speaker-0 (43:09.548)
+My favorite one is when it says this is gonna take two to three weeks.
+
+
+speaker-1 (43:13.218)
+Yeah. It always g you never ask for the estimate. Like someone in Anthropic was just like, We gotta put an estimate in there even when people don't want it. And then it has to be estimated as if a squirrel was doing it. 'cause it it's always like it plans out it plans out my ticket. It's like it I broke it down into three phases. It'll take two weeks for this phase, three weeks for that phase, and then I'll be like, Let's do it all in one PR and then like thirty minutes later it's like done.
+
+
+So it's not good estimates.
+
+
+speaker-0 (43:50.242)
+So yeah, speaking of token usage, this article in the Wall Street Journal today about how companies are using this same sort of FinOps approach that they had with cloud to manage the usage of of AI spend, if you will. And
+
+
+Yeah, people are not I think people are surprised how much it's costing because you know, it's not the same as I mean, maybe it is the same, but it's not just humans prompting, it's also agents prompting and more sophisticated models. Costs are continuing to grow exponentially.
+
+
+Yeah,
+
+
+speaker-1 (44:46.07)
+I tell people don't be in a rush to get on the enterprise pricing if you can stay at some of the lower tiers because
+
+
+speaker-1 (44:56.14)
+This early on, you know, and this is the tough spot for a lot of larger companies, is they're not only is it harder inherently for a larger company to go through this transition, which I alluded to earlier with like Google and all of them, they're even having trouble and they're practically invented it. but then the pricing also hamstrings you because like if you have more than 150 people, so you're outside of like a claw teams.
+
+
+account and and maybe you have some particular like ITAR, you don't want your traffic going out of the US or something like that, you end up getting caught in the enterprise pricing, which puts you at per token pricing. And then compound that with the fact that your organization so is so large and money is not unlimited. You end up in this posture and this culture where instead of like a startup where people are have unlimited tokens and they're running and they're
+
+
+experimenting and they're going down pathways that make no sense, but they can, you know, figure it out and pivot and try this and try that. And let's let's figure out if we just automated all this and built up a factory and blah blah blah blah blah. The the larger companies are going in like dipping their toes in the water, like trying to figure out how to minimize their costs. And I think that what's going to happen in the long run is there's going to be an effect of like they're not
+
+
+they're not going to be going along on the journey as fast as the startups are. And the startups are going to have an advantage of knowing what's coming next, which they always do, but to some extent just be based on the numbers. But it's going to be even more pronounced. So yeah. Yeah.
+
+
+speaker-0 (46:38.198)
+Yeah, so Goldman Sachs research shows that currently non agent workloads, so what you're talking about subscription based models are on the number of five point six quadrillion tokens, but next year they're projecting that enterprise and consumer agent token usage will meet or exceed non agent
+
+
+based workloads. So when you're talking about always on autonomous agents that are doing work, that usage is not eligible currently for subscription based workloads. Not that I'm aware of. It's all API usage. So yeah, that's really what the article is saying is that as more companies shift to
+
+
+Always on usage versus human prompting sort of behavior. Like because that's where most of the subscription model goes to. It's not fully automated. It's you know, you gotta sit there and talk to it. so yeah, some companies are looking into put putting optimization practices in place. principal, the insurance company.
+
+
+is doing what's you know, right sizing, which is what people were doing ten, fifteen years ago with AWS, is that you automatically select the right model for the job. So you're not, you know, using like fable five for like, you know, write me a a limerick or a haiku for like an actual haiku, a poem or generating images. so yeah,
+
+
+speaker-1 (48:32.076)
+Well I think the org chart changes. like I think that
+
+
+speaker-1 (48:40.086)
+I think that like
+
+
+speaker-1 (48:44.844)
+I think that some of this right sizes itself because you can do more with less. And I don't necessarily mean that like every company's gonna downsize, but I think they're gonna take on more things they can do. So the
+
+
+Yes, the spend will be high, but they'll be they'll be doing a proportionally larger amount of value and therefore if they're monetizing that value properly, you know, it'll just be a further scale of some amount of margin that they're comfortable with and that and the whole business will have grown by that amount.
+
+
+But I think that like
+
+
+There could I think there I think there could be right sizing though, because I think that like the org chart doesn't make any sense, right? Like you used to have like you know I think engineers used to be like you had there were like replicas, you know, you had N engineers, right? But I think that's less less important nowadays, and now you have engineers that are around functions, like somebody who's you know, like the
+
+
+speaker-0 (49:41.048)
+Sure.
+
+
+speaker-1 (50:00.226)
+the person that's performing some sort of function on the factory itself as opposed to like I'm just N engineers to bite down the backlog. Cause I think more and more engineers aren't going to be biting down the backlog at all. They're going to be making sure that the whole factory is operating as efficiently as possible. And their org their their backlogs are going to be more about augmenting the factory to be more efficient or to perform additional tasks or
+
+
+or at a higher quality as opposed to like
+
+
+speaker-1 (50:34.722)
+being N number N member of an engineering team to bite down the backlog faster and have bigger bigger velocity.
+
+
+speaker-0 (50:41.92)
+I think I think that's a good way to frame it. Like the orc charts are definitely blown up, but you are in this in-between area where people are playing around with AI. Not everybody I think what this article is not is centered around is that
+
+
+speaker-0 (51:01.422)
+People are using AI and building agents and coding with it and finan finance or FinOps is just catching up and being like, crap, like this shit is expensive and not not sure what to do. At the same time, a chatbot versus an agent are way two two different things. and AI AI while AI agents
+
+
+I guess we're like in the beginning of the agentic era, like it's still really new. Like loops are like a good example of like people wrapping their heads around an agentic era. But like if you can imagine that you have agents doing all kinds of things, not just coding, but you know, cleaning up your CRM and you know, transcribing, you know, taking actions on your meeting notes and
+
+
+You know, whatever, whatever have you. I mean, there's there's a million things that AI could do just beyond taking over your engineering department and building your so not everyone's building software is what I'm saying. there's gonna be a there's a time period where, you know, companies are needing to figure out how to keep their costs down, you know, and forget about context, like context windows being
+
+
+massive and not being optimized. There's I think there's a really big opportunity. And like are model providers incentivized to lower costs?
+
+
+speaker-0 (52:46.188)
+It's a little bit of an oli oligopoly.
+
+
+speaker-1 (52:50.252)
+I mean I think they're incentivized to lower costs
+
+
+based on competition, but I think that what's happened is is that some of the pressure from competition has gone away because the field has kind of dwindled, not in terms of companies going out of business, but in terms of like them falling out of the top tier. like I don't think Google is top tier anymore.
+
+
+speaker-0 (53:17.71)
+Competition is a los is like to me, competition is like are gas stations in competition with each other? Are like is your internet provider in competition with each other? Is like is like your power company? And there's certainly disruptive markets like your own solar. But not really. They're semi like they're all
+
+
+speaker-1 (53:38.603)
+Yeah, they are.
+
+
+speaker-1 (53:44.354)
+You live in Jersey, I live in Texas. I got like a choice of a hundred different power companies. So And and I I can call up a power company and be like, You're fired and get one immediately that.
+
+
+speaker-0 (53:48.75)
+Or sure. Sure.
+
+
+speaker-0 (53:56.182)
+Yeah, so yeah, but that's I think the premise is what I'm saying is In a perfect world, yeah. Yeah. There's four companies that kinda control everything. Like as far as prices go. And they all kind of charge the same thing.
+
+
+speaker-1 (54:02.744)
+They wouldn't.
+
+
+speaker-1 (54:13.888)
+Yeah, but I think also there's pressure from open source models that are biting at their heels, you know, like
+
+
+It's hard to tell. Like, are they being very greedy or are they 'cause you remember, it's it's not they have to also make sure that they have enough money coming in for what's coming down the pipe. They might need more so I don't think they're being unfair in their pricing, right? Like what they're delivering is something that's simply amazing. It's hard to put a price tag on it. People are paying for it. So
+
+
+What other way do you establish a fair price than people are paying for it, right? now are they able to sustain that pricing at that level? Is a question that I think everyone has. is the pricing gonna go down over time that has traditionally happened with tech? Or yeah, is it gonna go up in time because it doesn't track tech? Maybe it tracks something else like a regulated utility, you know, where it it
+
+
+speaker-0 (55:19.724)
+Yeah.
+
+
+speaker-1 (55:22.008)
+Just I don't know. I mean, I don't know how to model it from that perspective. But I half expect that in five years we're all just running these things locally on our laptops. Like if you if you were to extrapolate to like cell phones, like when I was working on mobile software back in the day, in like you know, when I was still going through college working nights or working days and going to college at night,
+
+
+You know, we were like optimizing the code because you only had a certain amount of memory or a certain amount of CPU on this POM pilot or on this pocket PC. And then if it ran out of batteries, the whole application uninstalled because you had flash drives and you know, it was like but nowadays like the the cell phone I have in my pocket is far more powerful than the laptop I was building the software for back then. You know, so it's like I who I think that AI will go through the same thing.
+
+
+speaker-0 (56:21.816)
+Are you saying that model providers are like mainframes that like
+
+
+speaker-1 (56:25.548)
+I think that model providers are like electricity companies at some point in the future. which by the way blows my mind because if you think of who captured the majority of the the market growth from electricity, it wasn't the electricity companies, it was everyone that built something on top of the electricity companies. So if that plays out with AI, then the market for like things built on top of these AI providers is going to be absolutely massive.
+
+
+speaker-0 (56:55.04)
+What do you mean by that? Who who who Well Like you mean consumption wise?
+
+
+speaker-1 (57:03.96)
+Yeah, like who made more money? Microsoft building the OS or all the aggregate of every company who ever built something on top of the OS. Yeah. Microsoft has only made a very small percentage of the value that their OS has created. Whereas the vast majority of the money made off of Microsoft OS is from people that don't even work for Microsoft. They work, they started their own company building some software. so I think that like
+
+
+The people building the applications on top of the AI will capture the vast majority of the value.
+
+
+speaker-0 (57:41.934)
+I was going I was going in a different direction with it. I thought that okay, maybe some companies need really high powered models, but as the cost of as the as the chips become more powerful and we figure out ways to run them using less electricity and you can get more you can find more optimal ways to load models locally, then most people don't actually need
+
+
+to ever talk to a model outside of their own system. They can actually like it becomes like you buy the latest MacBook and you have, say, two years from now, you can have an equivalent model running as like Opus, which is good enough to do most things. Like, you know, maybe a few generations now, like do you really need a model that's that powerful to run on your l loc local system? It's good enough, right? It's you can code with it, you can
+
+
+speaker-1 (58:41.678)
+I don't know, it's impossible to predict, right?
+
+
+speaker-0 (58:45.25)
+I'm just saying, like, I went in the I went in the opposite direction of like maybe the whole marketplace for really powerful models just falls falls through. Like because you know, some evolution of like this stuff is evolving so fast. Like the hardware's getting better. There might be more efficient ways to run it. Like, you know, some some break a few breakthroughs away from like you said, like
+
+
+I mean I can run some local models on my cell phone that are pretty damn good, like that are completely offline. I mean obviously can't search the web with them and I can't do tool calling with them, but I can do I can be in an airplane in airplane mode and I can ask questions to it and get rapid responses.
+
+
+speaker-1 (59:35.628)
+Yeah, I mean it I think it's I think that the provider models, assuming they keep enough ahead of the open source models, I think they'll have a market for people that are willing to pay a premium to be better. You know? It's like if you went to the store and can replace your brain, are you gonna buy the smartest brain or are you gonna go budget?
+
+
+speaker-0 (59:59.736)
+Yeah. Well here to go back to this Qualcomm basically has their own hardware. they're putting caps on how many tokens certain teams can use. Some t t teams need more tokens. They also instituted a showback, meaning they basically show them dollars tied to tokens so that people understand what their spend does. And basically what they're doing is is that Qualcomm is
+
+
+running some older models, like the latest models. You don't always need them. Like you could run probably Opus four six or four seven or using like something another model, but they're actually using some open source model running on their own hardware. So they actually have their own server farm. so basically like they're using a combination of approaches in order to reduce their spend. Kind of a hybrid approach.
+
+
+speaker-1 (01:00:59.094)
+Yeah. Yeah. And it'll be interesting to see how those efforts p play out because you know the the the holy grail is how do you save tokens without making your agent any dumber, you know? And then the second piece to that that complicates is is just how smart does your agent need to be in order to accomplish the task at at a quality that's important, you know?
+
+
+speaker-0 (01:01:24.374)
+It's almost like you need something ahead of the prompt to determine which is the best agent for the best model for the job and then dynamically decide, you know, based off of, you know, before you go and start doing stuff, you almost have like an interceptor that makes a business use case as to what kind of capital to spend.
+
+
+speaker-1 (01:01:50.56)
+If you're going down the road of trying to optimize for less to token usage, then you then if you're eyeballing it and saying this feels right or this feels right, like you're gonna end up potentially in a bad place.
+
+
+In order to do that type of work of dialing in the right models and the right, you know, if you're going to make changes to how it works to try to limit tokens and things like that, you really need some great, you know, sort of benchmarking and testing around that stuff to really be able to understand how much quality am I giving up by saving this amount of dollars? And, you know, I hear a lot of people talking about this framework or that framework, you know, limits tokens, but no one talks about like,
+
+
+Well, how much dumber is it making the model? You know, you know, they'll they'll have a whole bunch of numbers about how much tokens it saved you, but they don't say, well, I've run it through all these benchmarks and it maintains all the benchmarks. you know, I advise a lot of caution when optimizing tokens because it's a lot more complicated than than what you might expect. Every token that you deprive of the agent, or every token that
+
+
+you limit the agent in terms of what it can say back to you is loss. Just like in a conversation, if I said, okay, you got to tell me what you said, but it's got to be three sentences. You know, there's certain things that you're going to want to say that you can't say. And if I say, okay, I'm going to ask you a question and you can only answer me yes or no, everyone knows how that goes. You're going to be like, it's not a yes or no answer. I want to put nuance in it, you know? So yeah. same thing with agents, you know.
+
+
+speaker-0 (01:03:36.92)
+Speaking of quality, Ford hired back a bunch of their human engineers. they had installed a bunch of AI cameras and tools to do quality checks on vehicles, and it turned out that they weren't getting good quality. They hired back approximately three hundred quality inspectors, a bunch of pitfalls basically saying that the AI is good but you know wasn't
+
+
+didn't have enough information, wasn't trained enough, and yeah. Kind of an example of going too far too fast before actually, you know, understanding what would happen as a result of laying off people.
+
+
+speaker-1 (01:04:26.87)
+Yeah. I mean I don't know much about it honestly.
+
+
+speaker-1 (01:04:35.126)
+I also wouldn't put it past forward to just make some mistakes. Like it's a new world for them. I wouldn't necessarily
+
+
+speaker-0 (01:04:42.286)
+They called out that they made mistakes. Yeah.
+
+
+speaker-1 (01:04:46.934)
+Like I if I were looking for advice on how to do AI, I don't know if Ford would be in my short list.
+
+
+speaker-0 (01:04:52.44)
+Mistakenly we thought that just by just introducing artificial intelligence and ingesting the design requirements we had, we would produce a high quality product.
+
+
+speaker-1 (01:05:03.712)
+What was that? Just by doing what?
+
+
+speaker-0 (01:05:05.848)
+Just by giving it the design requirements and giving it to AI that it would produce a high quality product. Yeah, we recognize that for us to enhance some of our automation and machine learning and artificial intelligence, we need to ensure that they were trained by the most experienced individuals. So they just gave it the specs. Yeah.
+
+
+speaker-1 (01:05:30.284)
+I have you know I I know there's in context learning, but like
+
+
+I have a gripe that when someone's talking about inference on a LLM and then they use the word train, right? Like
+
+
+speaker-0 (01:05:45.388)
+Yeah, sure, of course.
+
+
+speaker-1 (01:05:46.678)
+You know what I mean, like are you really training the AI for you know, I don't think you're training the
+
+
+speaker-0 (01:05:53.654)
+It's overloaded. It's overloaded. Could be like we we prompted it like one time and we said, Remember this and that's training. Or some form of rag, which is like not
+
+
+speaker-1 (01:06:09.166)
+Sure, that's like in context learning, but I wouldn't use the word train for that. Like when you use train, you're starting to like to me confuse people into thinking that you're making models. Which maybe I'm wrong. Maybe they are making models.
+
+
+speaker-0 (01:06:25.912)
+I think I think people think it's impressive to say train. Like they use that term to wow people and don't actually understand what it means. And it may or they say it and they don't understand the nuance. So it's just ignorance.
+
+
+speaker-1 (01:06:45.132)
+Yeah, yeah.
+
+
+I saw that I saw that a lot in government work too. People would talk about how do we train models? How do we train models? I'm like, why don't you guys start with the inference side of things? There's so many things you could do with the inference side. Like, you know, you don't have any
+
+
+any expertise in the data science necessary in order to do training. And maybe you could accomplish like some R L training around the edges, but like even that I think is like
+
+
+You'd have to have some specific use case for why that's necessary.
+
+
+speaker-0 (01:07:20.718)
+Yeah, we should probably talk about that at some point. Like what it means to train versus to augment. Well, this has been great. Next week is episode 34. We'll have a special guest, Andy Toe. And yeah, we look forward to seeing you all. Take care everybody

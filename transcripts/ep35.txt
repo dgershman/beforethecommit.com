@@ -1,0 +1,654 @@
+Danny Gershman (00:35.042)
+Welcome everybody to Before the Commit episode 35. This week we're gonna be talking about graph engineering. We'll also be taking a look at a new release by SpaceX AI called Grokbot. And we'll touch a little bit about cursor subscriptions, maybe Grok46. With me, as usual, I have my friend Dustin Hillgartner. Hey Dustin, how's it going?
+
+
+Dustin Hilgaertner (01:03.455)
+Hello. Hey, hey.
+
+
+Danny Gershman (01:05.398)
+Yes, so we were away for a while. We had a we did our one year anniversary episode a few weeks ago and no you went on vacation. I'm in the middle of moving. How's everything going?
+
+
+Dustin Hilgaertner (01:19.102)
+Pretty good. Took the took the little tot over to family over in the northeast and got to see all the family and everything.
+
+
+Danny Gershman (01:20.045)
+Yeah.
+
+
+Danny Gershman (01:27.671)
+Nice.
+
+
+Danny Gershman (01:31.947)
+Awesome. So yeah, s while you were away on vacation, Group Opus V came out. I know that I I have mixed feelings about it. I I've also started to, you know, back I think episode thirty-three or thirty-two, I looked at cursor.
+
+
+And we covered it here and I was experimenting with Composer. This was pre-the SpaceX acquisition. so it's about a few months ago. And ever since then I'd been using Cursor, mixing Cursor with Claude Code, using it, you know, to do code reviews in Crow and use it for schedule jobs and and and manager sessions.
+
+
+But not for main coding. And now I actually, when I run out of quota, I flip, use Crow to flip between harnesses, using cursor, using Grok45, using Composer. Although I found Composer to be pretty decent. so yeah, like would love to kind of hear your kind of sort of gut, you know, feedback on Opus V.
+
+
+Dustin Hilgaertner (02:55.064)
+Well, I had to go research how to change a model in clawed code because if you do slash model it only gives you a few choices. and the only Opus choice is Opus five. So I was like, Are you kidding me? You're locking me into Opus five. So I had to research how to actually change model and there's a way to put in a string to get it directly to four eight. I am done with Opus five.
+
+
+I mean, I know you say you have mixed feelings, but mine are pretty unmixed. They're pretty mine is just one feeling. I think it sucks. I've used it for quite a while. for about a a week or so since it came out. I've been using it for all my coding tasks. And it is just it's horrible in my opinion. It
+
+
+It's it's always replying no matter what your task is with
+
+
+you know, paragraphs and paragraphs after what it's done. And then within that paragraph is always like follow-ups. Like you're like, finish this ticket. And you know, Opus 4.8 will finish the ticket. And then occasionally it'll be like, here's a follow-up or something like that. now it's with Opus five, it's like there's always a follow up. No matter how simple your task is, it's always like, hey, we should do this follow-up. I'll make another ticket.
+
+
+So it's like you finish a ticket and it creates two more tickets for you. And then you finish those two tickets and it creates two more tickets for you. And then code reviews are even worse. If you use Opus Four Opus five to do code reviews, you will never get out of a code review cycle. It will it'll request changes on the code review with some pretty decent reasons. The person will fix it and then it will request changes again with completely new stuff that it didn't mention the first time.
+
+
+Dustin Hilgaertner (04:53.943)
+Maybe some of them are relevant. And you fix them and it will do it again and do it again. You get like fifteen rounds into this and you're like, What the hell is going on? You're starting to like create bugs just from the back and forth. It's a absolute mess.
+
+
+Danny Gershman (05:06.486)
+It's sort of it's sort of like the model is really good at what it does, but also is it is it too good at what it does as a mechanism to get you to burn through as many tokens as possible. Accomplishing the same thing that you could have accomplished with 4.8, but it's almost like a drug dealer that's keeping you hooked.
+
+
+creating more work for you that doesn't necessarily like need to be done or you know I mean it's it's working as as anthropic intended. Is it maybe not is it maybe not designed for the types of workflows that maybe doing coding tasks you know maybe needs
+
+
+Dustin Hilgaertner (05:49.528)
+Mm-hmm.
+
+
+Dustin Hilgaertner (06:00.407)
+I mean, if it's better than four point eight, it's better in a way like the next version of the iPhone is at this point. It's like, you know, incrementally better in some way that you probably won't notice. but you know what you will you really will notice is all the bad things about it, because they actually stop you from getting work. They completely I mean, they completely blew up clip code reviews and you have to turn your attention to now
+
+
+Danny Gershman (06:07.468)
+Mm-hmm.
+
+
+Dustin Hilgaertner (06:28.395)
+figure out what the hell's going on with code reviews. So to me, Opus four point five is like the first time that I would consider it a true model, like a regression. Like I feel like it's a mistake to even release it. it's not ready. if it is better, which I'm sure it is better than four or eight at some things, like those things will not be noticeable because of all the bad things. At least in my experience it isn't. So I move back to four point eight and right away
+
+
+Danny Gershman (06:30.797)
+Mm-hmm.
+
+
+Danny Gershman (06:53.768)
+Mm-hmm. Mm-hmm.
+
+
+Dustin Hilgaertner (06:58.334)
+I got a better experience and I don't notice anything that's bad about four point eight in comparison to four comparison to five.
+
+
+Danny Gershman (07:05.208)
+So if you if you were to sum up, like for somebody that is not attuned to how a model works, why is Opus V worse at what it's doing than 4.8? Like what is it what is it doing under the hood that causes it to take longer than usual to accomplish a task? Meaning like all this extra work that's being created or
+
+
+Code reviews that are nitpicky.
+
+
+Dustin Hilgaertner (07:37.983)
+Well, I'd have to guess because it's it's I don't have the ability to go in there and and say for a hundred percent what it is. But I've heard talk, at least in their promotions, when they were promoting it as like a positive of how it was different, they added like kind of like a critique inside of it. You know, kinda similar to how like
+
+
+Danny Gershman (07:40.269)
+Yeah.
+
+
+Danny Gershman (08:03.158)
+A council works.
+
+
+Dustin Hilgaertner (08:03.219)
+Rockheavy was in the beginning, like a council or at least something that second guesses its itself as part of its own process. And if I had to guess, I think whatever that thing is that's critiquing is like always trying to find something. And then and then the main model that's being critiqued, the main portion, whatever you want to call it, of Opus V that's being critiqued always adds that critique in at the end of what it's doing when it's finished.
+
+
+Danny Gershman (08:20.579)
+Mm-hmm.
+
+
+Dustin Hilgaertner (08:32.584)
+So you're never done. And it makes sense. The code reviews always have more things it finds, no matter how many things you fix. The when you finish a task, it always finds a follow-up or something. You know, like I I was watching a podcast the other day, and it was kind of like tongue in cheek or laughing, but it's actually true, like this was a real thing. You will tell it to go rename a variable, and it will come back and be like, I renamed the variable, but by the way, we should go check.
+
+
+Because this could have broken something else that's using that variable. And it's like, why didn't you do that? Right? Like, why, why are you telling me to go check whether a variable, like it'll explain to you the negative ramifications and then create some sort of follow-up that you feel compelled to go down because now you don't trust it anymore? It's like, why didn't you just come back and say I renamed the variable properly? I checked all these places. Like four. You know, maybe four eight would have.
+
+
+Danny Gershman (09:06.498)
+Mm-hmm.
+
+
+Dustin Hilgaertner (09:28.933)
+missed a spot and you would have had a build error. but I'd rather have the build error and then the extra turn of four eight going, yeah, I missed that part, let me fix it, than have Opus V probably still get the build error and miss something. But then like constantly second guessing itself and giving you more work to go look at, no matter how easy the task is that you give it. Yeah, it's to me it it it
+
+
+Danny Gershman (09:39.458)
+Mm-hmm.
+
+
+Danny Gershman (09:51.693)
+Yeah.
+
+
+Dustin Hilgaertner (09:56.442)
+It's the first time that a new model update has blocked work for me. Like literally lost a day of work because of it in aggregate of going back and forth with it over the course of a week until eventually I just had enough and I was like, you know what? I'm not using it.
+
+
+Danny Gershman (10:12.334)
+So let's so let's turn to
+
+
+cursor for a second because I think that's where we're both landing in terms of what I have noticed in the last few weeks is I am doing I'm doing more, you know, I'm producing more.
+
+
+And Crow really allows me to parallelize my work. And we'll talk about parallelization versus serialization and agent handoff in later on in graph engineering. but what I've noticed is that my weekly quota doesn't go as far as it used to. And I don't know if that's an Opus V thing or not. it may be attributed to like
+
+
+Dustin Hilgaertner (10:43.686)
+Mm-hmm.
+
+
+Danny Gershman (11:01.066)
+some code reviews that I had done a few weeks ago that were like you know 20 turn code reviews ping ponging back and forth with another with another crow. so I started to use cursor for coding sessions. and I'm noticing that the my quota, I'm on like a $200 account now, but I was on a $20 account for a long time and then $60 account. I just finding that
+
+
+Dustin Hilgaertner (11:08.517)
+Yeah.
+
+
+Dustin Hilgaertner (11:26.522)
+Mm-hmm.
+
+
+Danny Gershman (11:30.794)
+My dollar goes a lot further with cursor. Right now, just right now. So
+
+
+Dustin Hilgaertner (11:36.122)
+Well the nice thing about cursor well, you know what's funny is if you go all the way back to the the early podcast episodes, there was a point at which I was saying, if you're not using clawed code at this point, you're you're not doing s you're not on the latest you know you're not on the bleeding edge. Like folks who are using cursor were having a diminished experience. It was a fork of VS Code or like, you know, it was in VS Code, it looked like VS Code, et cetera.
+
+
+now it's you know, they have the C L I, they have their own app. I use the C L I, the the two E.
+
+
+Danny Gershman (12:12.716)
+It was actually one year ago today. Episode three. Yep.
+
+
+Dustin Hilgaertner (12:16.077)
+Yeah. Yeah. And I basically told everyone if you're using Cursor, you're not you're not on the latest and greatest of what you could be doing. Claude Code was the only game in town back then. Since that since then I've had an episode where I've said, you know, Codex is now part of that crew. You can do serious work with Codex. Cursor, you know, became part of that crew again at some point in the past, but I hadn't been using it, so I don't know when it was.
+
+
+But I can tell you at this point that I think that Cursor may be taking the lead. not necessarily from Codex. I think Codex is still up there too. but Cursor has gotten back into the mix for sure, probably some time ago when I wasn't using it. And Claude is kind of diminishing, in my opinion. It's becoming it feels chunky and bloated and and it feels like
+
+
+Danny Gershman (13:05.304)
+Mm-hmm. Mm-hmm.
+
+
+Dustin Hilgaertner (13:14.259)
+it's it's starta it's starting to plateau and it's getting worse. Like they keep on coming out with models that seriously regress. you know some of those I I wasn't really affected by in the past, but I've heard a lot of chatter from others. This one is definitely one that hurts. and then what and then I've also been using cursor more now.
+
+
+Danny Gershman (13:18.328)
+Mm-hmm.
+
+
+Dustin Hilgaertner (13:38.697)
+One thing that got me back into cursor was the fact that their subscription allows API keys. So for the folks out there who are like, when I put Claude into GitHub into the pipelines, now I gotta do token costs. And by the way, for anyone out there using per token cost for Claude, I'm sure you're having meetings every day about how to optimize your token usage and you're looking for different skills or frameworks or plugins that, you know, caveman speak, ooga booga, you know, it's
+
+
+I'll tell you, I work with a lot of a lot of large companies who who are in this mix right now and they're all failing. And the reason why is because the token costs are j I don't even think it's possible to I think the token costs for for anthropic models when you're on the per token, not the subscription. The subscriptions are great. The per token cost for anthropic I think are so high.
+
+
+that it that even though magic has landed on this earth with AI, I think the magic is too expensive for it to be profitable with with token usage on Anthropic. They've priced everyone out of the market. And you know, I've said this kind of personally to some people, I think that Anthropic has hit peak. I think it's all I think it's they're gonna drop market share from here. they're data center constrained. you have
+
+
+SpaceX AI starting to get to the top. And then also Anthropic is leasing data centers just to keep alive from SpaceX. SpaceX could kick them off and and they'd be in trouble. but anyway, back to cursor subscriptions. When you start using Anthropic is very opinionated about using clawed code to do backend stuff.
+
+
+like if you were to set it up as like a service that does something behind the scenes in a headless mode, they don't let you use their subscription, their subsidized pricing. Cursor does. Cursor lets you use an API key and still get their subsidized pricing. Their subsidized pricing goes way further, like you were saying before, especially if you're using Grok or you're using Composer, which go even further under their pricing. And then at the $200 level, if you buy it for a year, which full disclosure I haven't yet.
+
+
+Danny Gershman (15:53.602)
+Mm-hmm.
+
+
+Dustin Hilgaertner (16:04.179)
+But if you buy it for the year, it's only $160 a month. So think of that as like buy it for your back end services for a year. If you have, if you're, you know, building an application on the if you're in the application, if you have a startup in the application layer building on something on top of LLM providers, and you you know, you might be thinking about using managed agents from anthropic or one of these other, you know, sort of
+
+
+Harness as a service, you should really look into cursor subscriptions with Composer or Grok 4.5, now Grok 4.6 that just came out, because it goes so far and they don't care if you use it for back-end services. So you could set up your own anthropic managed services internally within your organization and just start rocking, like at a subsidized price. You can start offering the subsidized usage to your own users and clients.
+
+
+great. I'm very, very close. I I can see I can now see into the future and see myself eventually canceling my Claw Code account and moving entirely to cursor. or and maybe also Codex because you always want to have some sort of backup.
+
+
+Danny Gershman (17:18.862)
+Mm.
+
+
+Danny Gershman (17:22.262)
+Nice. So so this week on Tool of the Week, I started to like wrap my head around what graph engineering is. You know, we covered loop engineering a while back. It's a little bit of a buzzword. I wanted to demystify it a little bit. I'm not sure I fully grasp it even after doing it. I think we kind of do some of this already in
+
+
+in how we actually work day to day. But so like here's the kind of like like kind of like hook is like most people like operate their AI usage like they're waiting in line of the DMV. So like basically one person takes a turn, they finish, they walk away, and then the next person goes and so
+
+
+Basically like nothing's parallelized. people are sitting there like prompting, waiting, prompting, waiting. and they might use a loop like to do that. And and like in some c well yeah, you know what I'm saying, like a like
+
+
+Dustin Hilgaertner (18:32.88)
+They are the loop. They are the loop. They're like like like like you it y it used to be how you got here was you used to ask the harness to do something, right? You'd ask Claude Code to do something. And let's say you asked it to do ten things, it would come back and be like, I did three of them and you'd be like, continue, and then it would finish. Go ahead. That the loop is really just repeating the prompt over and over and over again.
+
+
+Danny Gershman (18:40.227)
+Mm.
+
+
+Danny Gershman (18:58.294)
+Yeah, yeah, yeah.
+
+
+Danny Gershman (19:03.788)
+Yeah, so like like how do you actually scale your AI usage? So like Crow's a good example of like parallelized work, whereas like you have multiple tickets that you're working on in parallel, and you can go and hand off different tasks and work work kind of like sequentially, not sequentially, in parallel.
+
+
+So
+
+
+Danny Gershman (19:39.255)
+Like
+
+
+So in graph engineering, you have basically a node, a node is a unit of work. So you have an agent that does a task. For example, like researching a competitor or writing a draft or checking a claim or working on a ticket, and then an edge is a dependency. So something requires an output from another thing, so it has to wait.
+
+
+And then the test is, for every for every arrow in your workflow, does this step actually need the previous step's output? If not, delete the arrow and the step can run side by side.
+
+
+So say you're auditing a code base for security issues. File ticket A, then file B, file C, and each one waits and it's a chain. In a graph approach, you review all the files at the same time. Each agent works independently. The only thing they wait for is the final merge where you combine all things. so here's how graph engineering works. Well, there's a couple different patterns. One is the diamond pattern.
+
+
+which is it's the one shape that you need most of the time, which is you take the work in, you split the work out. So instead of one agent doing everything, you spawn multiple agents, each tackling a different angle. A researcher, a cost analysis, a review, a trends research, it all at the same time. And what most people mess up is that they take all the raw output
+
+
+Danny Gershman (21:20.696)
+From each of those agents, and they try to jam the context back into the main agent instead of basically synthesizing, taking the summary of the result, and then write a strong kind of final result from all those answers. so basically the goal is is that you reduce wall clock time.
+
+
+Dustin Hilgaertner (21:43.499)
+Mm-hmm.
+
+
+Danny Gershman (21:50.99)
+And
+
+
+Danny Gershman (21:54.711)
+It doesn't necessarily cost less tokens. but basically you have like you wind up with a much your context isn't muddied by having all of these different things. Because really what you care about is the end result. And what happens is if you try to jam one one ticket or one tat, one agent.
+
+
+With so many different features of what it's doing, is that you wind up having context that's overloaded, meaning like you wind up having to compact your context. And then also what you get is you could use cheap models or different models on things that may not require a more expensive model. And then use expensive models on maybe judgment or
+
+
+Synthesis, for example.
+
+
+Dustin Hilgaertner (22:52.5)
+Yeah, I mean like Langgraph is a good e example of this if you want to go really low level. you know, there's NAN and there's others that have tried to do have have done this. You know, if you think about subagents within Cloud Code, like when you when you come into your session for the first time and it kicks off three or four explore agents to go study the code base in various areas, it's all similar to your diamond example.
+
+
+where they're synthesizing, you know, like if it's gonna go study a code base and it's gonna do 15 tool calls of of looking at files, etc., and it has a purpose of why it's doing that research, you don't need all of that tool calling context to get back to the main thread. You just need the result of the research to get back to the main thread. So it can save you tokens in in some circumstances where your main thread doesn't fill up context because
+
+
+when your sub agent is done and synthesizes and come back s comes back to the main thread, you can just dump its whole history, you know, and the main thread can just continue on with the results from the subagents that were synthesized. So, you know, it's kind of like a DAG is is one way you could you could think about it. You know, these things have been around. Like we've been doing, you know, Argo workflows and
+
+
+Danny Gershman (24:18.157)
+Mm-hmm.
+
+
+Dustin Hilgaertner (24:22.257)
+You know, they have temporal now and there was airflow and all these things. So it's just applying those concepts to LLMs. even even a skill in a way is kind of like a
+
+
+Danny Gershman (24:31.107)
+Mm-hmm.
+
+
+Dustin Hilgaertner (24:39.815)
+probabilistic DAG or a probabilistic graph workflow. but when you get into like things like temporal and actually putting a DAG around it, Lang graph, et cetera, it's just you're stitching together your workflow in a more deterministic way so that you're not going to skip stecks skip a step accidentally because the LLM decides not to do it. and it and it's really kind of like
+
+
+I feel like you start off with skills. You start off with natural language graphs or natural language DAGs. and then once that becomes solidified to the point where it's like you rely on this thing, then you can start thinking about like maybe I build a graph around this workflow to lock it in so that I I can be more sort of five nines or about it in terms of reliability.
+
+
+Danny Gershman (25:32.77)
+Mm-hmm.
+
+
+Dustin Hilgaertner (25:40.356)
+as opposed to like maybe after two hundred runs one time it forgets to do a step. you know a DAG will kinda lock it in a little bit more. but
+
+
+But yeah, I mean that's that's that's essentially what dat what re I'm sorry, what graph engineering would be. And then there's graph rag, which is more of like how Facebook is storing their social graph and things like that. It's more of kind of like more analogous to a database. and that's also becoming very big nowadays. You have Palantir and others who have kind of forged that, you know, with with their ontology.
+
+
+Danny Gershman (26:02.446)
+Mm-hmm.
+
+
+Danny Gershman (26:06.338)
+Mm mm.
+
+
+Danny Gershman (26:21.176)
+Mm.
+
+
+Dustin Hilgaertner (26:23.375)
+But it's becoming super important because your world is a bunch of siloed information, right? Like you got things in Slack, you got things in emails, you got things in meetings that you had in Zoom. you've got all these sources of data that could be called context, and you'd want and and you you end up stitching together that stuff yourself. You end up
+
+
+You know, hopefully you got Gemini meeting notes in your Google Meet, so you copy and paste that into Claude, or you tell Claude to go look at the file that you downloaded that has the transcript in it, or you copy and paste things out of Slack, or maybe you have a Slack bot that can put it into cursor or or I'm sorry, put it into Claude Code, or you know, all these different things to stitch things together. But what's what's sort of evolving and what's coming out of it you know, as a tech is
+
+
+sort of using a graph as a
+
+
+I'm simplifying it to a great degree, but kind of like a foreign key database of connections between all your siloed information. And you're not necessarily pulling all the data into your graph, but you're pulling enough data into the graph that an agent can walk through the graph, find out what pieces of information are useful, and then and then go into those various stores and pull the things they need, put it together, have the full context and be able to do their work.
+
+
+And that's becoming much more important nowadays because we're we're not just going to chat GPT asking a question and then doing the work ourselves. The agents are more and more working autonomously. And and you know, the first step was like, How do I get the agent to do things? That was when the React loop, the React workflow came out with tools. That's when tools came around, right? You started having tools, you started having multi-turns, you started to have chain of thought.
+
+
+Dustin Hilgaertner (28:22.828)
+chain of thought was using tools. But then what ended up happening was it didn't work for very long. The attention of the model was, you know, it's it was lazy. It would do three things out of 10 and then ask you whether it should do the rest. So that's when loop engineering came around, which was just basically repeating the same prompt over, over, like the Ralph Wiggum loop. Then there was long-term loop engineering. Like I don't want to just
+
+
+Danny Gershman (28:23.148)
+Yeah.
+
+
+Dustin Hilgaertner (28:50.368)
+Loop, loop, loop, loop, loop until I hit some sort of success criteria. I want to run this prompt once a day because I wanted to just indefinitely keep on working at that. And that's what open claw was. Open claw was just a long-term Ralph Wiggum loop. It was like, let me take a Ralph Wiggum loop and instead of putting it in a for loop, I'm gonna put it in a cron job, right? And and then let me add some like
+
+
+Danny Gershman (29:08.044)
+Mm-hmm.
+
+
+Dustin Hilgaertner (29:19.579)
+let me give it a diary so that it can remember what it did last time it ran this prompt. So it can build upon that, right? And that's all OpenClaw was, right? And then it was attached to like messaging and telegram and stuff, but I just consider that like something simple. The next step after that, right, is extremely long-term autonomous agents.
+
+
+Danny Gershman (29:25.676)
+Mm-hmm. Mm-hmm.
+
+
+Mm-hmm.
+
+
+Danny Gershman (29:37.336)
+So
+
+
+Dustin Hilgaertner (29:47.218)
+Operating almost completely independent, making other making their own choices. And now it's not just some parlor trick with a for loop or a cron job. Now you have like infrastructure necessary in order to put all the context available in one place so that the agent can find it. Because when it's working in the middle of the night, the difference between it getting the job done correctly with full context versus
+
+
+doing it incorrectly or probably more likely waiting until you come back in the morning to ask you a question is that it has to have the whole organization's knowledge available to it so that it can go be like a normal employee employee by the way, it's almost like you're an agent, right? Think about you're working at work, you're an agent, and then you're working on a task and before you know it, you need something from somebody else and you message them on Slack and you find out they're on vacation, right?
+
+
+That's what the agent is dealing with on a daily basis. You ask it to do something, it goes and starts to do it, and it realizes I need something from the guy who asked me to do it. And it has to go back and ask that person or wait for it to respond. So that's where graph rag comes into play and sort of building the the hydrating of that rag.
+
+
+Danny Gershman (31:07.192)
+So to kinda keep on with you know kind of this
+
+
+Concept of kind of chaining things together. so one of the things that it in my research that I learned, and I guess we do it already, is why would you not have an agent review its own work? And it's very simple that agents, and it kind of goes back to what we're saying about Opus, is that agents typically are go easy on themselves.
+
+
+because the all the context of what they worked on is already there. And so when you take an agent that has no context of how something got built, and you give it a job to review something in a way that a code review is a good example, right? You a code review pulls down code, looks at what the ticket was, and says, like somebody it doesn't know that a an agent built it. Maybe it does.
+
+
+It might know that a human built it. Or which model built it. It doesn't care. It looks at it with sort of fresh eyes. And it has some context. But it's not poisoned by the fact that it built it. And it's like almost like gonna see it through fresh eyes. So the idea of having a separate agent that's on an edge whose job is to kill it or
+
+
+to take an adversarial posture to try to disprove something is one way in which you could use sort of
+
+
+Danny Gershman (32:57.578)
+maybe it's not beneficial to chain the output necessarily. And then the other thing was
+
+
+Is trying to disprove something. So like testing something. So I test, like, for example, like I mean this goes back into kind of loops, but after something is deployed, do you check it to see if there are pipeline failures or you have nightly builds that run? Or you're checking the logs to make sure that something
+
+
+That you didn't see while you were building your code now got deployed into production, or something changed in the environment that was completely unrelated to anything that you did, or a side effect. so yeah, these are some examples of why graph engineering might be useful.
+
+
+Dustin Hilgaertner (33:59.62)
+Well graph engineering is going to enable, along with Graph Rag, is extremely long term agents. You know, the idea that like the agent that you're using to code, not only now can babysit your PR to being merged, meaning fixing merge conflicts and fixing CI failures and you know
+
+
+responding to code reviews and fixing those issues and things like that and ushering the the the PR to be merged and deployed or whatnot, which, you know, a lot of engineering shops have either figured out or or know that they want that. it's something that is very doable and, you know, we've had that for for quite some time now. But also now you're gonna be able to get to like extremely long term ownership.
+
+
+So the idea that like the agent is going to not only usher the ticket through a merge, but then it's not done. It wakes up like a week later or or wakes up after the deployment and checks that the feature works. And then maybe it wakes up a week later and checks usage. And then maybe it wakes up a year later and and says, Are enough people using this or should I propose that this feature should be killed? You know? there's so many things that it and when I say wake up.
+
+
+Danny Gershman (35:11.31)
+Mm-hmm.
+
+
+Dustin Hilgaertner (35:25.514)
+It's not like it goes to sleep. These things are kind of stateless in a way. And, you know, to go back to your code review example or test example, you know, I don't necessarily think that you need a whole new agent to you know to code review. You just need an agent that doesn't remember building it itself, right? You need the agent to not have the context from the building. Because if it built it itself.
+
+
+Danny Gershman (35:51.757)
+Yeah.
+
+
+Dustin Hilgaertner (35:54.072)
+Then when you asked it to test it, it's going to have the same myopic problems that led it to not have that test in the first place, right? To to make that mistake in the first place. But if you erase its memory, then you know, if it comes in context clean and is asked to test it, it's going to go down pathways it didn't think about, perhaps. You know, it's kind of similar to in engineering where they say an engineer should never review their own code.
+
+
+Danny Gershman (36:03.298)
+Yeah. Yep.
+
+
+Dustin Hilgaertner (36:22.636)
+Well, unless I could erase if I could erase their knowledge of writing the code, then they could test and review their own code because they would be like a new person looking at it as an outsider.
+
+
+Danny Gershman (36:38.476)
+Yeah, well that's yeah, this is exactly what I'm saying. New agent, I mean, is probably overstating it, but the idea is that like you have these independent things that can run maybe not at the same time, but don't require the context of another agent. But in some cases you do want it to require
+
+
+the context of another agent. And I guess I guess loosely it does, because it's saying here's this pull request, and here's this here's this pull request, here's this ticket, here's all this other information about it, but look at it through a different lens. So I think yeah, and there's cases where you don't want to use a graph like
+
+
+Like you don't necessarily f want to do it for something small. but a couple of couple of things that I think are implicit benefits are that you get the ability to do cost optimization.
+
+
+Dustin Hilgaertner (37:35.83)
+Mm-hmm.
+
+
+Danny Gershman (37:48.461)
+Which I think is going to become more important in the coming months, years, where people are starting. I think many organizations are locked into a single model. They sign a contract with a single model provider. And I I think that people will start to see the value in needing to do pick the right model for the right job. I also think that it's a bit of a smell.
+
+
+To like use the $1 million token context. Like the fact that you need that many tokens to me is a problem. I think there's certainly use cases like research where you might want to do that. But regardless of that, a job that requires that many tokens is going to be very expensive. It's going to take a lot of time. And
+
+
+You get collapse when you start getting to context that big, meaning that the model starts breaking down if it has to think about a million things at once. And so if you can decompose what you're doing and parallelize it and then synthesize, you wind up being more efficient with your token usage. And probably not only save time, but save money. and then you get repeatability, right? Which is like if you're doing
+
+
+Dustin Hilgaertner (39:11.881)
+Mm-hmm.
+
+
+Danny Gershman (39:12.912)
+Doing something over and over again, you can you can explain your workflow as a graph, and then you can have that be repeated over and over again. Like the code review process that we use in crow is a graph, right? It's a loosely defined graph, but the rules of the graph are embedded in crow, which is I take a ticket.
+
+
+I work on it. I open a pull request. I assign someone to review it. A review kicks off. It pings punks back and forth. Refine, review, refine, review. It's done. I merge it. I check to see after it's merged whether any errors. Another loop kicks off and checks the logs. So like we do graph engineering every day. It's like it's not a DAG that's defined anywhere in like airflow or or or temporal. It's
+
+
+Defined through code, through rules that are predefined. And because of that, Crow provides you, not sales pitch, but even just the change last week to Crow, where we moved away from long-running code reviews to code reviews that happen, and then they're they're what I would call like temporary code reviews. And the code reviews are super dumb now, which is great.
+
+
+Dustin Hilgaertner (40:12.072)
+Mm-hmm.
+
+
+Danny Gershman (40:37.292)
+Because it looks at it through fresh eyes every time. It looks at the last comment, but it's like it's it's like more efficient now. So because it's using less tokens and not building up context that it doesn't need. And so anyway, that's my spiel on graph engineering.
+
+
+Dustin Hilgaertner (40:40.53)
+Mm.
+
+
+Dustin Hilgaertner (40:53.244)
+Yeah, no, I
+
+
+No, I agree. It's it's we kind of operate a graph, but we
+
+
+Dustin Hilgaertner (41:05.732)
+Our our graph is not.
+
+
+Dustin Hilgaertner (41:10.692)
+Our graph, we have many graphs, right? Like we we we have a we have a instead of having one large epic graph from beginning to end of a ticket, we have many small graphs, and then the engineer has the flexibility to choose what graph they're what what state or what pr what stage they're in of the graph. Like, okay, this is ready for review, and then the review
+
+
+Danny Gershman (41:28.813)
+Mm-hmm.
+
+
+Dustin Hilgaertner (41:40.015)
+babysitting graph takes over and they can kind of turn their attention to another ticket. we probably will do an epic graph end to end. You know, we're somewhat resistant of that because
+
+
+Dustin Hilgaertner (41:56.227)
+The models just aren't capable of being perfect at certain things. So it's nice to have like, you know, sanity checks every once in a while, to glance at.
+
+
+You know, it's the difference between like if you delegate a task to somebody, do you get a report daily about what they did? Or do you just go, I don't even need to know what you're doing anymore? Right. It depends on how much you trust the the person or or thing that you delegate to. And in many cases, the frontier models are not quite trustworthy enough that they could just work for a year on something without you looking at it every once in a while.
+
+
+And not only that, but like even though they're good at it now, you know, Anthropic will come out with another model, and the harness will automatically start using that model, or you'll start using it because you think it's better. And then it will suck at things that it used to do great. And and maybe it'll be great at things that it used to suck at. And then you should start taking down pieces of your graph that were meant to solve that problem in an earlier model. So, you know.
+
+
+For people that are thinking that they're gonna build a workflow that stands the test of time and one-shots some epic to completion and perfectly every time without a human looking at it, you're not sitting upon stable ground. The model is moving out from underneath you all the time. So it's hubris to think that you're not gonna have to
+
+
+Danny Gershman (43:31.704)
+Mm-hmm.
+
+
+Dustin Hilgaertner (43:37.485)
+Check in every once in a while to make sure what was working last month is still working this month. And you know, it's a perfect example. Our code reviews were dialed in to the point where we don't even really watch them anymore. And then all of a sudden, you know, we started realizing and by the way, all of a sudden isn't like we noticed it on the first day. We noticed it maybe a couple of days in that, hey, why is we why are we 15 rounds of code reviews in? You know, why are our tokens going down faster?
+
+
+Danny Gershman (43:42.776)
+Yeah.
+
+
+Dustin Hilgaertner (44:08.395)
+It's because, you know, a fix that used to have like one, two, maybe three back and forths on a code review. Now we're getting twenty back and forths on a code review. Right? so yeah, I mean
+
+
+Danny Gershman (44:18.52)
+Yeah.
+
+
+Dustin Hilgaertner (44:26.285)
+There there's still limitations to these models, right? They're not they're not, you know, and the harnesses themselves as well. So
+
+
+You still have to operate this and supervise it. the level of superv supervisation, I guess, is the word. The numbers the amount of supervision that's that's necessary is very small, right? But you do have to check in every once in while and make sure that your your axioms are still intact when it comes to what you've built in the past.
+
+
+It's not like deterministic code that, you know, once something works, it's gonna work, assuming you don't, you know, upgrade your operating system or dependency. this thing moves out from underneath you. Even when you're using the same model, you could be using four point eight today and four point eight tomorrow is a little bit different, you know? Because they can dial back the intelligence on the server side to you know make their margins work on their side.
+
+
+Danny Gershman (45:24.236)
+Mm-hmm. Mm-hmm.
+
+
+Danny Gershman (45:33.58)
+Yeah, for sure. So before we close out, I know that there's been a couple announcements by SpaceX in the last twenty-four hours. Grok four six, Grokbot is in beta. first gut check on Grokbot.
+
+
+Dustin Hilgaertner (45:52.779)
+I like it. You know, I used it for the first time the other day. I upgraded whatever accounts necessary in order to get on the beta. And it's kind of like cowork, maybe in a little bit of a different form factor, in terms of software.
+
+
+So it's kind of like a messaging app, but each contact on your messaging app is a different bot you can create. And a bot, I believe, in their mind, is kind of one-to-one with like an employee or a job function. So you'd have like maybe a you know a marketer bot or something like that. And each bot can have connections or tools. So you could say
+
+
+This bot has access to my email and this bot has access to my Slack or my you know it's very open claw-ish in a sense, but and and and similar to cowork, but improves upon open claw for sure, improves upon that to a great de degree. But you know, is is possibly a slightly different way of getting at stuff than cowork does. So
+
+
+You could create, you know, like your chief of staff and it, you know, organizes your schedule and has your calendar and another one looks at your email and keeps your email managed. and then you have another one that maybe you know hooks into some internal MCP you have at your company that can get company data. and then you can put these things into group chat with chats with each other, and then they can start chaining with each other.
+
+
+So you could say, company knowledge worker, study all the meetings that our company had in the last day and come up with this or that you know analysis, and then send an email to such and such and add a calendar invite for a meeting to discuss this with an agenda. And all of your bots that have various tools and various functions.
+
+
+Danny Gershman (47:40.12)
+Mm-hmm.
+
+
+Dustin Hilgaertner (48:07.428)
+If they're in the group chat together where you say that, they'll all work together to get that job done. So the knowledge worker will go study your organization, the graph rag, you know, go look at the graph rag, figure out what happened in meetings or et cetera. you know, the maybe reach out to people on Slack and ask them questions, you know, then come up with the analysis, send it over to the chief of staff who
+
+
+Who sends out an email and makes a calendar invite with the appropriate people, you know, that kind of thing. So it's in its early stages. I saw lots of really cool things. but then I also saw some bugs. Like for instance, I tried to hook up Slack and it didn't even have a button for authenticating, even though it said it should. So
+
+
+I wasn't able to get that hooked up. But I had it sending emails, I had it cleaning up my inbox, I had it making appointments, I had it logging into internal company systems. One thing, one last thing I'll say about it is that there's a VM behind each of the bots. So it's actually operating its own computer. and what that means is is that it's not reliant on MCP for everything. And it can actually open up a br web browser, go into LinkedIn, click around, make posts for you.
+
+
+All that kind of stuff that would normally be blocked by LinkedIn because they don't want you to automate things. They don't even have an API that you could use. you can get around all those things with GrockBot because it's able to click around on websites. And you and apparently you can even train it. You can show it your usage of doing something on a website, and it will replicate that and understand how to do that in the future. you know, there's some awkward parts where like,
+
+
+You know, if you say, Hey, go on LinkedIn and and you know, write up a company profile for me by looking at my history,
+
+
+Dustin Hilgaertner (50:12.674)
+It might do something like ask you to look at the VM role. The you know the VM window will come up and you'll have to go type in your password into LinkedIn and log it in and then go back to it and say, okay, it's logged in. it does a pretty darn good job of making that as painless as possible. but there are, you know, as with anything that's going to use websites that it has to log into as a user clicking around.
+
+
+you're gonna have to take over at the login and then tell it, okay, it's logged in, you can go finish your job.
+
+
+Dustin Hilgaertner (50:49.636)
+So it's in its early stages, but looks pretty promising. Looks like it's definitely a competitor of cowork.
+
+
+Danny Gershman (50:56.8)
+Nice. Cool. And I guess we'll see about Groc46. I know you saw some early net numbers on it.
+
+
+Dustin Hilgaertner (51:07.918)
+Yeah, I I haven't got a chance to use it yet. I'm very excited to start using it. I know some of the benchmarks say it's in the running with Fable on some things, so we'll have to see.
+
+
+Danny Gershman (51:18.67)
+Cool. All right, everybody, thanks for joining. We'll see you next week. Episode thirty six. Thanks for joining.

@@ -1,0 +1,1226 @@
+Danny Gershman (00:40.569)
+Welcome everybody to Before the Commit, Episode 32. This week we're going to be talking about Cursor. Crazy enough, we've never talked about Cursor. yeah, and of course, news or noise, we're gonna be talking about an interesting new laptop or chip that's coming out from Nvidia for doing local model execution. With me, as usual, I have my friend Dustin Hillgartner. Hey Dustin, how's it going?
+
+
+Dustin Hilgaertner (01:07.938)
+Good. Good good. We've never talked about cursor before. I thought we talked about cursor in like the first couple episodes.
+
+
+Danny Gershman (01:10.265)
+Yeah, so
+
+
+Danny Gershman (01:14.943)
+In episode two, we talked about cursor background agents. But I think it was in episode three or four we talked about clawed code and the rest is history. we were using cursor at the time as a VS Code plugin. It was a fork of VS Code, not a plugin. but yeah, obviously that was like a year ago or late July, 11 months ago, when we did episode two on cursor background agents.
+
+
+Dustin Hilgaertner (01:19.283)
+okay, yeah.
+
+
+Dustin Hilgaertner (01:26.253)
+Yeah.
+
+
+Dustin Hilgaertner (01:34.541)
+Mm-hmm.
+
+
+Danny Gershman (01:44.023)
+At that point, you know, the idea of like not running an agent on your computer was a very different thing. We weren't doing ID we're still coding in an IDE, still thinking that we needed to be in an IDE. you know, still I think we're just kind of departing from autocomplete. yeah, so but yeah, so we're talking about cursor this week. I
+
+
+Dustin Hilgaertner (02:05.325)
+Mm.
+
+
+Danny Gershman (02:13.775)
+by the way, for those who are out there, we're using Riverside now. We're off StreamYard. So kind of our journey on the podcast is also production. learning about the various different tools. We're using Riverside. the post-production process was a little clunky. Riverside seems to streamline a lot of that. we still use QSO for social media posts, but
+
+
+Dustin Hilgaertner (02:19.694)
+Mm.
+
+
+Danny Gershman (02:40.995)
+Hopefully in the future. Also, we're using a pod pod page for our website. We now use just stream Riverside has its own website. So before the commit.com actually goes to a page hosted by Riverside now, which has all of our archive podcasts. So yeah, we've basically consolidated down now to two systems instead of four systems. so yeah, we are
+
+
+so yeah, I I experiment with experimented with cursor. The way I did it was I didn't want to I wanted to keep my development process the same. Like I didn't want to I wanted to take my day to day coding activity and I wanted to just use cursor with it. So rather than it was the most easiest way for me to see the difference. And so
+
+
+Dustin Hilgaertner (03:34.339)
+Mm-hmm.
+
+
+Danny Gershman (03:35.639)
+We talked about we never did an episode on crow. Maybe we should. so we have a tool that we wrote that we open source called crow. it's at radius method forward slash crow in GitHub. And yeah, so basically it allows you it's a harness for
+
+
+Dustin Hilgaertner (03:39.998)
+Should probably do that.
+
+
+Danny Gershman (03:54.377)
+Using Claude Code allows you to pick up tickets and code them, pass off code review. You could do things like auto merge, auto code review, auto-code review refinement.
+
+
+and so we added support for codecs so that you could hot swap the coding agents, and I just added like I did a bunch of work, like you could check out the commit history. I did a bunch of work to basically add support for cursor, and so what I did is I used Claude as my kind of orchestration with Cursor doing like the coding, and I'll set up for code reviews. So I was able to kind of experiment with them side by side.
+
+
+Kind of sort of. So the first thing that was different, obviously, it looks a lot like Claud Code. It looks a lot like Codex. It looks a lot like open code. Although open code is like a completely different animal because it doesn't have like a preferred, it has like an API layer, like a server that you run. But the first thing that I noticed was that.
+
+
+And I guess you knew this already that Cursor has its own model now called Composer. And essentially, what Composer is, this is like really interesting drama, especially with the SpaceX IPO next week. which is, I think they're raising 75 billion, although it might go higher. It'll be the largest IPO in history. and you know, you you talked about it like a few episodes back. I think it was like episode.
+
+
+Dustin Hilgaertner (05:10.157)
+Yeah.
+
+
+Dustin Hilgaertner (05:15.157)
+Mm-hmm.
+
+
+Yeah. Mm-hmm.
+
+
+Danny Gershman (05:32.301)
+29 or 30 about the the acquisition for 60 billion. It's just interesting because all they did was they took Kimi, which is a open weights model under the MIT license for a company called I forget the name of the company actually. it's like a former engineer from Google, it's a Chinese originated model.
+
+
+And essentially cursors like retraining it to do coding-based tasks, tool calling. but the issue that they ran into was that they don't have the infrastructure to actually do the retraining. And so essentially by the space as SpaceX acquisition, Groc or sorry, OpenAI or sorry, X AI or SpaceX.
+
+
+Dustin Hilgaertner (06:08.589)
+Mm-hmm.
+
+
+Danny Gershman (06:30.892)
+What was XAI Grok? The Grok I guess they GA'd their coding tool yesterday. which but I think before you couldn't use it, now you can. their model's not as as good as anthropic and openai codex. I'm trying to figure out like why would why would grok or SpaceX acquire
+
+
+A company that essentially is just retraining an open weights model. Like, what is the benefit of doing that? So basically, like you can choose which model you want to use in cursor. You can use chat, you can use codecs, you know, chat GPT models, you can use anthropic models, you can use Gemini.
+
+
+And you can use Composer and Grok also. Interestingly enough, I heard and I haven't seen it because I haven't used it, is that the Grok coding tool actually lets you select Composer now. So you can already see the synergies. But yeah, I was just I was just curious. I'm trying to figure out like I know that they can use Colossus to essentially get the compute for free. the only thing I can think of is like.
+
+
+Dustin Hilgaertner (07:36.437)
+Mm.
+
+
+Danny Gershman (07:51.566)
+they can basically cut into the chat the open AI and anthropic margins because people buy cursor and then use the subsidized stuff from codex and you know basically they're subsidizing them the model usage you pay twenty dollars or two hundred dollars a month and you get subsidized usage of of whatever model you're choosing or whatever.
+
+
+Dustin Hilgaertner (08:00.876)
+Mm-hmm.
+
+
+Danny Gershman (08:20.705)
+I'm using Composer just because I wanted to see how it performs. And ultimately, I think that's what the future of Cursor looks like. But like before we get into like what Cursor can do, because that's really not that interesting. the short answer is like not that great. cur Claud Code is better. It has some features, but like you could just see that everybody's just copying everybody now. Like the coding agents are like.
+
+
+For lack of a better word, like there wasn't anything that I really couldn't do. You can resume sessions, you can do goal loops.
+
+
+You can actually use claud code commands automatically. They just drop in and cursor smart enough to see the dot claud directory. So it was able to use all the existing commands and skills inside of cursor without having to do anything. It could read all the claudmd files. it's just not as sophisticated as a model at the end of the day. The tool itself is fine. I would use it. I did use it for coding for a day.
+
+
+Dustin Hilgaertner (09:04.299)
+Mm-hmm.
+
+
+Dustin Hilgaertner (09:22.284)
+Mm-hmm.
+
+
+Danny Gershman (09:23.127)
+I didn't see any discernible difference. Like it seemed to do a pretty good job. I don't know if I was giving it really complicated stuff to work on.
+
+
+Dustin Hilgaertner (09:32.461)
+Yeah, I'd heard a lot of a lot about Composer 2.5. it had scored well on some benchmarks. I think the benchmarks have asterisks next to them because I don't think that Composer has an API. So there's no real way for others to evaluate it against benchmarks. You have to use it through cursor. And therefore it's really only evaluated on benchmarks that cursor themselves have have put it through.
+
+
+They say it scores pretty high. but yeah, I didn't expect it to be an Opus or, you know, the latest, you know, Codex, you know, GPT model killer. but I heard that it's pretty it's pretty solid for the fact that it came out of cursor, which isn't a frontier AI lab. It shows that if you have the data.
+
+
+Danny Gershman (10:23.278)
+Yeah.
+
+
+Yeah.
+
+
+Dustin Hilgaertner (10:28.034)
+Right. And so to give you an idea of like why would SpaceX buy cursor, it's like if you think of cursor as just a UI, you know, for developing, then you're not thinking of what their most valuable asset is, which if it was just UI, I think that SpaceX and XAI would have just built their own their own, you know, harness. But what it really is is the data, right?
+
+
+Danny Gershman (10:47.076)
+Right.
+
+
+Dustin Hilgaertner (10:55.576)
+So cursor has years and years and years. Well, maybe that's too many years, but it has, it has, you know, from the beginning, because it was one of the first coding harnesses, it has all of that data. So it probably has, you know, close to the most amount of data, if not the most, of back and forths between coding agents and users looking to
+
+
+Danny Gershman (11:01.401)
+Two years maybe. Two years.
+
+
+Dustin Hilgaertner (11:25.186)
+Code. So, and not only that, but it all the other providers probably only have their own data of back and forth with their own model, right? But cursor has back and forths between all the different models. So it has codecs, back and forths, you know, thinking and writing files and tool calls and everything that's going on in your coding agent. It has anthropic, it has grok, it has a whole bunch of data, right? So
+
+
+That data is important because what you can do is you can take a model like you mentioned, Kimmy, and then you can RL train on the back and forth from all those different models and basically make Kimmy. And if you look at the data of like their benchmarks versus base Kimmy, like they legitimately did that. They made it way better at coding than it was on its own. and so that proves that if you have the data and then an open source model.
+
+
+Danny Gershman (12:13.059)
+Yep. Right. Yep. Yep. Exactly.
+
+
+Dustin Hilgaertner (12:21.91)
+you can approach what the frontier models are through RL training alone. Now they needed data centers, they needed you know, the GPUs in order to do that, which is why they signed that deal with sp with SpaceX. SpaceX needs the data and cursor needs the data centers.
+
+
+Danny Gershman (12:40.569)
+But not only that, like there is a like immediate, I don't know how big the effect is, but essentially like Cursor was renting data centers to train the models, because they don't have data centers. So they were basically renting compute from anthropic and open AI.
+
+
+Dustin Hilgaertner (12:53.528)
+Mm-hmm.
+
+
+Danny Gershman (13:01.593)
+To train their models because they're reselling them. So it was in their best interest to like get people to use cursor. And they probably were like, cool, we're getting money from the subsidize model usage. We're getting money from the renting. And then here you have SpaceX that comes in that can now immediately kind of stick it to anthropic and open AI by cutting into their margins and probably a large consumer of. I was just surprised that.
+
+
+Dustin Hilgaertner (13:04.365)
+Yeah.
+
+
+Dustin Hilgaertner (13:23.651)
+Mm-hmm.
+
+
+Danny Gershman (13:30.893)
+that that they took a Chinese model and trained on top of it. But I guess nobody cares anymore or maybe it doesn't matter. Or, you know, who knows? But yeah. I
+
+
+Dustin Hilgaertner (13:45.698)
+I mean they they I I guess theoretically was using a distilled version of Kimmy and not straight from I'm not sure what the the story is, but it's an interesting thing to look look into to see exactly how much distillation was happening in order to perhaps protect from whatever might be in the Kimmy model that is Nefaris. but yeah, I mean I also wonder whether the anthropic deal with spec with SpaceX to use data centers was unlocked.
+
+
+Danny Gershman (14:07.064)
+Yeah.
+
+
+Dustin Hilgaertner (14:15.116)
+By this because I know that Anthropic and XAI have been kind of at arm's length from each other. I think Anthropic cut off the XAI team from Claude at some point in the past. So they at least have some somewhat of a tense relationship. And there was a lot of speculation that Anthropic didn't want to work together with Grok or with XAI because they were worried about them getting data from Anthropic and using it to catch up and coding.
+
+
+but then suddenly they're working with XAI on data centers, and it happened right on the tail end of XAI signing a deal with cursor for the data. So it's almost like Anthropic said, well, they already got the data, so we might as well get the data centers, you know. and maybe that's what unlocked the deal. It's speculation on my part.
+
+
+Danny Gershman (15:01.581)
+Yeah.
+
+
+Danny Gershman (15:07.181)
+Yeah. Yeah. So I mean, basically like, you know, SpaceX is behind. They need to catch up. Obviously, the I I mean the IPO is I think there's the capital is to build data centers in space, which helps, you know, reduce cost for training and stuff like that. the probably the Colossus stuff is probably not doing as much as it could be doing.
+
+
+Dustin Hilgaertner (15:23.438)
+Mm-hmm.
+
+
+Danny Gershman (15:35.127)
+It's just maybe sitting there, a lot of the compute is not being used, because they're not their coding efforts are way behind or probably not moving as quickly. and so then cursor becomes like, you know, there's like a third player in the space, right? Because it's like really codex and cloud code that are the main ones, and then there's a third kind of player in the space. and I think Microsoft looked at cursor also in past.
+
+
+Dustin Hilgaertner (15:59.491)
+Mm-hmm.
+
+
+Danny Gershman (16:04.763)
+so but Microsoft also doesn't, I don't think they have their own models. so yeah, so it's just interesting, you know, because like Cursor like a year ago was a VS Code fork. Now it's a subsidiary of a company that's gonna be part of the most valuable IPO.
+
+
+And is a rocket funded company essentially, who would have thought like a year ago that it would be what it is, like kind of crazy the world that we live in that you could start out as like a VS code fork and be like this, like in a year.
+
+
+Dustin Hilgaertner (16:31.842)
+Yeah.
+
+
+Dustin Hilgaertner (16:45.25)
+Aren't they potentially a subsidiary? 'Cause I think there's still a ten billion dollar out that that XAI has where they could be like, Okay, we got the data, we don't like the rest. Here's ten billion dollars, you know, have fun.
+
+
+Danny Gershman (16:49.471)
+Yeah, yeah, yeah, for sure.
+
+
+Danny Gershman (16:56.291)
+Yeah. I mean still ten billion dollars is nothing to sneeze at.
+
+
+Dustin Hilgaertner (17:00.748)
+Yeah, nothing to sneeze at, unless I guess you're Elon Musk, in which case you might sneeze at
+
+
+Danny Gershman (17:02.499)
+So but I'm just saying like from the cursor angle, like I guess my storyline was like you're a VS, you decided one day I'm gonna fork VS Code and I'm gonna create like a better coding agent. And then like a year later, you're 18 months later, you're bit being like given 10 billion dollars. Like that's pretty amazing. Like that's the that's the landscape of like the types of bets people are making.
+
+
+Dustin Hilgaertner (17:12.331)
+Yeah.
+
+
+Danny Gershman (17:31.149)
+Like is it worth ten billion dollars? Who knows? The data's valuable. But yeah, just crazy. Like the world that we live in right now, like with as it relates to A Yeah.
+
+
+Dustin Hilgaertner (17:34.958)
+Mm-hmm.
+
+
+Dustin Hilgaertner (17:39.702)
+It's the power of being first, you know, like they got in there quick. They were smart enough to realize that this thing was going to be a market. I I don't know if they were that if they were that brilliant of knowing how big it was going to be, but they certainly knew it was a a market. They got into it. It ended up turning out to be the biggest market in all of AI in the in the beginning. And they rode that into
+
+
+Danny Gershman (18:03.182)
+Yeah.
+
+
+Dustin Hilgaertner (18:08.512)
+an amazing business. now it started to languish a little bit because now the big players are in there, the big money, the big data centers. And, you know, they're kind of like anthropic a little bit where they don't have the data centers. They don't have as much of the money, but they're even smaller than anthropic. They have even less data centers, even less money. So I think it's a great deal for them to, and you know it's
+
+
+It's kinda like the underdog story. They're the ones that aren't the frontier, you know, out of all the other players, they aren't the frontier, but they're, you know, still biting at the ankles and and keeping in in the realm, you know.
+
+
+Danny Gershman (18:50.435)
+Yeah. So this is what Cursor kind of shipped. they have cloud handoff, which is like remote. You basically can handoff to a web a web based console, which you can ostensibly do with Claude.
+
+
+Dustin Hilgaertner (18:59.278)
+Mm-hmm.
+
+
+Danny Gershman (19:10.221)
+You do you have mode rotation. So same way in claud code, you have plan mode, you have ask mode, you have agent mode. One thing I did find out is their auto mode. Once you set your their auto mode, you never have to change it again. So you can like literally like put it in like a mode where it will never ask you ever again if you want it auto. Like after you do it three times, it'll just say, Do you want me to set it so it's always auto mode? And yeah, so.
+
+
+Dustin Hilgaertner (19:34.551)
+Mm.
+
+
+Mm.
+
+
+Danny Gershman (19:40.205)
+That was interesting. could be bad.
+
+
+Dustin Hilgaertner (19:42.252)
+I think call has that, but you have to go into your like config and and change it. I don't know if there's an easy way to do it.
+
+
+Danny Gershman (19:47.267)
+Yeah. Yeah.
+
+
+Dustin Hilgaertner (19:53.634)
+I wish there was a plan mode though. I hate that plan asks me questions.
+
+
+Danny Gershman (19:53.657)
+They
+
+
+Danny Gershman (20:01.153)
+Yeah, so plan, ask, clarifying questions forward slash ask is read-only exploration. you also have the background agents are now called cloud agents, so you can run up to eight agents in parallel in one prompt via get trees. you could do a multitask, which basically I think claude is agent or workflow, where basically it breaks a request into chunks.
+
+
+And then it gets fanned out into subagents. But Claude seems to kind of do that automatically. there's a loop skill, so it's basically they have the Ralph Wiggum loop or the goal skill, which we we should talk about at some point. Basically, you run a prompt repeatedly or on a schedule until a condition is met. yeah, you can do automations, there's Jira integration.
+
+
+Dustin Hilgaertner (20:36.29)
+Mm-hmm.
+
+
+Dustin Hilgaertner (20:51.064)
+Yeah.
+
+
+Danny Gershman (20:58.937)
+They have auto review run mode, decide whether shell MCP or fetch calls run. and then they have an SDK, so they have a cursor SDK. But yeah, I mean, it seems to be like, you know, I mean, all these seem, it's hard to see the difference between them, other than the models. That really seems to be the difference. And yeah, so that was cursor.
+
+
+Dustin Hilgaertner (21:26.626)
+I mean, if I rewind all the way back to when, you know, we probably did episode three or four, I feel like everything is consolidated because back then it was like clawed code was just far better than everything else and nothing was even close. It was like I would talk to people and they would say they're using this or that, and I would say, Why aren't you using clawed code? You know. Nowadays, when people say they're using codecs, I don't say, Why aren't you using clawed code? 'Cause I know why they're using codecs because it's
+
+
+you know, in the same ballpark as Cloud Code. And likewise with Cursor, I don't say anything to people who are using Cursor because I assume that they're in the ballpark too. you know, I think there is maybe
+
+
+Danny Gershman (22:05.614)
+Yeah.
+
+
+Dustin Hilgaertner (22:13.07)
+You know, at some point you're so good at coding that every additional improvement isn't earth shattering. It's just incremental improvement. So I think that's what's happening is is, you know, it's it's just plateauing to the sense where I would expect a year from now all the coding tools are almost interchangeable.
+
+
+Danny Gershman (22:13.357)
+Yeah.
+
+
+Danny Gershman (22:40.471)
+Yeah. The models aren't that much different. Like, like I said, like as I was going throughout my day, like a lot of my coding is just creating tickets. Like it's not actually coding. I'm not steering anything, like with Crow. And I could tell you that like I didn't really see any difference. Like I didn't like my day didn't like it seemed indeterminate and indiscriminate.
+
+
+Dustin Hilgaertner (22:42.05)
+But I guess we'll find out.
+
+
+Dustin Hilgaertner (22:54.188)
+Mm-hmm.
+
+
+Danny Gershman (23:08.557)
+Like, okay, so I was coding and your crow was doing code review. So you reviewed everything that Cursor did with Claude. And I didn't find like, wow, this is really bad. Like, there's more code review cycles than normal. It was just a regular old day and really didn't notice a massive difference. Again, like it was like doing something complicated that required a more advanced model. What I'm starting to think is is that like it's just good enough. Like
+
+
+May you don't really need Opus to do what you're doing in every use case. And maybe matter if
+
+
+Dustin Hilgaertner (23:44.311)
+And once you once you get to the point that you're you're running like jobs and nets over your data, you know, like we were talking about with Crow, you can set up jobs and things like that that, you know, so I have jobs that once a day go check logs in production and find errors and other problems in the logs and then make tickets and assign them to me. And then my crow picks up those tickets and diagnoses them and fixes them.
+
+
+Danny Gershman (24:04.963)
+Yeah.
+
+
+Danny Gershman (24:08.526)
+Yeah.
+
+
+Dustin Hilgaertner (24:08.684)
+And then I have jobs that wake up and look for gaps in the ADRs versus our project and look for, you know, multi-tenant bugs and you know RLS or whatever else, whatever project we're we happen to be working on. I think that like the difference between a great model and a bad model at the end of the day just may end up being a little another cycle or two that you go through or more, you know, you you in other words, like maybe.
+
+
+Danny Gershman (24:14.382)
+Yeah.
+
+
+Danny Gershman (24:20.077)
+Yeah.
+
+
+Dustin Hilgaertner (24:35.35)
+Maybe there's more fish in the ocean to find, but your net eventually picks them all up. So what's the difference, you know?
+
+
+Danny Gershman (24:40.343)
+Yeah. Yeah. Yeah. That was my experience. Like I would use cursor. I would use codecs. Like I would use them for different things. even maybe certain tasks like where you're trying to like I even thought about like, hey, like I wonder if I had enough compute, and maybe this is a good segue into the news or noise. If I had enough compute, I would just run a like a coding model if I if there is one, like in hugging face.
+
+
+Dustin Hilgaertner (24:49.069)
+Mm-hmm.
+
+
+Danny Gershman (25:10.199)
+Like a free one and see if there was a difference. Like you run it in open llama and you know wire up Crow to use it for you know code review and or coding tasks. You know, obviously, like you know, you need the money to do it and it might be more expensive than paying twenty dollars a month. but yeah, so it's just interesting because I
+
+
+Dustin Hilgaertner (25:23.022)
+Mm-hmm.
+
+
+Danny Gershman (25:35.908)
+Just got a feeling like, wow, these things are more alike than they are different. And the models too. Like again, you know, people are like you said, people are saying these amazing things about mythos. And I'm sure it's really good at doing certain things. But I suspect that there's a the subsidy the subsidation and the convergence of the models, like are getting closer and closer to each other in terms of like
+
+
+All the data that they're getting is the same data. Like after you get like a hundred people coding in a programming language, you pretty much understand like how much more reinforcement learning training is really going to separate you from the pack. so yeah, that's that's my readout on cursor. And I'm cu I'm curious to hear about you know, the the Nvidia thing, because I think that that sounds interesting.
+
+
+Dustin Hilgaertner (26:18.648)
+Yeah.
+
+
+Dustin Hilgaertner (26:22.69)
+I
+
+
+Dustin Hilgaertner (26:32.234)
+And considering how all the different providers are, you know, essentially RLing off of each other, right? Just helping, you know, distill a little bit from each other. They're also converging because like when one gets a little bit ahead, all the other ones just train on that aspect that they want to be better.
+
+
+Danny Gershman (26:48.139)
+Or they just hire the people that help them get there and pay them a higher salary. Yeah. Just poach people.
+
+
+Dustin Hilgaertner (26:51.244)
+Yeah. Yeah. So it's it's it's it seems to be consolidating for a number of different reasons. And that's good for the developer, right? Because one thing that wouldn't be good for the developer is if Claud Code just increased their lead more and more and more and more until eventually you couldn't use anything but Claude Code. And then I can tell you with a hundred percent certainty that the model prices would not come down. They'd probably go up.
+
+
+Danny Gershman (27:00.91)
+Yeah.
+
+
+Dustin Hilgaertner (27:20.78)
+Right. And it would become more and more of like, well, you've got to be, you know, you've got to have a budget in order to do this stuff. But I think that as the coding tools consolidate, it's going to become cheaper and cheaper as they compete with each other. at least that's how it typically happens. So let's segue into news or noise. the one news topic I wanted to talk about was Nvidia's RTX Spark.
+
+
+So there's two components of this. One is that they they released you know Jensen formally announced RTS Spark as NVIDIA's new superchip for compact desktop PCs and laptops, building on the foundation of their earlier GB10 super chip. the headline is is that it's got up to 6,144 core Blackwell GPU.
+
+
+Up to 20 ARM cores, up to 128 gigabytes of unified memory, which is I think the big piece of it. and then the the side piece of this is that Microsoft is is partnering on this, and they have a you know a bunch of laptops that are coming out that are going to be powered by RTX Spark out of Nvidia, and it's really kind of a play at
+
+
+at all what Apple is doing. You know, Apple has really kind of forged the way of having, you know, the MacBook Pro with the chips and the Apple Silicon, you know, kind of vertically integrating within the hardware space to come out with a laptop that's able to be coherent and have enough memory and do all, you know, all the components you have to put together in order to have a good AI chip and and the power to do AI work on on a laptop.
+
+
+So this is really a a play at that, it looks like. And it I mean, just to they're saying that you can run like 128 billion parameter models on this RTS RTX Spark at a million token context. you know, where the 128 gigabyte of memory unified comes into play. so yeah, it's pretty impressive.
+
+
+Dustin Hilgaertner (29:46.404)
+I mean, those laptops are gonna be pretty powerful. There's some questions. I mean, if you dig into the rabbit hole of YouTube, you know, before release, there's people out there saying, well, how are they gonna you know, given the amount of power draw on, you know, what people can see today, like with those components outside of RTX Spark, how are they gonna get a laptop that has good battery power based on that? They're gonna have to throttle it in some way. So we'll have to see just how powerful it is when it's released.
+
+
+But you know, based on the way they're hyping it up and saying you're gonna be impressed by it, you know, people are pretty interested to see how it goes.
+
+
+Danny Gershman (30:24.793)
+What's with the what's with the lap what's with the laptop form factor?
+
+
+Dustin Hilgaertner (30:31.469)
+good question. like why wasn't this a desktop release? I don't know, but the chip is incredibly small, so it fits in the laptop. I think that's maybe one piece of it.
+
+
+Danny Gershman (30:45.475)
+Wait, like like why not like a Mac Mini type form factor? Like why a screen and a you know
+
+
+Dustin Hilgaertner (30:51.855)
+Mm-hmm. Well, I think the idea is that you could already build this type of stuff in a in a desktop by putting the various components together. you know, I mean that's what they're doing in the data centers in many cases. and I think this is the first kind of idea of like, no, no, no, this isn't something that you know, you're taking you're taking what's in a data center and putting it underneath your desk.
+
+
+Danny Gershman (30:57.699)
+Mm-hmm.
+
+
+Dustin Hilgaertner (31:21.827)
+This is like in the device. This is the future. You're going to take it with you. You know, you're going to be offline and be running this. Gaming as well. It's a gaming laptop that apparently can do, you know, top line gaming. I know that's another piece. I mean, that's actually probably like half the news. You know, a lot of the people are like, gaming is back. this is the part that's actually pretty cool. Is it bakes all of the local, like it's it's embedded with the
+
+
+Danny Gershman (31:22.093)
+Yeah.
+
+
+Danny Gershman (31:27.405)
+Is this for like gaming, maybe? Yeah.
+
+
+Dustin Hilgaertner (31:50.594)
+with the OS in such a way where like the OS can you leverage the AI. so that means that like you're gonna have games that come out in the future that require this chip because they're going to be running on device AI. So all those you know all those things where you're wondering like when am I gonna get games where I'm talking to characters that evolve and have you know soul and and you know are talking back to me like Chat GPT. the reason why you don't have that is because
+
+
+Currently is because A, the devices are not powerful to do that type of stuff on board. And B, if they were to go out and do API calls, you'd be ended up spending $100 a month on your game just to play it. so the reality is that this is what unlocks that. You know, if you want to be playing you know, the new GPT or GPT GTA Grand Theft Auto and be running around and you know.
+
+
+Danny Gershman (32:37.902)
+Yeah.
+
+
+Danny Gershman (32:43.651)
+GTA sex.
+
+
+Dustin Hilgaertner (32:49.251)
+Having real conversations with the characters and getting unique, you know, pathways through the game that others don't encounter because it's all LLM being generating, then you're gonna need something like this on the device in order to make it affordable. and then also from our perspective, like, you know, I love Opus and
+
+
+Danny Gershman (33:04.281)
+Yeah.
+
+
+Dustin Hilgaertner (33:14.767)
+GPT and Grok and all that kind of stuff. And I use it every single day for my job. And, you know, I get a amazing productivity from it. But at some point, I'm going to want all that productivity to be on my device so that I don't have to have all this data flowing out to the providers for God knows what they're doing with it. So, you know, right now it's an acceptable loss because you don't have another choice.
+
+
+Danny Gershman (33:32.717)
+Mm. Right.
+
+
+Dustin Hilgaertner (33:44.068)
+But at some point in the future, I'd like the idea of privacy, you know. I'd like the idea of there being not there's not a provider out there that knows more about me than maybe I do, you know. so I think that this is gonna be this is the beginning of local AI at ski, you know, at you know, frontier levels almost. So
+
+
+Danny Gershman (33:56.537)
+Right.
+
+
+Dustin Hilgaertner (34:10.287)
+Pretty excited about that. Obviously it's not out there. You can't go out there and see reviews of people using it yet. So we'll have to see how much it matches up with the hype. But it looks pretty solid based on the specs. It looks pretty impressive.
+
+
+Danny Gershman (34:25.187)
+Do you know if there's a price point?
+
+
+Dustin Hilgaertner (34:28.217)
+Well, I know in order to I know the the just the RTX Spark, you know, sort of little mini box that they're selling that NVIDIA selling is like I think it started at 2,000 something and now it's all the way up to 4,000 or 5,000, just based on the GPU prices fluctuating and going up. so if it takes five thousand dollars just to buy the RTS Spark, I can't imagine that putting a monitor on.
+
+
+keyboard and everything like that, it's going to make it cheaper. So it's probably going to be over $5,000 for the laptop at least.
+
+
+Danny Gershman (35:04.323)
+Yeah. Yeah, I wonder if they'll get into the cell phone market or like mobile device market. Like being able to run these types of models, like it'll be interesting to see next week is a Monday is Apple Developer Conference to see what changes are happening in their Apple intelligence platform, which is really not anything. It's I mean Siri is just not.
+
+
+It's terrible. You know, we can't do anything with it in terms of using AI at all. So it'll be interesting to see, you know, I think there's a lot of there's a lot of money being left on the table in terms of AI usage. I mean, I have stuff I can run on my phone, the the processor power inside
+
+
+the mobile devices, particularly the I have an M4 or M5 iPad Pro. And you can do some pretty amazing things with offline models directly on the iPad.
+
+
+Dustin Hilgaertner (36:12.655)
+Mm.
+
+
+I mean, I like Apple. I have a lot of Apple devices, but I don't use anything really I have everything turned off related to AI. not because I'm trying to be like, you know, privacy oriented or a Luddite or anything like that. It's because they suck. They're just they're worse than having them turned off. You know, like anytime I get a notification and it tries to like
+
+
+Danny Gershman (36:41.581)
+Yeah.
+
+
+Dustin Hilgaertner (36:45.791)
+Summarize the thread. First of all, you've got like what a line and a half and a notification to summarize something. So it's just it's the design of it from the beginning was never gonna work. It's just like worse than anything. yeah, I can't think of anything that I use from Apple related to AI. In fact, I think Apple would have nothing related to AI if it wasn't for the fact that they have MacBook Pro with
+
+
+Danny Gershman (36:59.662)
+Yeah.
+
+
+Yeah.
+
+
+Dustin Hilgaertner (37:14.695)
+chips and everything like that. It's really their only story at all related to AI, is the hardware side. You know, which is pretty impressive. But now they're gonna get some major competition from the big boy in the room when it comes to hardware. So, you know, can't be if you're Apple, this isn't good news.
+
+
+Danny Gershman (37:33.71)
+Yeah.
+
+
+Danny Gershman (37:37.912)
+Yeah. So supposedly next week they're talking about Siri 2, which is a completely redesigned AI assistant featuring deep personal context, on screen awareness, cross-app capability. They integrate with Gemini, which we knew about. so they I got rid of their they basically have Gemini running in their own private cloud.
+
+
+Dustin Hilgaertner (37:47.171)
+Mm.
+
+
+Dustin Hilgaertner (37:55.63)
+Mm-hmm.
+
+
+Dustin Hilgaertner (38:04.719)
+Mm-hmm.
+
+
+Danny Gershman (38:04.981)
+So yeah, for enhanced security, whatever that means. So it'll be interesting to see next week. Obviously whatever they release won't be available until like September.
+
+
+Dustin Hilgaertner (38:15.737)
+So they finally they finally got to the point where they realized their Siri should just wire up to wire up to the frontier models, let them do the work. And someone checked Bezos's pulse? Like, where the hell is my when is my Alexa gonna stop telling me dumb stuff all the time? You know, I'm gonna have to throw all those things out and and abandon it, but I'm waiting for them to finally do what if I work for them, I could probably roll it out in a in a couple of months.
+
+
+Danny Gershman (38:20.221)
+yeah.
+
+
+Yeah. Yeah, yeah. We we we
+
+
+Danny Gershman (38:33.827)
+Yeah.
+
+
+Danny Gershman (38:38.062)
+Yeah.
+
+
+Dustin Hilgaertner (38:44.633)
+Just hook it up to the providers and let people ask questions through Alexa with the providers. Geez, it's a terrible experience.
+
+
+Danny Gershman (38:51.471)
+Yeah.
+
+
+Dustin Hilgaertner (38:55.182)
+Sad.
+
+
+Danny Gershman (38:56.397)
+Yeah.
+
+
+Danny Gershman (39:00.196)
+Yeah, what else? What else in news or noise?
+
+
+Dustin Hilgaertner (39:06.295)
+Yeah, so
+
+
+We also have just a minor thing. GitHub's co-pilot has has shifted their billing. they're pausing new signups for Copilot Pro and Pl Pro Plus and announced the move to usage-based billing starting June first. so four days ago. No more subsidized usage. their market share has dropped from 67 to 51 percent.
+
+
+Danny Gershman (39:29.987)
+No more subsidized usage.
+
+
+Dustin Hilgaertner (39:40.545)
+you know, while cursor has to give you an example, cursor has reached two billion ARR and Claude Code has grown sixfold during that period of time. So Copilot has has dropped what 16 or yeah, 16%. while all the others have done multiples of of everything. So that's pretty
+
+
+Pretty horrible. And that's with my experience too. I mean, if I hear someone's using Copilot, I still say, Why aren't you using Claw Code? Why aren't you using Claw Code or Codex or anything? Why don't you just write it by hand at this point?
+
+
+Danny Gershman (40:18.884)
+Yeah.
+
+
+Danny Gershman (40:24.579)
+Yeah. I wouldn't be surprised if soon they just decide to abandon it altogether.
+
+
+Dustin Hilgaertner (40:31.62)
+Yeah, you know, I put Microsoft in the same category as Meta, where they seem to be like, you know, on the bench trying to figure out how to get into the game. And, you know, every single time they get an opportunity to get on the field, they trip and fall, and someone else takes their spot. you've got the AI coding arms race. We kind of alluded this to to to it a little bit. you have Google with anti-gravity.
+
+
+Danny Gershman (40:41.902)
+Yeah.
+
+
+Dustin Hilgaertner (41:01.928)
+they just came out with Gemini 3.5 Flash, which is from what I can tell, not too great. it's expensive, uses a lot of tokens, and underperforms other models at the same price range. cursor pushed out Composer 2.5, which we talked about earlier. Windsurf, which we have, which I I haven't even heard about that in a long time. added Devin, which is another thing I haven't heard about.
+
+
+in a while. they added Devon support. Cairo, which is from Amazon, another player in the distance, introduced a new credit model. on the model side, Anthropic shipped Opus 4.8.
+
+
+Dustin Hilgaertner (41:53.444)
+Which, you know, had
+
+
+I can't even tell the difference, honestly, between four point seven and four point eight. It seems like it's maybe a modest change, if at all.
+
+
+Dustin Hilgaertner (42:11.406)
+And then there's XAI. XAI has come out with they're calling it Grok Build, I think, which is their CLI coding agent. or TUI ish, I guess I should call it. so that's that's something that's notable.
+
+
+Danny Gershman (42:18.649)
+Yep. Yep. Yep.
+
+
+Danny Gershman (42:30.253)
+Yeah, and I did mention that they did add composer as a choice for a model in the in there.
+
+
+Dustin Hilgaertner (42:37.424)
+It's gonna be interesting if they end up buying cursor. What happens to Composer and Grok? Do they combine? Does Grok just end up are all training off of Composer? You know, what's the what's the future of that?
+
+
+Danny Gershman (42:42.766)
+Yeah.
+
+
+Yeah.
+
+
+Danny Gershman (42:49.325)
+Yep, yep. Or both.
+
+
+Dustin Hilgaertner (42:52.686)
+Yeah. Yeah.
+
+
+Danny Gershman (42:54.243)
+Said both. Yeah, is is is is the Grok model, whatever it is, Grok code or whatever it is, what is it trained on? Is it trained on tweets?
+
+
+Dustin Hilgaertner (42:56.506)
+So
+
+
+Dustin Hilgaertner (43:12.72)
+Yeah.
+
+
+Danny Gershman (43:14.049)
+So I'm not
+
+
+Dustin Hilgaertner (43:16.26)
+Which is good timely information, but is not like the most
+
+
+Danny Gershman (43:20.708)
+Yeah.
+
+
+Dustin Hilgaertner (43:21.508)
+You know, it's not like the most sophisticated of writing.
+
+
+Danny Gershman (43:25.551)
+Right.
+
+
+Dustin Hilgaertner (43:27.844)
+So the combined of the two would probably make it much better at coding, especially with composer's data.
+
+
+Danny Gershman (43:31.694)
+Yeah.
+
+
+Danny Gershman (43:36.504)
+And I'm sure you want to be coding while you're driving in your Tesla. Which by the way, which by the way, there's now a Apple CarPlay app for Grok, which is like pretty cool that I could actually talk to Grok while I'm driving in my car, my non-Tesla.
+
+
+Dustin Hilgaertner (43:40.6)
+Yeah. Even better, I want my Tesla to be coding.
+
+
+Dustin Hilgaertner (43:57.249)
+nice. That's pretty cool.
+
+
+Yeah.
+
+
+Danny Gershman (44:02.164)
+uses like the Grok app on my phone, obviously. So it's like
+
+
+Dustin Hilgaertner (44:05.912)
+I can say hey grok in my car and it just wakes up and starts talking. And however, I let my grok subscription I had, you I had grok heavy with the most expensive grok subscription and I let it lapse because I hadn't really been using Grok a lot lately, and I noticed that my car
+
+
+Danny Gershman (44:10.946)
+Nice. Yeah.
+
+
+Dustin Hilgaertner (44:31.266)
+Only lets me do a certain number of requests to Groc before it tells me I'm rate limited. So I'm like, man, I guess I gotta upgrade my subscription a little bit if I use that more often. but yeah, overall I think that Grok is kind of like plateaued a little bit. I think that they need to
+
+
+have another step up to get to where the the other players are. I don't use it as often as I used to in the past when there was a period of time in the past where it was actually probably better at answering questions and
+
+
+Getting you good depth and understanding the sort of physics of the problem and everything like that. The the axioms and the variables. but now it may still be better at that, but it's now far behind all all the other frontier models in terms of other things. So it's hard to find time for it.
+
+
+Yeah, so a few things like Claude came out with this feature called workflows. And funny enough, the way to the way to start using it is you just mentioned the word workflow in your prompt, which is really annoying because you might have an app that has, I mean, workflow is probably one of the most common words used in engineering. in coding, you're gonna have tons of variables or objects or things like that that have workflow in it in some way or another. So now, you know.
+
+
+Feel bad for anyone out there with a class called workflows, because anytime you mention that class, it's gonna kick off this new workflow feature in quad code, which by the way, they turned it off. So you can opt out of it now and then you can save yourself from that problem. But in the beginning, when it first rolled out, it would start doing workflows, this new workflow concept, which by the way, for the life of me, I can't figure out what the difference is. I mean, I can when I read it, but like in the beginning, I was like, what's the difference between workflows and goals? Right.
+
+
+Dustin Hilgaertner (46:35.342)
+Like workflows is this idea that it kicks off a whole bunch of subagents around some sort of task and then it completes when they all find consensus. And then goals is that it kicks off a thread that's working on a problem until it it checks off all the items on some sort of list that you've given it. So you have to pre- it's, you know, goals is kind of like a Ralph Wiggle loop in the sense that you have to provide it upfront with its ability to figure out.
+
+
+almost deterministically whether it's done. And then workflows is almost like
+
+
+It reminds me a little bit of the idea of like do a code review and a fix in a loop and wonder if it ever gets to the point where it says there's no more items. Cause it needs all the models to converge on a consensus. So that could run for a long time as they both second guess each other over and over and over in a loop. So, you know, it's it's a good question about whether when do models approach consensus? Do they ever get into a somewhat infinite loop of non-consensus?
+
+
+Danny Gershman (47:23.268)
+Yeah.
+
+
+Danny Gershman (47:29.304)
+Yeah.
+
+
+Dustin Hilgaertner (47:41.231)
+I think anecdotally, I saw someone on the web said they kicked off workflows on a really tough problem and it ate through 60 or 70% of their of their five hour limit. So you can do some absolutely massive token usages with workflows, which is why it was kind of annoying that you could inadvertently kick it off by mentioning the word workflows.
+
+
+Danny Gershman (48:06.531)
+Yeah, think the difference between workflow is that workflows can execute multiple agents work in parallel. So if you have tasks that are can go independent of each other.
+
+
+Dustin Hilgaertner (48:16.389)
+Mm-hmm.
+
+
+Dustin Hilgaertner (48:22.608)
+Uh-huh.
+
+
+Danny Gershman (48:22.689)
+it will allow you to get to a goal in faster. A goal is a single agent where you need sequential sequential operations. So now theoretically you could probably combine them together.
+
+
+Dustin Hilgaertner (48:32.304)
+Mm-hmm.
+
+
+Dustin Hilgaertner (48:36.868)
+I mean goal could use sub agents like they do automatically, like with Explorer, et cetera. But I guess like workflows is different. It's not when it says multiple agents, it means multiple like top level agents as opposed to sub agents. Like each of your agents that are going and doing things could then do its own sub agents. I guess.
+
+
+Danny Gershman (48:39.491)
+Yeah. Yeah.
+
+
+Danny Gershman (48:55.181)
+I don't know that I don't know that it's distinct to that. I think it's you know because when you create like a plan, like the plan might say to execute them in parallel, but it is the it is the it is the building of the plan that figures out to do that. Like whereas you may want to explicitly
+
+
+Dustin Hilgaertner (49:05.039)
+Mm-hmm.
+
+
+Danny Gershman (49:22.979)
+Tell it, hey, this is a workflow. Don't think about it. Like it might be it's a deterministic way to say run these in parallel versus you building a plan and it deciding to use subagents is something that Claude Code decides to do for itself. Typically, you don't need to think about that level of detail.
+
+
+Dustin Hilgaertner (49:33.262)
+Mm-hmm.
+
+
+Dustin Hilgaertner (49:44.271)
+Yeah.
+
+
+Dustin Hilgaertner (49:50.437)
+You know what's funny is I really need to s get my head around goals and workflows by starting to use them. All the times that I've used workflows so far has been on accident. And then with goals, I just haven't found the right opportunity to use goals yet. you know, I I I have thought about the idea of like, you know, when you make a huge multi-phase plan.
+
+
+Danny Gershman (49:57.54)
+Yeah.
+
+
+Danny Gershman (50:01.444)
+Yeah, yeah.
+
+
+Dustin Hilgaertner (50:19.97)
+And you break that plan into separate tickets. I want to try taking goal, or maybe workflows is another opportunity, but I think it's more likely goal because there's dependencies. With workflows, I think you mostly want to do things in parallel. so just make it a goal of taking the whole epic and all the sub tickets and say, I want them all done and in a single branch, meaning merged together at the end.
+
+
+Because that's one thing that's sometimes a little bit annoying about breaking a a a task, an epic into multiple sub pieces is that, you know, at least according to our tooling and what's available in the the harnesses themselves.
+
+
+You you certainly in the harnesses themselves don't have something that combines all that back into one release candidate. and then in our tooling we haven't yet developed something like that. So maybe it's something we do. But maybe the goal thing is an interesting way of getting that same result without having to do any tooling.
+
+
+Danny Gershman (51:28.855)
+Yeah,
+
+
+For example, like say you wanted to do like deep research, like a workflow is a good example of that, where you can spawn off multiple research activities in parallel. It doesn't matter when they're done. They're not dependent upon each other. Whereas like a goal is like you need to do this and then this and then this and then this. Like you wouldn't test in parallel, you would only test after you're done. So yeah.
+
+
+Dustin Hilgaertner (51:38.736)
+Mm-hmm.
+
+
+Dustin Hilgaertner (51:50.094)
+Yeah.
+
+
+Dustin Hilgaertner (52:00.175)
+Hmm. Makes sense.
+
+
+Danny Gershman (52:02.551)
+Yeah.
+
+
+What about this I don't know if you saw today there was
+
+
+There's this thing where the US government is gonna potentially take a stake in open AI.
+
+
+Dustin Hilgaertner (52:22.182)
+boy.
+
+
+Danny Gershman (52:23.939)
+Yeah, something called the it's a like a fund like that the U the American citizens would own.
+
+
+Dustin Hilgaertner (52:32.708)
+Like the same thing they did with Intel.
+
+
+Danny Gershman (52:36.279)
+I don't know what that is, but yeah, basically like they met
+
+
+Dustin Hilgaertner (52:42.51)
+Or they made Intel give them like a ten percent stake or something. I think it was Intel.
+
+
+Danny Gershman (52:46.403)
+Yeah, basically OpenAI, Sam Waltman and the White House are in ongoing talks about a possible government stake in AI, the AI company. Confirmed Friday by CMBC. The I the discussions have been going on for a year. Altman suggested the idea in 2025. something called a public wealth fund. That means OpenAI said the fund could invest in diversified long-term assets.
+
+
+Dustin Hilgaertner (53:09.646)
+Mm.
+
+
+Danny Gershman (53:16.227)
+That will enable citizens to participate in the upside of AI growth. No official investment terms have been decided.
+
+
+Dustin Hilgaertner (53:25.018)
+So it's kind of similar to like what the Saudis and other countries in the in the have with around the oil wealth. the idea of setting up like a sovereign wealth fund that somehow allows, you know, the the citizens to maybe get distributions from it or some sort of benefit from it over time.
+
+
+Danny Gershman (53:33.079)
+Yeah.
+
+
+Danny Gershman (53:47.565)
+Yeah. Yeah.
+
+
+Dustin Hilgaertner (53:50.746)
+I mean it seems to have worked out well for some of the Arab nations, so you know, I think that it's worth investigating. The part that worries me about anthropic and about open AI, and mainly about anthropic, is that
+
+
+Dustin Hilgaertner (54:11.523)
+A lot of people, you know, if you're out there and you hear a lot of negative news about AI, like it's gonna take your job and it's blackmailing people and you can't control it. It's gonna spin out of control and damage somebody, you know, it's gonna hack the whole planet. We need to stop people from having access to it until we figure out more. It's not like independent researchers that making those articles. It's literally like anthropic and one or two other providers that are doing that.
+
+
+Like they are literally putting out their own bad press. And you might wonder why they're doing that. Why would you put out bad press about yourself? And in my opinion, they're exaggerating it because they're trying to make it sound like, you know, remember that Dario from Anthropic, the you know, the CEO, who by the way is not a software engineer, right? He's an AI researcher.
+
+
+Danny Gershman (54:40.089)
+Yeah.
+
+
+Dustin Hilgaertner (55:06.435)
+He was saying that software engineering is going to be done in six months, right? We're going to have it all automated. Well, it's first of all, you don't do it. So how do you know what it entails? But second of all, I don't even think first of all, he's hiring software engineers while he's saying that. So like I'd be interested to see what the interview was like. Am I only going to be here for six months? no, we're just telling everyone that. you know, it it's hard to believe that they even believed it when they said it.
+
+
+But it's like this this mode they're in trying to hype up investors so that they can get the next round of funding that they need. but there's also, in my opinion, kind of a nefarious ar aim behind it, which was that they're trying to get the government to like close the door behind them so that nobody can catch up behind them by by saying what we're doing is so dangerous, it needs to be regulated, it needs to be
+
+
+There need to be like waiting periods before you can release a model until it's we're we figure out whether it's safe or not. And all these things that and they want to be one of the blessed companies that can do it. And then everybody else has to either work for that company or not do AI. and I think that's a mistake. First of all, I think it's the way that we're gonna lose the AI race and not be the leader in that industry. And second of all, I just think it's
+
+
+You know, bad business. I mean, you're not i i if if the government has to give you thumbs up in order for you to release your AI model, I mean, we all know what's gonna happen at the end of the day is we're not gonna release a lot of AI models. It's gonna be very expensive to do so. It's gonna be a barrier to entry, no startups, no innovation. It's gonna be like a monopoly to some extent, in my opinion.
+
+
+Danny Gershman (56:47.533)
+Yeah.
+
+
+Danny Gershman (56:55.661)
+Yeah. Speaking of which, there was an executive order side two or two executive orders signed this week, but there was one specifically that was signed today. And it basically elimin mandates that multiple vendors to eliminate single points of failure, addressing the government's over reliance on anthropic. No vendor can interfere with military decision making or impose restriction on lawful use.
+
+
+Which resolves the anthropic impasse. rapid deployment of frontier models is critical. So something about like a 30-day period, next generation classified computing facilities enable broader adoption. the June 2nd voluntary testing framework allows innovation while maintaining security vetting.
+
+
+Multiple vendor requirement reduces anthropics moat and negotiating negotiating the leverage with the Pentagon. investment in Maven and Palantir integration becomes less strategically critical if the Pentagon can freely substitute OpenAI for other vendors. which part of the
+
+
+kind of success, I guess, in some of their most recent theaters has been Maven being integrated into using anthropic models. Yeah. I haven't read the whole, I'm just reading a summary of the the thing. So
+
+
+Dustin Hilgaertner (58:22.629)
+Mm.
+
+
+Dustin Hilgaertner (58:30.597)
+Yeah, I mean that's indicative of of part of the issue with I kinda with how anthropic has been with it with the government as well, is like
+
+
+I don't know. I mean
+
+
+Danny Gershman (58:44.237)
+Yes, it so does it force does it force anthropic to remove their guardrails, their ethical positioning statements from February about using the models that cause the impasse. does it force their hand because they're it now becomes a competitive disadvantage?
+
+
+To be so restrictive.
+
+
+Dustin Hilgaertner (59:08.943)
+Yeah.
+
+
+It's good question. I don't know.
+
+
+It's
+
+
+Dustin Hilgaertner (59:22.093)
+If I were running Anthropic, I would do things a little bit differently. But, you know, then again, I'm not running Anthropic, so I can't. Doesn't mean anything at all for me to say that. but hats off to them. I mean, they've done an amazing job. I don't think anyone thought that they would be where they are today. and there's certainly we talk about mistakes that they're making and things we disagree with, but you just can't.
+
+
+deny the fact that they're doing a great job in terms of the efficacy of their product and everything like that. And the models are great are great. you know, they're trying to do anything they t can to maximize their d you know, maximize their advantages and minimize their disadvantages. And they have a few disadvantages. So, you know, they're trying to find the pathway that allows that to win.
+
+
+Danny Gershman (01:00:18.029)
+Yeah. The executive orders, also like the one from June second, has like language in it that seems to be driven by some of the claims of mythos.
+
+
+Like one of the things in here is like the order directs the attorney general to prioritize enforcement against individuals who use AI to illegally damage or access computer systems, steal data, or facilitate any other criminal activity. So it seems like a lot of this and I know that the N NSA and Project Glasswing, which is the the kind of those people who are kind of allowed to use
+
+
+Mythos ahead of the general release. I wonder if this is around maybe the NSA saw stuff and was like, shit, like this could actually cause really bad damage.
+
+
+Dustin Hilgaertner (01:01:00.848)
+Mm-hmm.
+
+
+Danny Gershman (01:01:13.719)
+And we need to kind of get ahead of this. So a lot of that reads like not only the models that are being built now, but in the future, that the government, the US government, has the ability to preview these models before the general public does, so that they can understand how it may affect national security.
+
+
+Dustin Hilgaertner (01:01:37.019)
+Yeah. Which
+
+
+First of all, if I were to think if
+
+
+Danny Gershman (01:01:41.421)
+Without bur without burdening without burdening innovators at the same time.
+
+
+Dustin Hilgaertner (01:01:45.606)
+First of all, if I were to think of all the people in the world that I want to want to evaluate the model to tell me how dangerous it is, the government, you know, knowing what I know about, you know, the the efficiency of the government, I mean, do you really think that they're gonna be able to look at a model and say, This is safe or this is not safe? You know, and then how long is that gonna take? You know, in my experience
+
+
+I would think that they're not going to be very well equipped to do that because you kind of have to be an AI researcher in the first place to evaluate how dangerous a model is, or at least be in the realm. And then second of all in government the incentive is to say it's not safe, because if you say it's safe and then it becomes not safe, it's it's your butt, you know? So, you know, it's
+
+
+Danny Gershman (01:02:35.236)
+Yeah.
+
+
+Dustin Hilgaertner (01:02:38.363)
+You know, look at how look at how zoning, look at how getting approved for a data center and getting approved for like a power plant is. You know, some people wait ten years and then get rejected, you know. So like is it gonna be another one of those situations where now it takes you ten years to get your model out, you know, because someone some government bureaucrat is trying to figure out whether it's dangerous or not. And, you know, they're not even
+
+
+the right person to be able to figure that out. So that's the kind of thing that worries me.
+
+
+Danny Gershman (01:03:10.436)
+Yeah.
+
+
+Dustin Hilgaertner (01:03:16.404)
+And
+
+
+Dustin Hilgaertner (01:03:20.943)
+Not only that, but I also don't believe, I don't believe something I can't see, right? Like I don't believe in hype. Like in Austin, you know, everyone talks about Franklin's barbecue, and I'll probably get hate for this because everyone will say it's amazing. But everyone's like, Franklin's bar Franklin's barbecue is the best barbecue place. And then I ask people, you know, have you been to Franklin's barbecue? And they're like, No, I haven't, but that's what I heard, right? And you gotta line up at like 6 a.m. and you gotta wait there on
+
+
+three hour line to get Franklin's barbecue. By noon, they close because they run out of barbecue every day. And it's like you can't find anybody who's had it, but everyone knows it's the best. And, you know, I'm sure they have great barbecue and, you know, it's probably great. But there is something to say about like making people wait on lines, making it something scarce, making hyping it up in the background, people tend to, you know,
+
+
+Danny Gershman (01:04:01.294)
+Yeah.
+
+
+Dustin Hilgaertner (01:04:16.229)
+You know, it's the same reason why clubs keep a line out the door because they want everyone who drives on the street to be like, Wow, that that club is popular, you know?
+
+
+Danny Gershman (01:04:24.456)
+Did you ever see what was it, the night at the Roxbury, where they're like, we're gonna make the inside of the club the outside. And the outside is like the inside.
+
+
+Dustin Hilgaertner (01:04:35.697)
+So everyone's dancing outside, but you gotta go inside to wait online to get out.
+
+
+Danny Gershman (01:04:37.443)
+Yeah. You're like in the club, you're like and it's really the outside, because the outside is more interesting.
+
+
+Dustin Hilgaertner (01:04:49.777)
+That's funny. So it's like I wanna see this mythos, you know.
+
+
+Danny Gershman (01:04:55.437)
+Yeah, I mean, I I I sent you both of the articles, like the executive orders. They're not long. But yeah, they basically sh try to strike a balance between I mean, there's gotta be a reason why these c are coming out now and the timing of them. Certainly I think it's some of the impasse with anthropic. Clearly, like the government is
+
+
+Dustin Hilgaertner (01:05:04.933)
+Mm-hmm.
+
+
+Danny Gershman (01:05:22.061)
+I mean executive orders are only as good as the people that are executing on them. But yeah, I mean th they're just yeah. Maybe I'm reading too deeply.
+
+
+Dustin Hilgaertner (01:05:31.845)
+Remember when Anthropic released those skills, which we know because we work with skills all day that skills is just a folder of markdown files, right? It's just a markdown file, right? Remember when they released all those skills for the different industries and the media talked about it for months? Like, legal is gonna go out of business. I was like, do they know that this is just a markdown file? Like, it's it yeah, skills are awesome. I use them every day, but you know, there's a lot of this idea of like high you know, the
+
+
+Danny Gershman (01:05:36.919)
+Yeah. Yeah.
+
+
+Danny Gershman (01:05:52.461)
+Yeah.
+
+
+Dustin Hilgaertner (01:06:01.391)
+The those that are, you know, kind of trying to understand the AI market from the outside, they take these things and they hype them up. So it's like I don't, you know, I'll believe it when I see it. When I can touch Mythos and run it on a project I've had and it finds a whole bunch of vulnerabilities that I never even considered, then I'd be like, okay, this is cool. But remember, at the at the end of the day, it's not like some like brilliant new model. It's essentially like what Opus that's RL'd for looking for issues, you know.
+
+
+Danny Gershman (01:06:14.212)
+Yeah.
+
+
+Danny Gershman (01:06:30.585)
+Yeah.
+
+
+Dustin Hilgaertner (01:06:31.314)
+you know, so is what it is.
+
+
+Danny Gershman (01:06:34.659)
+Yeah. Yeah. Well, this was good. Next week we will I don't know, maybe we should talk about goals and workflows. There's a couple things we could hit on. yeah. Yeah. Thanks everybody for joining. See you next week.
+
+
+Dustin Hilgaertner (01:06:48.911)
+I had to run some workflows and some goals.
+
+
+Dustin Hilgaertner (01:06:55.663)
+Okay.

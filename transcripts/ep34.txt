@@ -1,0 +1,1322 @@
+Danny Gershman (00:36.302)
+Welcome everybody to Before the Commit episode 34. Happy one year anniversary Before the Commit. Can you believe it? It's been a year. Feels like we just started. Crazy. So this episode we're gonna go through some of our YouTube shorts and kind of be like we were right or we were wrong or just laugh at some of our thinking back then.
+
+
+Dustin Hilgaertner (00:47.394)
+Thank
+
+
+Danny Gershman (01:04.576)
+And yeah, so we're going to start today with leading with some stuff about Grok 4.5. We're trying to figure out what to talk about. And there's certainly stuff always going on in the news, but the SpaceX IPO was, guess, three weeks ago. And prior to that, we covered that you had reported prior to the IPO that they had intended to acquire Cursor.
+
+
+for 60 billion or alternatively $10 billion just for the data or data rights agreement. Ultimately they acquired them. It's crazy to think that $60 billion like is just, know, we're just going to go acquire a company for $60 billion. Likely for all their training data, probably for their customers. But yeah, so shortly after...
+
+
+Dustin Hilgaertner (01:54.914)
+Thanks.
+
+
+Danny Gershman (02:02.606)
+that Grok 4.5 was released. I've been using it for some stuff, not really putting it through the paces too much. I should. But using Crow, you can set a different agent harness for different types of activities. So for example, you could do one for schedule jobs, one for your manager session, one for code reviews, and one for your general.
+
+
+and so I'd been like, trying to conserve my tokens on Claude for actual coding work. And then, kind of the more of the maintenance side of things like code reviews and, other, other things, non-coding like non primary coding sessions using grok four five, and honestly didn't notice a difference. I honestly don't pay attention too much to what crow's doing. So to be fair, didn't really.
+
+
+Dustin Hilgaertner (02:59.756)
+Mm-hmm.
+
+
+Danny Gershman (03:02.468)
+have a way to measure it, but I didn't notice a degrading set of performance. What I will say is that think cursor, you should try cursor out because I find it doesn't require as much babysitting as Claude does. I know you could switch to auto mode and Crow now has the auto coding mode. I haven't used it, but yeah. anyway, so yeah, just, yeah, go ahead.
+
+
+Dustin Hilgaertner (03:24.353)
+Mm-hmm.
+
+
+Dustin Hilgaertner (03:29.559)
+Well, I mean, it's been a while since I've used cursor. I, you know, used the OG version of cursor all the way back when it was sort of first in the harness market. But once I moved on to cloud code and then at some point I evaluated codecs and things like that, I never really went back to cursor. So I'll need to check it out again. Does it have a CLI that integrates well with
+
+
+Pro, I guess it does is what you're saying.
+
+
+Danny Gershman (04:01.069)
+Yeah, I actually added support for it. mean, it doesn't support a hooks as far as I know, not to the extent. I mean, I think that's one thing that Claude does, but it will eventually. I I'm pretty sure it does. You know how like Crow hooks, like the UI will signal when you need to like review a permission or something like that. It's not so great in that respect, but I mean, everything else works fine. It does workspace handoff fine.
+
+
+especially with the branched version of Crow that's web-based. The front end is completely decoupled from the sort of backend now. So yeah, I haven't found any issues. It works just fine. In fact, it works fine with either Codex or OpenCode as well. But yeah, the CLI works great. You just install, I think it's brew install cursor.
+
+
+Dustin Hilgaertner (04:36.621)
+Mm-hmm.
+
+
+Danny Gershman (04:57.743)
+which is weird because it used to be a VS Code plugin or a VS Code fork or whatever it was. But yeah, it's just like working in any of the other CLIs.
+
+
+Dustin Hilgaertner (05:04.663)
+Yeah.
+
+
+Dustin Hilgaertner (05:09.933)
+So I haven't got a chance to check out Grok 4.5. I let my subscription lapse some time ago when Grok started falling behind, but they've really leaped all the way back from third tier to probably top of the second tier. I don't know if you'd consider it first tier on the level of 5.6 and Fable, but...
+
+
+Danny Gershman (05:31.343)
+Mm-hmm.
+
+
+Dustin Hilgaertner (05:40.046)
+it's definitely kind of opus 4.8 quality. It seems like is the consensus on the web right now is that somewhere in the ballpark of that. and I think it's like anywhere from one fifth the price to one half the price, depending on. You know what category of pricing you fall into on Grok. think that if you're less than 200 K context, it's like five times less expensive and then it
+
+
+Danny Gershman (05:50.467)
+Mm-hmm.
+
+
+Dustin Hilgaertner (06:09.453)
+gets to like two times less expensive or something like that by the time you're above that. But all in all, it's much less expensive and for what I've heard, it's much faster. Did you have that experience?
+
+
+Danny Gershman (06:23.888)
+Uh, I again haven't been paying much more attention to it. I probably should. I'm using it through a $20 cursor subscription, which allows me to switch between different, you know, because you could use, you can use Opus, you could use Grok four five. Uh, I was using composer until Grok four or five came out. Um, but no, I don't have like, it's more anecdotal more than anything. And what I would say is, is like, I didn't notice like.
+
+
+a huge difference in my workflow and almost forgot that I'd been using, like I'd been basically like using my $200 20 X max subscription for things I really needed for. And then I use the $20 cursor account as like, if I get close to, I was getting close to hitting my quota. Then I would now in, in crow, you could actually do agents handoff. So.
+
+
+Dustin Hilgaertner (07:08.833)
+Mm.
+
+
+Danny Gershman (07:23.332)
+What was happening is in the middle of my coding session, say on like a Thursday, I would run out of credits and I would be like, all that context is now stuck inside Claude code. And I now want to spin up a Grok session and now I need to like tell it about it. So now you could do that in Crow automatically. You just right click your session and it's agent handoff.
+
+
+Dustin Hilgaertner (07:38.187)
+Hmm.
+
+
+Danny Gershman (07:46.543)
+and you can hand off to another agent harness. But yeah, honestly, didn't notice a difference. mean, don't, yeah, like didn't notice more code reviews or more failed pipelines. And just to be fair, I don't think that the only model where I see significant difference now is with Fable 5. That's the only one where I see that it's doing an insane amount of work. But I also think Opus 48 got...
+
+
+Dustin Hilgaertner (07:47.083)
+Hmm.
+
+
+Dustin Hilgaertner (07:51.597)
+That's cool.
+
+
+Danny Gershman (08:16.27)
+worse over time. So again, it's all anecdotal. So.
+
+
+Dustin Hilgaertner (08:19.562)
+Yeah.
+
+
+Yeah, it's hard to get a beat on, you know, even whether the models move or how they move after they're released. So like you get a point in time and then it sort of trends in one direction or another. But yeah, Grok is apparently it's free now is what we were talking about. We saw a news item that's free on I think might only be on Grok build, maybe not in cursor. I'm not sure. We'll to double check that. It's cursor as well.
+
+
+Danny Gershman (08:42.03)
+Hmm.
+
+
+Danny Gershman (08:49.73)
+It is.
+
+
+Yeah, yeah, yeah, that's how I'm using it.
+
+
+Dustin Hilgaertner (08:53.645)
+Cool. Well, then more of the reason for me to check it out than if it's free.
+
+
+Danny Gershman (09:00.12)
+Well, I haven't tried to use, because if you use Cursor without a subscription, you can use it free credits for a while. I haven't tried to cancel my subscription and use Grok4.5, so I stand corrected. I am using a paid account. So like I figure why if you could get like, you know,
+
+
+Dustin Hilgaertner (09:21.133)
+Mm-hmm.
+
+
+Danny Gershman (09:26.352)
+a bottle of water for $20 and a bottle of water for free. I'd rather pay $20 for a bottle of water.
+
+
+Dustin Hilgaertner (09:33.134)
+That's true. I not the bottle of water thing. blinked. I think I've blinked that far enough, but I was saying it's true that cursor has subscriptions. I forgot about that. So, uh, so you're on the subscription. So you're not a hundred percent sure whether it's free on cursor or not. It's just cause you're using the subscription, but I know it's, it's free on Grok build, which I guess doesn't have a subscription. Um, so.
+
+
+Danny Gershman (09:38.0)
+Yeah. Yeah.
+
+
+Danny Gershman (09:44.6)
+Yes, yes, I have.
+
+
+Danny Gershman (09:52.25)
+Correct.
+
+
+Danny Gershman (09:58.16)
+Yeah, I haven't tried Grok build out and no support for Crow, but I mean, it could be added. So yeah, no, that's it.
+
+
+Dustin Hilgaertner (10:12.685)
+Cool. Yeah, I'm going to try that out probably realistically this weekend because I want to find a model that's cheaper for some projects I have on the side that are required to use API tokens.
+
+
+Danny Gershman (10:31.02)
+Mm-hmm. Cool. So yeah, this is our one anniversary episode. So I figured let's go through it. I don't know if, I guess, let me test one out and see if you could hear the audio.
+
+
+Can you hear this?
+
+
+Dustin Hilgaertner (10:53.065)
+No.
+
+
+Danny Gershman (10:54.096)
+Okay, so I have to take my headphones off.
+
+
+Danny Gershman (11:00.401)
+Okay.
+
+
+C
+
+
+Dustin Hilgaertner (11:05.133)
+You can also see our V1 of AI clipping.
+
+
+Danny Gershman (11:12.498)
+Tell me if you can hear now.
+
+
+Dustin Hilgaertner (11:17.259)
+No. I think your noise cancellation's too good.
+
+
+Danny Gershman (11:19.122)
+Okay. Yeah, we'd have to put on hold on a second.
+
+
+Dustin Hilgaertner (11:24.555)
+It's probably a checkbox within Riverside to get whatever you're sharing to have the audio flow through.
+
+
+Danny Gershman (11:31.066)
+Yeah, I don't see it. But let me switch my audio settings to
+
+
+use my
+
+
+Danny Gershman (11:46.848)
+does it not let you change your audio the mid mid meeting? hold on a second.
+
+
+Dustin Hilgaertner (11:52.685)
+you
+
+
+Dustin Hilgaertner (11:56.397)
+You may have the disconnect and reconnect.
+
+
+See.
+
+
+Danny Gershman (12:01.694)
+Yeah.
+
+
+Danny Gershman (12:05.45)
+hear me? Okay.
+
+
+Danny Gershman (12:11.274)
+So picture.
+
+
+Dustin Hilgaertner (12:17.077)
+Yeah, it's still fighting your noise cancellation. I can hear like every once in a while.
+
+
+Dustin Hilgaertner (12:32.695)
+Let me see the...
+
+
+Danny Gershman (12:33.275)
+I see. I see what I see the issue. Okay, there is a button.
+
+
+Dustin Hilgaertner (12:38.253)
+Told you. I couldn't try it myself because it made me, I'd have to steal the share from you.
+
+
+Danny Gershman (12:45.107)
+Okay.
+
+
+Dustin Hilgaertner (13:53.462)
+Wow, that's got to be a long time ago. Yeah. I was like, when was the last time I was using cursor? We were just talking about that.
+
+
+Danny Gershman (13:56.67)
+of the year ago.
+
+
+Danny Gershman (14:02.89)
+But it's interesting because I think in that episode, we were really just first discovering the idea of not throwing everything inside of ChatGPT and copying things in and out. We had just discovered, and I think it was still kind of new, the idea that your IDE could rep code when it needed to and do this chain of thought type of coding.
+
+
+or using the IDE to look at code that you only need to when you need to, rather than having the whole program. Think about how we were doing things a year ago, a little bit more than a year
+
+
+Dustin Hilgaertner (14:42.721)
+Yeah, that's back then. I remember, kind of the, set the stage, it was kind of like, some people were trying to pack all their code base into a minified package that then they could put into a large context, chat bot on the web, you know, and there was a little bit of a race to go towards large context windows back then. And then they realized that actually complete crap if it can't get
+
+
+context out of it properly. It's fun, which is funny because that's why I was a little bit skeptical when they recently have started to go back in the direction of like 1 million, 2 million contexts. It's like, yeah, I remember 1 million contexts a year or longer ago.
+
+
+Danny Gershman (15:30.431)
+Yep.
+
+
+Danny Gershman (15:38.186)
+Let's see, let's find.
+
+
+Danny Gershman (15:46.076)
+All right. Let's see.
+
+
+How do you get back to...
+
+
+Danny Gershman (16:52.042)
+What do you think? Do you still think the same way?
+
+
+Dustin Hilgaertner (16:55.799)
+I mean...
+
+
+Dustin Hilgaertner (17:00.115)
+In many ways I do, like in a sense of delegation, even more so maybe than back then, but
+
+
+You know, the planning upfront, I guess there's more nuance to that. Like, how much do you plan upfront before you start? What are the expectations that...
+
+
+Dustin Hilgaertner (17:27.937)
+Like, at what point do you approach the diminishing returns of planning?
+
+
+And then what does it look like when...
+
+
+you either try to approach the diminishing returns of planning, you still have something that makes it out the other end that's not correct. you still need an iterative agile process to some extent. And then the other side, the flip side is that you...
+
+
+do the minimum viable plan and then hyper iterate, or maybe not the minimal viable plan, but you do whatever you know at the moment and then you hyper iterate. I think probably what we find ourselves doing more of over time versus back then is we're a lot less
+
+
+Dustin Hilgaertner (18:26.061)
+Waterfall ish in terms of planning and a look and much more agile But I do I do still agree with the idea that you need to plan to some extent before you start a process There is you know context collection, you know, I don't know if I can even call it planning anymore It's more like context collection in order to make sure that you can move forward with some
+
+
+Dustin Hilgaertner (18:53.335)
+some high percentage of success.
+
+
+Danny Gershman (18:57.054)
+Yeah, I think again at the time we were the harnesses were not constructed the same way. So you kind of thought of things as, you you need to one shot it almost and get it right the first time and avoid iteration. like, you know, that was just our limited viewpoint on like what we could see these becoming.
+
+
+Dustin Hilgaertner (19:23.041)
+Well, maybe not at the time of that, of saying that, but back in the beginning, you almost had to one shot it. Otherwise you're completely screwed because the more turns you do in a coding process in the original AI, the more quickly your code base went to crap. Whereas now, you know, now you don't have to really worry about that anymore. I mean,
+
+
+Danny Gershman (19:39.742)
+Yeah.
+
+
+Danny Gershman (19:43.688)
+Yeah, you don't have to worry about that.
+
+
+Dustin Hilgaertner (19:50.271)
+Opus isn't going to turn your code base to crap without you having to make some effort at getting it to do it.
+
+
+Danny Gershman (19:56.04)
+Yeah.
+
+
+Danny Gershman (20:32.852)
+Man, I look like I was getting a lot of sleep back then. This was really before you could go on long coding tears like the dopamine hits that I get now from AI coding sessions. I looked so just like well rested and you know, no stress.
+
+
+Dustin Hilgaertner (20:37.782)
+You
+
+
+Dustin Hilgaertner (20:56.885)
+You were just an innocent young boy back then.
+
+
+Danny Gershman (20:59.164)
+Yeah, yeah.
+
+
+Danny Gershman (21:14.762)
+it's so funny.
+
+
+Dustin Hilgaertner (21:23.255)
+background agents are the next thing.
+
+
+Danny Gershman (21:25.835)
+yeah!
+
+
+I mean, back then, the the background agents was like one of the episodes that we talked about. was like a thing.
+
+
+Dustin Hilgaertner (21:38.348)
+Yeah.
+
+
+Dustin Hilgaertner (21:43.093)
+It dates us.
+
+
+Danny Gershman (21:45.695)
+Yeah.
+
+
+All right, let's sort by, let's see, oldest. Let's see, what could we talk about? Let's see.
+
+
+Danny Gershman (22:04.331)
+Here we go.
+
+
+Dustin Hilgaertner (22:50.559)
+Yep. I think that, I think that that's definitely still true.
+
+
+you know, except for a lot more of what was theory back then is in practice now, you know.
+
+
+I back then you would probably, and I think I had said it many times that you still need a human in the loop in reviews and things like that. I don't think, I don't really feel that way anymore. I think that there's...
+
+
+Dustin Hilgaertner (23:30.551)
+You know, the development cycle, the development process used to have really hard walls and, you know, there would be stringent criteria and multiple people that are responsible and accountable in order to make it through certain walls to get on the road to production. And humans would look at your lines of code, cetera.
+
+
+I don't think I, and obviously in the beginning of engineering or the beginning of AI coding, you replicated that process and tried to automate the pieces you could. But you didn't have a lot of trust for AI at first because A, it sucked and B, it was new. Now it's gotten a lot better. Now it's incredibly intelligent at coding. You know, it's certain tendencies that you can mitigate.
+
+
+And I think what I think the model that I envisioned in my head, I, you know, back then I was looking ahead. If I were to look ahead now, I would call the process and it's not really looking too far ahead because we have a lot of this process ourselves. It's clear that the process to me is much more like, filtering water with multiple degrees of materials that get finer and finer and finer down the tube.
+
+
+Danny Gershman (24:47.636)
+Mm-hmm.
+
+
+Dustin Hilgaertner (25:01.355)
+You know, so you're kind of passing the code through, you know, internal dialogue and then an external AI review. And then, you know, a sequence of repeating nets once it's in different environments. So it's like a, you know, a sieve or whatever you want to call it. or one of those crude, filters of water where you're putting in.
+
+
+layers of material that get finer and finer over time. I think that the development process has gotten wider, I think, because the planning stage and the acceptance criteria stage not only need to be beefier, but also need to extend further to the left and further to the right. Like it used to be that
+
+
+If me and you were on a telephone call talking about something, I wouldn't consider that to be the extreme left of the development process. I would consider the extreme left to be like, wrote an epic, right? But now I feel like your telephone conversations in meetings and things like that is the real true left of the planning stage. know, you know, even other things like maybe even your notes or your conversations you're having with AI personally, before you have those meetings are is all the way to the left.
+
+
+Danny Gershman (26:04.587)
+Mm-hmm.
+
+
+Danny Gershman (26:27.412)
+Yeah.
+
+
+Dustin Hilgaertner (26:27.609)
+you know, perhaps your entire career is the left of the development process, the start of it, of the left. You know, if you've built up a lifetime of experience and context and then to the right, I think that the traditional acceptance criteria flows much further to the right, like through multiple environments, perhaps that are like,
+
+
+Danny Gershman (26:36.745)
+Yeah.
+
+
+Dustin Hilgaertner (26:55.169)
+different stages of quality before you get to, know, kind of like a distill, you know, like when they say you're triple distilling your whiskey, like there might be multiple distillation processes that happen after the PR for it to get to the point that it is, you know, quote unquote, perfect for production, you know, and that might mean, you know, no compliance issues, no security issues, no bugs, no logic, you know, you know, security bugs, no logic bugs, et cetera.
+
+
+So yeah, I see the process has gotten wider. Not to say that the process will take longer, the process will be much faster, but I think the process will be longer if you were to measure it in length in terms of distance on a flow chart maybe.
+
+
+Danny Gershman (27:47.679)
+Yeah, the aperture is wider, meaning that more people can participate and there isn't like, it's like, think of it kind of like the, how Docker changed the way software engineers were able to get involved in the, like the systems engineering or not systems engineering, the deployment process and infrastructure, things like AWS APIs and then Terraform where
+
+
+you open the aperture of what a skill set can participate in. So software engineer could be an infrastructure engineer. And then you have DevSecOps, which is like, okay, now we need pipelines. It created a whole new job essentially. And so now you have the same thing. It's like a product manager can maybe not engineer a distributed system.
+
+
+because they don't understand necessarily how to architect things, but they can participate in building out a prototype, distributing, work out, like figuring out, like, you know, and like to your point, like even people who are not product managers, customers can then, not without them even realizing could be participating in the software development process. We're like the...
+
+
+the context, as you said, of a meeting or an email that they send in is actually fed into the software development life cycle.
+
+
+Dustin Hilgaertner (29:22.999)
+You know, everyone's got some context to contribute, you know, regardless of whether you're a software engineer or not, you have some piece of context of the full equation that you can contribute. Even if it's just reaffirming something that's your own experience that already knows, that is important context. So.
+
+
+I think that...
+
+
+Dustin Hilgaertner (29:51.552)
+It's like you're pushing something heavy up a hill, but there only were like one or two very special and complicated to use handholds. And the engineers would be pushing the rock up the hill and everyone else is kind of in a support role by, you know, writing up PowerPoint documents or plans, et cetera. And, but now I think that everyone can help push the load up the hill.
+
+
+in their own way. Like maybe they're not architecting something that's deep in on the software engineering side, but they might be, you know, changing a page to be more friendly in terms of copy. You know, it could just be, it could be adding feedback in or you found the bug and now finally you can make a ticket that actually has a chance of being.
+
+
+Danny Gershman (30:32.969)
+Yeah.
+
+
+Dustin Hilgaertner (30:47.243)
+worked on because you don't need to go through a game of telephone to figure out how to describe it to an engineer so they get it. So I think that everyone has context to contribute. And I think that the AI becomes the universal adapter of like contribute your context and I'll figure out how to push the rock with it. And you don't necessarily have to understand how
+
+
+Danny Gershman (31:11.016)
+Yeah.
+
+
+Dustin Hilgaertner (31:16.247)
+to code in order to get some degree of, know, so I think that at some point in the future, companies are, you know, just a number of employees all contributing to all areas of the application at once. And when they focus on one area or the other, has more to do with, with,
+
+
+you know, like just like you'd maneuver an army on the battlefield.
+
+
+Danny Gershman (31:45.355)
+So this one is interesting. I haven't seen it. But I know it was the episode where it was like episode three or four where you were the tool of the week was Claude code. So you hadn't used Claude code. You were just using cursor. So this is you for the first time using Claude code and using a CLI based coding agent.
+
+
+Danny Gershman (32:14.888)
+Okay.
+
+
+Danny Gershman (32:23.786)
+That's not it.
+
+
+Dustin Hilgaertner (32:25.334)
+You
+
+
+Danny Gershman (32:33.45)
+Wait a second. Why didn't that work?
+
+
+Danny Gershman (32:43.912)
+I think YouTube has a bug.
+
+
+Dustin Hilgaertner (32:46.893)
+Click on the picture and not on the words, because maybe the words are below the one you're supposed to click on instead of above it.
+
+
+Danny Gershman (32:57.322)
+Click on the words.
+
+
+Dustin Hilgaertner (32:59.553)
+Yeah, I guess.
+
+
+Dustin Hilgaertner (33:03.349)
+no, it flips really, it must be one of those clips that are only like a second long for some reason.
+
+
+Danny Gershman (33:09.246)
+Yeah, let me,
+
+
+Dustin Hilgaertner (33:12.461)
+As you can see, we're media publishing.
+
+
+Danny Gershman (34:00.436)
+Yeah, that was it.
+
+
+Danny Gershman (34:04.459)
+But yeah, you can see it.
+
+
+Dustin Hilgaertner (34:04.781)
+I mean, I think that's still true. mean, the reason why Cloud Code is great is because it leverages the tools well. It's got a whole bunch of features that were added, most of which are not useful, but then a few of them have been very useful, like skills have been amazing.
+
+
+know, sub-agents have been pretty useful.
+
+
+Danny Gershman (34:33.034)
+Let's watch another one.
+
+
+Danny Gershman (34:38.261)
+yeah, there's some weird bug with this. I have to reload every time. It's like not.
+
+
+Danny Gershman (34:48.201)
+Hahaha!
+
+
+man, this is great. Alright, let's try this.
+
+
+Dustin Hilgaertner (34:56.352)
+You
+
+
+Danny Gershman (35:27.122)
+And then there was one more.
+
+
+Danny Gershman (35:31.102)
+Maybe not. Yeah.
+
+
+Dustin Hilgaertner (35:34.67)
+So after that, mean, Claude became sort of the number one or the only for many people. And then I think the story after that up until now is they've slowly been caught up to by the other players in the market. I think at first they got ahead because everyone else was focused on different use, on other use cases and didn't realize that the coding use case was probably the most important one.
+
+
+Then once they realized that that's very important, they all started turning their attention to it and they caught up fairly quickly. The models have improved a lot and gotten much better at coding.
+
+
+Dustin Hilgaertner (36:23.051)
+You know, I guess the story is, that Anthropic hasn't really been able to keep an order of magnitude ahead of their competition in that regard. They're only maybe incrementally better. They're not even a generation better at this point.
+
+
+So yeah, I mean, all that's going to be great for the consumer. You know, it might not be great for anthropic investors. They would have preferred to just win out, right? But it's going to be great for consumers. And in the long run, it will probably be great for all companies because they'll have to innovate instead of just stagnating because they're too far ahead. But yeah, I mean,
+
+
+Danny Gershman (36:46.346)
+Mm-hmm.
+
+
+Danny Gershman (36:56.458)
+Okay.
+
+
+Danny Gershman (37:01.108)
+Yeah.
+
+
+Dustin Hilgaertner (37:06.699)
+Certainly, it's good for the consumer because they'll get cheaper tokens if there's a lot more competition. it seems like, you know, I may go as far as to say that I think that it's going to be incredibly difficult for someone to get an order of magnitude ahead again, because
+
+
+It's just so easy to use AI to follow behind quickly. Like you have almost like a near unlimited ability to work with AI if you, if you really kind of dial it in and, and scale it horizontally.
+
+
+Danny Gershman (37:46.409)
+Yeah.
+
+
+Danny Gershman (37:49.748)
+So these are popular videos. This is the one video that's gotten the most amount of views on YouTube.
+
+
+Danny Gershman (39:00.842)
+Yeah, that video got 2.1, 2,100 views on LinkedIn. I mean, YouTube. Yeah, I mean, who would have?
+
+
+Who would have thought?
+
+
+Dustin Hilgaertner (39:14.913)
+I wonder why it got so many views. I don't know if it's people who like SpaceX or people who don't like SpaceX. I guess why it got so many views is you could take it either as positive or negative for the company. So you had, I got both, but we got both audiences, all 2000.
+
+
+Danny Gershman (39:28.03)
+Yeah
+
+
+Danny Gershman (39:33.098)
+Well, if you look at the things that get the most amount of views, they're controversial topics like Elon Musk's Sam Altman, open-claw was real popular, anthropic lawsuit, disruption, SpaceX silence before big move, lawsuit, risky people.
+
+
+Dustin Hilgaertner (39:41.622)
+Yeah.
+
+
+Dustin Hilgaertner (39:56.471)
+Yeah.
+
+
+It's pretty, it's probably pretty telling for the audience that this is the first time that it's really kind of that we're looking at this data. Like we don't actually sit down and say, let's make more videos. Like the one that had the most views, but it's kind of telling like why social media is the way it is. Because if we were to make more videos, like the ones that get more reviews.
+
+
+Danny Gershman (40:13.258)
+Yeah.
+
+
+Danny Gershman (40:17.47)
+Yeah.
+
+
+Dustin Hilgaertner (40:22.431)
+we would have to increasingly like focus on more controversial topics like Sam Altman versus Elon Musk or SpaceX or Tesla, know, or, or, you know, we'd have to focus in on the lightning rod and, you know, draw attention, which, know, we're going to do from time to time because we, know, we want to talk about everything, but, we mostly just do the podcast to talk about what we want to talk about. And we kind of,
+
+
+Danny Gershman (40:35.082)
+Yeah.
+
+
+Danny Gershman (40:49.79)
+Yeah.
+
+
+Dustin Hilgaertner (40:50.753)
+Forget that there's anyone listening.
+
+
+Danny Gershman (40:54.186)
+Well, mean, largely, like, I don't I know for a fact that we would not have gotten as far as we have in this as quickly as we have, if it weren't for the podcast. So that being said, like, it's extremely, it forces us to, like, for example, like, would we have found Claude code as quickly as if we weren't like, okay, this week, I'm going to focus on Claude code.
+
+
+You know, this week we're going to look at AI gateways, you know, whatever have you. We're going to talk about this story that forced us to explore like, you know, a topic like, you know, AI might be used in the future to make movies. Like, why else would we look at that?
+
+
+Dustin Hilgaertner (41:45.438)
+It's good for like breadth deep research, as opposed to like, you know, going down a rabbit hole, which I always do. But the problem is, is that I got to go down a new rabbit hole every podcast, which is helpful because it forces you out of your comfort zone a little bit. It's also therapeutic in the sense of like, it's almost like a form of mindfulness and just to be talking about.
+
+
+random topics that are outside of what you might be in the weed zone on any given day.
+
+
+Danny Gershman (42:19.422)
+Yeah.
+
+
+Danny Gershman (42:23.7)
+So here's an actual.
+
+
+Danny Gershman (42:32.358)
+Let's do this one.
+
+
+Dustin Hilgaertner (43:12.373)
+You know what's funny is, is that when I said those things back then, and there's a few other things that I stumbled upon accidentally that hit like a lightning rod.
+
+
+You you get so many people who get upset. And then, you know, what's funny is, is they don't come back and say, I was wrong.
+
+
+Danny Gershman (43:41.834)
+I remember that I want like somebody on an old link where you're posting a lot of LinkedIn back then and like I want somebody to come back and be like you were right.
+
+
+Dustin Hilgaertner (43:52.972)
+Yeah, like, and you know, sometimes you have to remember that. I'm not trying to say like, I'm, I get things right all the time. But when you do get something right ahead of everybody else.
+
+
+Danny Gershman (44:01.78)
+Yeah.
+
+
+Dustin Hilgaertner (44:08.657)
+One of the reasons why you know you're on to something is because everyone comes out of the woodwork to tell you you're wrong or gets really upset about it one way or the other.
+
+
+Danny Gershman (44:18.954)
+Well, no, either that or they're afraid that you're right. They're not sure, but whatever you're saying means something to their future, to them personally. Or like an academic who spent years studying something and then you were able to figure it out in five minutes. That's threatening to them.
+
+
+Dustin Hilgaertner (44:42.891)
+I guess. think on that particular topic, it wasn't necessarily that people disagree with me. I think it's that a lot of people feel threatened by the idea that you're not going to be coding anymore. mean, by the way, we don't have a guy that lives in the elevator whose job it is to figure out how to get the elevator to your floor. We don't have an operator when you pick up the phone, you go ask.
+
+
+Danny Gershman (44:57.694)
+Yeah.
+
+
+Dustin Hilgaertner (45:10.517)
+the operator to go connect you to a person by name. They look it up in the phone book or whatever.
+
+
+God, what else? There's so many jobs and
+
+
+Danny Gershman (45:22.826)
+Well, I think there's probably very few people, like the percentage of people who write code now today than did a year ago is significantly less. And the number will continue to shrink. Does it mean that you're...
+
+
+Dustin Hilgaertner (45:32.279)
+Hmm.
+
+
+Danny Gershman (45:42.389)
+Does it mean that a coder can't become somebody that knows how to use a coding tool like Claude code or cursor? No, it doesn't. It just means that you have to accept the fate of reality that like, you're not going to go in the elevator and pull it up by a rope anymore. That you might go on the elevator and greet people or you might tell people where the elevator is. But you know,
+
+
+Dustin Hilgaertner (46:03.585)
+You
+
+
+Dustin Hilgaertner (46:08.865)
+That's not what they were doing, were they? That's terrifying if that's what they were doing. I think they were just the only, I think they were the only, they needed someone there because they needed to make sure the doors closed properly and I hope so. They weren't carrying the whole thing.
+
+
+Danny Gershman (46:14.868)
+Come on now! Come on!
+
+
+Danny Gershman (46:28.368)
+Did he give me a hand?
+
+
+Got some blisters this week. Can give me a hand? There's some gloves over there.
+
+
+Dustin Hilgaertner (46:38.422)
+man, that's terrible.
+
+
+Dustin Hilgaertner (46:46.235)
+I remember the other one. Like there used to be a job, right? They were called upper deckers or something like that or waker uppers. And they used to, you pay them and they would stand outside your house in the morning and like use a straw and shoot like pebbles or peas, dried frozen peas at your window.
+
+
+to wake you up in the morning. Yeah, I can't remember what it was called. They were like, look it up. People used to pay them and they used to come to your address in the morning when you're supposed to wake up and basically throw rocks at your window. But I think they use straws with knocker uppers.
+
+
+Danny Gershman (47:15.645)
+The and the second.
+
+
+Danny Gershman (47:31.102)
+Yeah. Knock her up.
+
+
+Danny Gershman (47:42.899)
+yeah, so the elevator operators used to press and hold a button.
+
+
+Pin boys, which were workers in bowling alleys who manually reset bowling pins. And lamp lighters, people who extinguished and and refueled city gas lamps every day.
+
+
+Dustin Hilgaertner (48:06.785)
+Now remember when these jobs or these tasks, which is probably more analogous to coding go away, it doesn't mean that like all these people, you know, disappear off the earth. No, they go into different jobs and those jobs get paid a lot more on average. If you look at the progression as productivity goes up, you know, now you don't need to light the lamps and
+
+
+and put out the lamps and light them when they were fire. Yeah, or shoot peas at a window because now you have an alarm clock. But the amount of money that you can make working in an alarm clock business, which is what wakes people up now, is far more than you could back then shooting peas at someone's window.
+
+
+Danny Gershman (48:41.501)
+shit
+
+
+Danny Gershman (48:57.578)
+Wait, do people still buy alarm clocks?
+
+
+Dustin Hilgaertner (49:01.367)
+Well, you know what I'm saying. Whatever the equivalent of that is in the market throughout the years.
+
+
+Danny Gershman (49:06.442)
+The alarm clock people were brought out by the cell phone market.
+
+
+Dustin Hilgaertner (49:11.521)
+Yeah, and the people working on cell phones are making way more than the people who working on alarm clocks.
+
+
+Danny Gershman (49:16.074)
+Well, don't you think that some people... Well, I think, I mean, maybe I'm wrong here.
+
+
+But I think the people who are the most fearful are those that are worried that they won't be able to find a job doing something else. And like, I do think it is true that some people...
+
+
+spent a lifetime doing one particular thing and may not have skills that like writing software may not be a skill that transfers to like something else. I don't know. I can't think of a parallel, but I do think that anytime anything like this happens, like even people who are cashiers, right? Your whole life you were cashier and now they replaced you with self checkout. So, okay, some people have to stand by the self checkout and teach people how to use it.
+
+
+Dustin Hilgaertner (50:02.003)
+you
+
+
+Danny Gershman (50:09.31)
+like some people who've never used it before. But you don't need one person for every self-checkout. You might need one or two. So then you have a bunch of people that only know how to be a cashier that now have to find a job. Where do they go? What do they do? They have to learn a new skill, go back to school. So I do think it does have an impact, and I do think that's where it stems from. It's a fear-based reaction that this thing I've, and the thing is is that there are people that have been writing software. I mean, I've been writing
+
+
+Dustin Hilgaertner (50:12.043)
+Mm-hmm.
+
+
+Danny Gershman (50:39.658)
+software for 30 years and IVL.
+
+
+Dustin Hilgaertner (50:42.967)
+there's two tracks, there's two tracks in every job, right? Like, it doesn't matter what job you're in, there's two tracks, right? There's one where you can
+
+
+Dustin Hilgaertner (50:56.289)
+figure out like a reoccurring skill that you do over and over and over again, right? And then you just do that every day until it's time to leave and then you leave, right? And then there's people who...
+
+
+you know, expand into other aspects of the business, right? Like, like there's a difference between a cashier that remains as a cashier their entire time and their entire experience of working for a supermarket for 10 years is that they scan things, you know, a repeatable process. as opposed to like becoming the front end manager.
+
+
+And now having to like understand how to manage the people and when they should be on their registers versus when they should start cleanup at the end of the night, or when you need to count all the tills or when you need to, you know, call for this or that, you know, all the other things that a front end manager needs to do. Right. And then from a front end manager, maybe you could become a bookkeeper where you start to count, or you could be the produce manager. And now you're there stocking the shelves and the produce section, making sure that the vehicles come in.
+
+
+Like the people who are doing the former where they're just doing a repeatable task over and over and over again, those people are going to have a harder time. There'll be other jobs if your job is automated, but you'll have a harder time because you'll have to learn a whole new task. I'm sure there's something that you could take away from the previous job, but like that's not new with AI, right? Like.
+
+
+Danny Gershman (52:42.858)
+No, no, no, of course not.
+
+
+Dustin Hilgaertner (52:43.937)
+That's, that's, if you look at the whole progression of human history, it's about eliminating those jobs, right? Like that's what the P shooter was not eliminated by AI. was eliminated by, you know, probably something even before the microchip, I'm sure replaced the P shooter. was like,
+
+
+Danny Gershman (52:50.43)
+Yeah, Yeah.
+
+
+Danny Gershman (53:03.498)
+Well yeah, mean like people who used to drive, you know, drive horse-drawn carriages, like where are they? You know, they're driving taxi cabs now.
+
+
+Dustin Hilgaertner (53:09.857)
+Yeah. Yeah.
+
+
+Now, now the other type of person who expands themselves sort of broadly across the organization learns the whole business up and down. Like those people become very valuable inside of the AI economy because they know the workflows. They understand more than just their little, put this sticker on this package. They understand why you put the stickers on the package, what the stickers do at a higher level.
+
+
+why the stickers are tracked and how they end up in the spreadsheets or what the next segment in the workflow is. Those people are going to be more important because in the beginning, they're going to be the only ones who can tell whether the AI is doing a good job, it's incremental pieces. They're going to be the ones who are designing the new aged assembly line.
+
+
+And then ultimately, those jobs maybe even get automated away. And then there's a higher level of running an entire business by yourself because you understand the unit economics and you understand this. It's just a natural progression of what's been going on throughout. It's just sped up now. It's sped up.
+
+
+Danny Gershman (54:29.898)
+Yep. Yep. Yeah. And there'll be more after it too. If there's robots that can take on more manual labor tasks than humans do and you know, there'll be a whole wave of things that are, you know, taken away from humans and it'll have to be new jobs for that. so yeah.
+
+
+Dustin Hilgaertner (54:36.577)
+Yeah, I mean...
+
+
+Dustin Hilgaertner (54:53.165)
+eventually we'll just all be influencers.
+
+
+Danny Gershman (54:59.538)
+I mean, no, just not work at all and just enjoy life. Yeah, this guy said four months ago, this is absolutely insane and dumb thing. Coding is not going to die anytime soon. Even the most enthusiastic AI bros aren't going that far. The Windows 7 vibe coding situation alone demonstrates that. I mean, I think at the time there was still
+
+
+You know, a mindset that like, no one's ever going to seriously use AI coding. And I think cloud code changed all of that. think that within the last six months, people are reevaluating. You almost don't even hear people say vibe coding anymore. It's almost not even mentioned. It's almost like that was what you called it when, you know, people were producing slop and you can still do that.
+
+
+Dustin Hilgaertner (55:46.827)
+Yeah.
+
+
+Danny Gershman (55:56.36)
+It's a lot harder to write bad code. It really is. And it's only going to get better.
+
+
+Dustin Hilgaertner (56:03.853)
+Yeah, no, I agree. It's astonishing to me that someone wrote that four months ago. I thought it was obvious. I thought you'd have to go back a year for it not to be obvious. But
+
+
+Danny Gershman (56:13.962)
+I'm going to say, what do you think now? A little rage bait.
+
+
+Dustin Hilgaertner (56:22.743)
+about them apples. Yeah, I think it's pretty common now if you're working at or with companies that are experienced in AI, it's pretty common to have engineers that have been coding for like the last 25, 30 years who haven't coded in like six months.
+
+
+Pretty common.
+
+
+Danny Gershman (56:50.91)
+I can't even tell you the last time I like opened an IDE and like looked at a line of code like it's almost like too much work to do that.
+
+
+Dustin Hilgaertner (57:03.745)
+Hahaha
+
+
+Danny Gershman (57:05.482)
+let's see, what else?
+
+
+Danny Gershman (57:13.832)
+Man, the things that... Yeah. I'm trying to find something that's not a...
+
+
+Danny Gershman (57:22.474)
+Let's see, yeah, that was a good one. Let's see, what's this one about?
+
+
+Danny Gershman (58:17.214)
+guy said, anthropic couldn't even get an Asian to run a successful bending machine.
+
+
+Dustin Hilgaertner (58:26.509)
+This guy's got his own touring test. He's like, I won't believe it until someone makes a vending machine.
+
+
+Danny Gershman (58:29.162)
+Yeah.
+
+
+It's really big, our planet. We're less than mediocrity. I mean, I think this was around the time where they came out and I guess this is like, you know, when they were, you know, what was the mythos like stuff, they were kind of hyping it and, you know, this is what caused all of the, you know, export controls to be applied, you know, natural stuff.
+
+
+Dustin Hilgaertner (59:00.961)
+Well, I think this is even this is five months ago. So this was like, this is like, just us commenting on like the latest out of Anthropic. Like this is back when they got egg on their face by saying that coding was going to be over in six months. Meanwhile, on their website, as they're saying coding is going to be over in six months, or, know, software, specifically, he said software engineering is going to be over in six months. They're hiring software engineers.
+
+
+Danny Gershman (59:10.44)
+Yeah. yeah.
+
+
+Dustin Hilgaertner (59:31.007)
+right with like a with a cliff on the equity.
+
+
+Dustin Hilgaertner (59:40.184)
+I don't know what was in their head, whether they actually believe that or not, but anybody with any sort of experience in software engineering knew that to be just comical at the time he was saying it. Even given how awesome AI is and even given I agree that it's true eventually.
+
+
+Danny Gershman (59:55.209)
+Yeah.
+
+
+Dustin Hilgaertner (01:00:05.149)
+If you know, and I think it has to do with Dario and others, be their AI researchers. don't think that their background is software engineering. And my experience, you know, no offense. Don't write me hate mail. But my experience is, that the, the AI researchers slash data scientists.
+
+
+have on average.
+
+
+You know,
+
+
+an overly high opinion of their ability to do software engineering or maybe a better way of saying it is they don't know everything that a software engineer does. They just think of it as coding. So yeah, coding is certainly solved in my opinion to the large extent, but software engineer is much more deep than coding, which is part of the reason why I was so confused by all the hate from software
+
+
+Danny Gershman (01:00:48.97)
+Mm-hmm.
+
+
+Dustin Hilgaertner (01:01:06.111)
+engineers about AI coding. It was like, don't you want to get rid of that aspect of the job? That is like the least fun part of the job, in my opinion. I mean, everyone loves to work on a problem and eventually solve it, but nobody likes to, to spend days hitting your head on the wall, trying to figure out why this code you wrote won't work. And then seemingly in some stroke of miracle, you just figure it out all at once. It ends up being something stupid. Nobody likes that.
+
+
+Nobody likes that. That hasn't happened to me once since AI came out. To me, that's awesome.
+
+
+Danny Gershman (01:01:37.311)
+Yeah.
+
+
+Danny Gershman (01:01:45.195)
+Yeah, I think the idea that by 2027, there'll be some amazing model. I I think there's truth to that, but I also think that it's that's their take on it and that there are incrementally better models coming out that, you know, do a more amazing things. I don't think that's going to stop. I don't think the evolution of AI is going to to necessarily hit a wall.
+
+
+Because like what happens in 2028? Are those models not really powerful also? Or like...
+
+
+the tooling associated with it or different types of AI that works in companion with LLMs. You know, like it's not just LLMs that we've been talking about for the last year and a half, two years, but other types of AI capability that's beyond that, that works in concert with that makes these things run even greater or cheaper or, you know.
+
+
+So, and I do agree with that in one to five years, a lot of the white color jobs will be replaced. But like you said, think new things will, new jobs will get created, new types of jobs. So.
+
+
+Dustin Hilgaertner (01:03:11.853)
+don't know if they're necessarily going to be replaced because I don't think there's going to be like this. I mean, I could be wrong, but I don't think there's going to be like this moment where like a commercial off the shelf product just comes out and leaps everyone into replacement. think it's going to be more like AI tightens the loop of progress and gives us a whole new capability of like intelligence that's not in someone's head. It's actually sitting here on a server.
+
+
+Danny Gershman (01:03:27.369)
+Yeah.
+
+
+Dustin Hilgaertner (01:03:42.24)
+All
+
+
+Dustin Hilgaertner (01:03:45.508)
+and
+
+
+Dustin Hilgaertner (01:03:49.61)
+It'll be a process to get those new resources aligned with getting work done in a variety of different white collar jobs. And I think that the people who are doing the job will transition from a coworker of that thing to a monitor of that thing, to an orchestrator of that thing. And I think that like,
+
+
+that happens over the course of years. I don't think that's going to happen all at once. But I could be wrong. Maybe someone builds a thing that accelerates through that learning process on every industry all at once. Who knows?
+
+
+Danny Gershman (01:04:35.122)
+Or I think a good example is like.
+
+
+a UI, person who designed, like a graphic designer, like that designed your website. Like now that's like very trivial to do. Maybe you still need somebody to oversee it, but companies that would typically go and contract somebody out because it was the only way that you could really accomplish it. You now can do pretty easily with, you know,
+
+
+Dustin Hilgaertner (01:04:46.657)
+and
+
+
+Danny Gershman (01:05:07.698)
+a well-crafted prompt, you know, and some guidance. So, again, I don't think there's going to be, I don't think it's a revolutionary thing. I think it's an evolutionary thing. And I do believe that there are certain jobs that are not as in much demand and that those people are, you know, forced to evolve into something else, right? Or find a different thing to go work on.
+
+
+So I do, and again, I think you're right, what you said earlier, I think that, you know, P shooters go and do something else. And it's just like human history. I don't think that Dario Amodi is saying anything other than what happens whenever there's like a groundbreaking, like when the internet came out, you know, and people started shopping online, going to stores left, and now you see malls closing. Some of the malls are turning into housing. There's more.
+
+
+malls that are more experience-based, right? Where you go in and you may not buy anything, but you're experiencing things. So, you people still go to Apple stores to touch in and see things and devices. They might still go home and buy it online, but they still go physically into a store to see the device, to touch it, to see how it works, to ask questions. So I just, yeah. So, I mean, yeah. Yeah.
+
+
+Dustin Hilgaertner (01:06:30.413)
+I don't disagree with the prediction. I just laugh at it because of the timeline mostly. But then also, feel like Anthropic talks out of both sides of their mouth on this issue all the time. It's like, on the one hand, they're exaggerating the awesomeness of it. And then on the other hand, they're exaggerating the fear around it.
+
+
+Danny Gershman (01:06:43.55)
+Yeah. Yeah.
+
+
+Dustin Hilgaertner (01:07:00.449)
+which seemed counterproductive, but I think, you know, leads into their own.
+
+
+Danny Gershman (01:07:05.684)
+Well, I think it has to do with culture. I think it's a cultural decision. And I'm not saying it's right, but I think it's part of a larger marketing vision and mission. And it may not be the right one, but aligning yourself to being, I mean, think back to like when they told the U S government that they don't want it for fully autonomous weapons systems. Like that was a cultural choice that they made that
+
+
+Dustin Hilgaertner (01:07:10.668)
+Mm-hmm.
+
+
+Dustin Hilgaertner (01:07:20.961)
+Mm-hmm.
+
+
+Danny Gershman (01:07:34.994)
+may have hurt them versus just saying nothing. So by aligning yourself with being morally correct, you might look at demographics and say, we're going to win our share of the market based off of saying these things versus other companies that have the exact same technology that aren't being morally conscious in, say, another way.
+
+
+Dustin Hilgaertner (01:08:01.454)
+To me, there's just too many contradictions. Only we are ethical and moral enough to control this AI. But at the same time, I'm going to exaggerate and lie to you about how great it is and how fearful it is. So which one is it? Can I trust you because you're the most morally capable person of controlling this AI?
+
+
+Danny Gershman (01:08:03.347)
+It could be stupidity, also.
+
+
+Yeah.
+
+
+Dustin Hilgaertner (01:08:31.369)
+If so, then why is everything you told me up until this point been like rose colored glasses or a horror movie when the reality is somewhere in the middle? you know, and honestly, I think if Anthropic had their way, then people like you or me who are outside of that bubble would not be able to work on AI at all. And only they would, which to me, I think is a recipe for losing against
+
+
+another competitor outside of the country.
+
+
+Danny Gershman (01:09:12.896)
+That's not what I wanted to do.
+
+
+Dustin Hilgaertner (01:09:16.941)
+Thank
+
+
+Dustin Hilgaertner (01:09:55.511)
+Yeah.
+
+
+Danny Gershman (01:09:58.452)
+I think it's less important now because...
+
+
+I don't know how old this is. I think it's less important. I think it was a fear before where you would be very wary about what you were building, but it's super easy to pivot. I mean, yeah, of course, if you're starting a business, if you build the wrong thing and somebody comes along and like does something similar and wins a bunch of market share.
+
+
+then yeah, I mean, you might be screwed, but you just go build something else.
+
+
+Dustin Hilgaertner (01:10:38.551)
+Well, I think the sentiment I had back then was not that you'll make a mistake and build the wrong thing. It was that, you can build things so fast that you get to the end of your thinking. And then you have to like the bottleneck is like your own ideas or your own experience, right? You might end up building features into an application over and over and over again without marrying it to the market.
+
+
+So you're much more likely to not engage with the market as early as you might. You know, mean, like usually if you worked on a prototype for six months and then launched it to the market, people would be like, oh, wow, that's very lean. But now you're doing like a year and a half of work in a couple of weeks and you're like, you're in your head, you're maybe still working on it for six months before you put it in the market. But by then it's like,
+
+
+this massive application with so many features and so many things that like the user is like, wait a second. You know what mean? Like a lot of the major products that have launched have launched very basic, like, you know, the original Google images, like didn't even have like the ability to sort it, right? It was just, search for an image and the images came up. It was literally like list images. That was it. Um, you know, the original Facebook was so basic, like if
+
+
+If you could go back in time to the day Facebook launched and you plop down the source code from today, I guarantee you everyone come in and be like, wow, this is too complicated. Why do I need all this? Right? You know, how do I use this thing? You know, you'd need to have a college course on how to use Facebook. Whereas like nobody needs a college course on how to use some of these applications because they've
+
+
+They've gone through the experience of using the product from the beginning and every feature that was added seemed at the right time for them because they had encountered the problem that the feature solves as opposed to like getting dropped in something that solves everything for you, but you've got to know why you got to use these buttons, et cetera. so I think that, I guess I'm on a tangent a little bit from that, but I think what I was trying to say back then is that,
+
+
+Danny Gershman (01:12:49.246)
+Yeah.
+
+
+Dustin Hilgaertner (01:13:02.957)
+you run out of things to build, right? If you're not going on some journey to just build like a massive application forever, you eventually should get to a point where you run out of things to build because you don't have enough information from the market. So the bottleneck at this point is engaging with the market and learning more about how off track you are in product market fit. Where is it?
+
+
+Danny Gershman (01:13:29.672)
+Yeah, exactly.
+
+
+Dustin Hilgaertner (01:13:31.349)
+Where in the past, like you probably had like so much feedback from clients and a backlog that's so long that you had to prioritize which clients or which potential clients are more important than these ones. And then you got to do a backlog and we need to hit it by Q2 because that's when their budget comes through. And, you know, I feel like a lot of that, those concerns where the development is the long piece and what you want to do in the backlog of things to work on was far longer. You never get to it all. I think it's been reversed.
+
+
+I think now you can drain the entire backlog of everything you want to do.
+
+
+If you're not, if you're not also ramping up the feedback loops, the folks on the product side. So I don't think that those positions are going to disappear because of AI. think that if anything, there's going to be more of those positions because you're going to need to feed this beast that just wipes out new, new features overnight.
+
+
+Danny Gershman (01:14:31.604)
+You know what's missing? You know, I just had a thought. Like all these amazing AI coding tools, all they've done is taken the engineering process and made it so simple that you don't have to worry about the coding part. But the part where it doesn't, it hasn't addressed is how do I take my
+
+
+product and test it against a market. Like there needs to be like that area of like from idea to monetization or to let's say you're not monetizing. Let's say from idea to mission, right? How do you get your application into the hands of a user? That part of the whole software development life cycle
+
+
+and getting customer feedback is not, it's not fully integrated and like still as a builder, somebody that has an idea, you're still like left to kind of fend for yourself. There's so much noise and so many ways in which to get somebody interested. Like there's got to be an evolutionary change here where, you know,
+
+
+somebody has something that can solve somebody's problem and they can be made aware of it and get it to that person and get feedback about it and incorporate that into the software development life cycle.
+
+
+Dustin Hilgaertner (01:16:10.317)
+I think there's some standards that are missing. think some of them may be like there's options now for standards, but they haven't been completely adopted. think MCP is probably one of those standards that's been the most adopted. like, there's still a lot of like, humans have to do this in a development cycle. You know, whether it be like, for instance, if you want to use like,
+
+
+If you want to put in place some form of metrics or open telemetry, you're still going to need to set up whatever it is. Your APM solution, like New Relic, you might have to set up, or you might have to set up Grafana, or you might have to set up Post Hog, or something like that. And you inevitably get to the part where the AI is like, OK, you're going to have to go do that for me.
+
+
+And I think that in the future, and it will take some time to get there in order for you to be part of this new development stack, to be part of that as a subsystem, your service or your product is going to have to be available to an agent to do beginning to end, like the sign up, everything, right?
+
+
+Danny Gershman (01:17:38.891)
+Well, I'm thinking even further than this. I'm thinking like, why are like this like way of selling requires you to do like cold calling and like get on an airplane and shake someone's hand and know somebody that knows somebody. And to me, there's got to be a better way for somebody. Yeah, I get the whole deployment to production and metering. I'm talking about actually
+
+
+turning, like there's somebody out in a nonprofit organization that needs the tool. They don't know it exists. And now how do the dots connect between my great widget and getting it to that person and how do they find me? And like, why does it have to be the specialized person that can only like wave their magic wand and make it happen? Like there's gotta be a better way of, I know there's certain companies that have like,
+
+
+you know, base 44, they'll market your app for you. It's a vertically integrated solution. Um, but yeah, I mean, stuff like that seems like there should be, should be, I mean, you should be able to discover a product via MCP where you are trying to do something and it's like, this tool exists. I can go pay for it.
+
+
+Dustin Hilgaertner (01:18:55.627)
+Yeah, there it's.
+
+
+Dustin Hilgaertner (01:19:01.325)
+It's almost like there needs to be like an amazon.com for pieces of a developments, uh, an application and services of an application that agents can browse themselves, has enough information for them to make good choices. And then it has like a packaging that allows an agent to sign up, et cetera. Like it's going to break down a lot of things because like typically the way you'd sign up is they want your email address.
+
+
+And then they want to confirm your email address to make sure they really have something that they can market to in the future. But I think all that goes away at some point. Like, why am I going to see marketing? Why do you really need my IP address or my, email address? you know, why do I need to verify my email address? Like there needs to be a new concept for like, Hey, I told an agent to do something. It decided to use your product. it might ask me whether I want to pay for it.
+
+
+Danny Gershman (01:19:38.526)
+Yeah.
+
+
+Dustin Hilgaertner (01:19:59.51)
+And I want the agent to be able to do that end to end. If you're going to ask me for an email address that I have to verify and I got to put on my credit card details in some sort of form on your website, that's at some point going to be a bridge too far for you. You're going to be like, I don't want to do that. You know,
+
+
+Danny Gershman (01:20:11.05)
+Yeah. Yeah. Yeah. And the agents can evaluate if there's multiple players in the marketplace, the agents can do that evaluation and decide maybe there's a human in the loop somewhere. But like if there's seven or eight different competitors, let the agent decide which is the best one that's going to solve my problem right now. Let me go and evaluate the API calls, the MCP calls. Let me go and run through the trials of using it.
+
+
+Dustin Hilgaertner (01:20:34.561)
+Mm.
+
+
+Danny Gershman (01:20:41.14)
+don't non-paid version, you know, it can figure out within a day or two, like that it works or not, and it's gonna solve whatever problem. And if it hits a bottleneck, it can leave and go and try some other product. Like, yeah, to me, that should be how, you know, you, that's the, I think that's the biggest gap in the next place where AI needs to kind of evolve in how people.
+
+
+Dustin Hilgaertner (01:20:51.597)
+Mm-hmm.
+
+
+Danny Gershman (01:21:09.298)
+sell and buy.
+
+
+Dustin Hilgaertner (01:21:12.993)
+Yeah, it's definitely something that's necessary because if you truly want to get rid of every human in the process and have it be a self improving flywheel, you got to realize that like the current state of software engineering is, that the tickets are not, they're not ready for an agent. Even in their, even in the best tickets, they all contain like little spikes or research projects that the engineer's got to go in, build versus buy.
+
+
+analysis across a number of different products. It's not something an agent always gets to that and then hands it off to you and you have to go do that part. And that's the part that
+
+
+has to be solved, I think, comprehensively.
+
+
+Danny Gershman (01:21:57.96)
+Yeah.
+
+
+Yeah, for sure. And I wonder if, since we talked about the most popular videos, that then those also become more popular.
+
+
+I don't know.
+
+
+Dustin Hilgaertner (01:22:11.309)
+We might have figured out a flywheel.
+
+
+Danny Gershman (01:22:13.61)
+Anyway, everybody, thanks for joining us and congratulations, Dustin, on one year before the commit. I didn't think we'd make it to a year and here's to year two. Take care, everyone.
+
+
+Dustin Hilgaertner (01:22:29.387)
+Nice. Take care.

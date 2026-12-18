@@ -1,0 +1,1178 @@
+Danny Gershman (00:37.634)
+Welcome everybody to Before the Commit, episode 36. We're gonna be talking about the SDLC. What does that mean? The software development lifecycle. With me as usual, I have my friend Dustin Hillgartner. Hey Dustin, how's it going?
+
+
+Dustin Hilgaertner (00:55.162)
+Hey hey.
+
+
+Danny Gershman (00:57.27)
+Yeah, so it's been a minute, you know. We've been busy you know, working on our startup, and I guess things have calmed down a little bit. Or maybe we're just missing the the therapy of doing this. I definitely missed it for sure. so yeah, before we get into it, last week there was I mean it's not the first thing, but
+
+
+Dustin Hilgaertner (01:18.179)
+Mm-hmm.
+
+
+Danny Gershman (01:26.105)
+There was this worm that was discovered. it's called Al Halud, a new strain of the Shah Halud worm. essentially it's like an NPM worm that steals developer credentials. I mean the gist of it is that it attacks the agent. It doesn't attack the developer.
+
+
+Dustin Hilgaertner (01:38.33)
+Hmm.
+
+
+Danny Gershman (01:51.533)
+So, like traditional SDLC attacks might have gone after the developer, versus this new type of attack, which goes after, you know, what's actually writing the code, which is these days not the human, it's the agent. So it makes sense why you wouldn't bother. Maybe you'd still co try to coerce a human into doing something. I say all that to say that
+
+
+Dustin Hilgaertner (01:51.663)
+Yeah.
+
+
+Dustin Hilgaertner (02:06.65)
+Yeah.
+
+
+Danny Gershman (02:20.855)
+You know, the way we build software, you know, looking back at the history of of software development, it's an assembly line. You know, you have these various stages of building software. You know, somebody plans, then a person writes, then there's a review, then you ship it. And now an agent can do a lot of these steps, arguably all of them, and I'm sure we'll we'll get into each bit of that.
+
+
+but the question is, is what what does the human then need to do? Where does the human sit in any of it? and if you want to build software faster and outpace your competitors, whether they be adversaries or just competitors in your industry, or deliver capabilities to customers, you want to reduce friction in as many ways as possible. So
+
+
+Dustin Hilgaertner (03:00.262)
+Okay.
+
+
+Danny Gershman (03:16.035)
+When you think about like other industries and how they have evolved over time, I'm just gonna give an example. So I live in New Jersey and there's a there's this bridge called the North Portal Bridge, and it carries Amtrak trains and New Jersey transit trains. It's kind of like the first kind of main river, it crosses the Hackensack River.
+
+
+Dustin Hilgaertner (03:34.394)
+.
+
+
+Danny Gershman (03:41.439)
+as you come out of the the out of New York City or going into New York City, it's the last main thing. But anyway, this bridge is 110 years old and it's a swing bridge. And like one out of every ten times the bridge gets stuck. So anyway, they built a new bridge that's l a lot higher over the over the water so that you don't need to worry about it opening. And so anyway, the bridge is done now. But what's interesting about the bridge is that they didn't build the bridge there.
+
+
+Dustin Hilgaertner (03:55.666)
+Yeah.
+
+
+Yeah.
+
+
+Danny Gershman (04:10.273)
+Or most of the bridge there, a lot of the pieces of the bridge were fabricated off site. Even the arches themselves, there's these three beautiful arches, they're steel-made arches. They actually built the arches in Albany and floated them down a barge. and then the the people who installed the the arches knew nothing about the arches themselves. They knew nothing about the construction of them. They just installed them. And
+
+
+Dustin Hilgaertner (04:35.29)
+Yeah.
+
+
+Danny Gershman (04:38.115)
+Cars, cars. I'm sure you know a lot about Tesla and how cars are built. And humans do very little on the assembly line of Tesla. They're really there for the exception conditions. I'm sure you know a lot more about that. Self-driving cars. You know, people are not driving cars. They're actually finding that it's safer for humans to not drive cars. I actually saw a data point that said that
+
+
+Dustin Hilgaertner (04:48.342)
+and
+
+
+Danny Gershman (05:02.217)
+software written by agents is actually like a percentage less vulnerable than humans because of humans' inability to exhaustively find security flaws. so anyway, software's next, right? people need to move one or two floors up from typing code to approving decisions. And so yeah, so
+
+
+Dustin Hilgaertner (05:14.981)
+Mm.
+
+
+Yeah.
+
+
+Danny Gershman (05:30.496)
+I mean it really plays into everything we've been talking about, like before the commit, like moving everything to before the commit, right? So so yeah, there's a lot of analogies for 60 seconds.
+
+
+Dustin Hilgaertner (05:41.688)
+I'm surprised by that statistic about being more secure or you're saying less bugs or something like that.
+
+
+Danny Gershman (05:46.379)
+Yeah, so yeah, just to quote it specifically, the numbers come from a University of Calgary paper on the security of agentic pull requests in GitHub, an empirical study by this group of people. They compared 21,000 approximately agent PRs with 8,000 human PRs. 11.5% of the agent PRs had vulnerability versus 12.8 of the human ones.
+
+
+Dustin Hilgaertner (05:50.586)
+Mm-hmm.
+
+
+Dustin Hilgaertner (06:15.77)
+I think I had a podcast, we had a podcast about this when I talked about Tesla back in the day and I was talking about, I got a lot of heat for it by the way, because it was like kind of early on. Now you get less heat with this kind of opinion. But I said, have you ever looked at human drivers? Like if you've been in an Uber before and just watched a human driver drive, often they'll be going over the line and you know, it's, you know.
+
+
+Danny Gershman (06:25.901)
+Yeah.
+
+
+Dustin Hilgaertner (06:41.56)
+I think there's a lot of hubris about how good humans are at things. People like to imagine that they're incredibly smart and consistent and reliable and everything, but we've all met people that aren't those things. And I think probably everybody is those things to some degree or not those things to some degree at some point in their life. And also, you're not always at your best, whereas the AI is more consistent, et cetera.
+
+
+Danny Gershman (07:11.551)
+Mm-hmm.
+
+
+Dustin Hilgaertner (07:12.09)
+With that being said, the AI is very much like a human where it's not deterministic, where you can just set it and forget it. And as long as the inputs haven't changed, it'll be good. It requires the same kind of defense and depth that a human requires. And that's why we have companies. Companies, if you think about it, a company is really just the idea of trying to get
+
+
+better quality and more efficiency out of a single human by creating a company, which is like a defense and death. People check, there's hierarchy. Typically in a company, you're not all completely un-overlapped. People overlap with each other so that they can check each other's work. You go through probably four or five people look at a deal before you sign it, things like that.
+
+
+People, engineers are reviewing each other's code, et cetera. So the same applies to AI. The crazy thing for me is, I was looking at Opus 4.8, that was seven months ago. Like I feel like Opus 4.8 was an order of magnitude worse than Opus 5.5. And then now you have Astra 6.3, which I feel like is an order of magnitude better than Opus 5.5. In seven months,
+
+
+You've had the equivalent of like four, three generations of models. That's like having three generations of playstations in seven months. It's incredible how fast this is moving. It's almost hard. You know, it is hard to keep up with, honestly. so with that being said, I remember back in the beginning of this podcast, we were talking about like a human should always be looking at it, the lines of code before it goes into production.
+
+
+Danny Gershman (08:54.797)
+Mm-hmm.
+
+
+Dustin Hilgaertner (09:07.128)
+I look back at that podcast now and I'm like, that's not the way it is anymore, right? Now we're already to the point where you're having sampling done by humans and creating sort of a judge out of an LLM and creating evals and then judging the evals over time. Like we've come up with processes that allow us to feel secure with not a human looking at everything. And we didn't do that because we want to get rid of humans.
+
+
+Danny Gershman (09:10.936)
+Mm-hmm.
+
+
+Dustin Hilgaertner (09:33.134)
+We got, we, did that because humans are the bottleneck. Anytime you start creating these factories, which people have started, which is funny. We've worked in software factories within the DOD for quite some time before AI. And now suddenly everyone's talking about software factories. It's such a strange thing, but these factories require gates in order to keep the quality high.
+
+
+Danny Gershman (09:43.234)
+Yeah, it is funny.
+
+
+Danny Gershman (09:50.456)
+Yeah.
+
+
+Danny Gershman (09:57.516)
+Right.
+
+
+Dustin Hilgaertner (09:58.776)
+And those gates are where humans get involved. And you want those gates because you have to create the idea of exceptions to create eval criteria so you can get it more aligned with what you want to do. But at the same time,
+
+
+Danny Gershman (10:09.208)
+Well let's talk a little bit about let's talk a little bit about evals. Like what does that mean?
+
+
+Dustin Hilgaertner (10:15.406)
+Well, essentially what an eval is, is a way of creating a little test that you can use to evaluate whether the AI is getting better or worse. you know, evals are used in the training of AI. can, you can think of like even reinforcement learning as kind of a semi eval, like a eval type process.
+
+
+But what I'm talking about specifically is on the inference side, when you're dealing with workflows and agents, how do you determine that, let's say this LandGraph workflow that you created is better than the release candidate that's about to come out? How do know that one workflow in the AI world is better than another or one prompt is better than another?
+
+
+Danny Gershman (11:04.418)
+What is what is what is your rubric for deciding that? Like when you're judging whether or not A or B or C is a better version, like what is the rubric for deciding that?
+
+
+Dustin Hilgaertner (11:14.97)
+Well, I think that you come up with deterministic rubrics if you can. But in many cases, the rubric is human intervention. So, like a good example would be Tesla. How did Tesla get to where they are? Like how did they go from like five minutes of full self-driving when I first bought it? I would turn it off immediately because it would make some mistake or go too slow or whatever.
+
+
+to now where I think I'm at like 99 % full self-driving, like I back it into my driveway. and quite frankly, as soon as they come out with backing it into my driveway, I are backing it into my garage. will never drive again.
+
+
+The way it got there was that Tesla had created a flywheel with evals. So at first, nobody used full self-driving, everyone drove the car manually. And therefore the AI was treating everything that the human did as being what should be done. And the input was the four cameras fused together in like probably a Brady Bunch image.
+
+
+Danny Gershman (12:21.73)
+Mm-hmm.
+
+
+Dustin Hilgaertner (12:31.866)
+60 frames per second plus probably your GPS, locate your GPS settings so that it knew where you were going. So given that you're going to this location and what the, where you are currently and you know, the eight cameras in a Brady Bunch image, 60 frames per second, what input did the human do? that, you know, 35 % down on the pedal, you know.
+
+
+20 degrees to the right on the steering wheel, 60 frames per second. What was the car control input at the time that we were at this location with the GPS location that we're going to and the eight cameras seeing this at this 1.6 of a second? What did the human do? And that just created a whole ton of data.
+
+
+Danny Gershman (13:06.829)
+Mm-hmm.
+
+
+Dustin Hilgaertner (13:26.69)
+And that data you can then use to develop a model that mimics what the human would do in that perspective. Now you move to the next stage where the car is starting to drive itself, humans are letting it drive itself, but then it does something wrong and the human takes over for the car. That becomes like an intervention that Tesla can then say, okay, that can be part of our golden set of evals, which then we take another model.
+
+
+and have it match that golden set of evals in terms of score. Like if the human scored this driving this much, we get a model that approximates what the human score would do with those golden set. And then you can run it in shadow mode because remember every Tesla has two neural networks. So one is driving the car and the other one is running a release candidate. That release candidate that they think might be better than the other neural network is running in shadow mode and using the golden set eval judger is
+
+
+Danny Gershman (14:21.09)
+Mm-hmm.
+
+
+Danny Gershman (14:24.943)
+Mm-hmm.
+
+
+Dustin Hilgaertner (14:26.07)
+is determining who was better, the one that's driving or the one that's second guessing the driver, right? And that.
+
+
+Danny Gershman (14:30.872)
+So essentially it's doing A B testing live, not actually running the B test, but simulation of the B.
+
+
+Dustin Hilgaertner (14:33.92)
+Exactly. Yeah. Engineers will understand this as A-B testing and sort of like a Facebook data-driven methodology, where, you you've probably read books in the past about how Facebook wouldn't even change the color of a button without having an A-B test and data-driven. It's the same thing applied to models in AI. So anyway, you asked me a question and I forgot what we talking about before, so.
+
+
+Danny Gershman (14:41.976)
+Canaries
+
+
+Danny Gershman (14:50.029)
+Yeah. Yep. Yep. Canaries and stuff like that. Yep.
+
+
+Danny Gershman (15:02.305)
+Yeah, we were talking about what evals are and then you know the rubric and stuff like that and we were talking about you know you know the the whole the whole purpose of the SDLC and the end-to-end and you know why AI you know how humans become the bottleneck in in the SDLC. So
+
+
+Dustin Hilgaertner (15:03.47)
+Hahaha
+
+
+Dustin Hilgaertner (15:08.122)
+Mm-hmm.
+
+
+Dustin Hilgaertner (15:16.068)
+Mm-hmm.
+
+
+Dustin Hilgaertner (15:23.994)
+So the first thing that people recognized was the fact that the first bottleneck was code reviews, right? It was the easiest bottleneck to run into because everyone got these amazing things that could code. You started coding and now you're producing more PRs. And then you have a gray beard engineer going, what the hell is all this slop and all these PRs? Because he doesn't, I'm like one quarter gray beard.
+
+
+Danny Gershman (15:43.372)
+Wait, why is his beard gray?
+
+
+Hmm.
+
+
+Could it be like a goatee? Okay. So basically somebody who's like anti AI is getting a whole bunch of like PRs and they're over well.
+
+
+Dustin Hilgaertner (15:53.53)
+Yeah, he doesn't use the products that make you look younger.
+
+
+Dustin Hilgaertner (16:04.974)
+Well, not necessarily anti AI. was just that like, now you're getting a whole bunch of PRS and you can't keep up with them. Right.
+
+
+Danny Gershman (16:12.717)
+Yeah, you're getting a volume of PRs at an unprecedented speed. And now the bottleneck is the one person, the the senior person that needs to sign off on it and cannot keep up with it. And then as soon as they review it and revise it, they get another revised PR. They can't even move on to the next one.
+
+
+Dustin Hilgaertner (16:16.356)
+Mm-hmm.
+
+
+Dustin Hilgaertner (16:22.766)
+Yeah.
+
+
+Dustin Hilgaertner (16:30.584)
+Yeah, they become like a reviewer all day to keep up with the onslaught. And so then we started developing AI code reviews and that had its own hurdles with making sure those were not letting through bugs and letting through other types of things, which hasn't completely been solved. But I think the analogy I like to use is that with AI, you want a factory assembly line.
+
+
+And you can think of that assembly line in a conceptual way as instead of from left to right, just turn it, turn it vertically and think of it like a, sieve or, know, like, how do you drink water out of the Amazon rainforest? You're going to have a cylinder with, a graduation of finer materials. And eventually at some limit of, of finer and finer materials, get.
+
+
+clean water out the other end when the water finally permeates through all those materials. That's the analogy I would use for AI. You want to create that kind of defense and depth, that type of gauntlet that the AI goes through, the product goes through so that by the end you can trust it. Go ahead.
+
+
+Danny Gershman (17:48.847)
+So let's just take a step back for a second. I think we may have missed a step here. which is why, why for somebody that is listening that might not understand, why do you need to why does the software development lifecycle exist? Why do you do code reviews? Why do you sort of g have the gates to begin with? Like what is why not just write software and
+
+
+And give it to the people as they say.
+
+
+Dustin Hilgaertner (18:20.076)
+Well, I mean, I guess the ultimate answer is, that we don't have a way of doing it perfectly the first time. the, no matter who writes the software is going to make mistakes. It's going to have bugs at least in current, you know, maybe one day we have super intelligence that doesn't make those mistakes. but any, any human software engineer is going to make mistakes. I think at some point, Microsoft in their hay day had
+
+
+had got it down to like every four lines of code has a bug in it on average. So, so they, their theory back then was reduced. The amount of lines of code was the only way to get rid of bugs was to have simplified the software, which it rings true in a lot of ways. But, the only way to make sure that you weren't shipping all these bugs and many of those bugs are security holes that put your customers in danger. The only way to ensure that you were, shipping a product that
+
+
+Danny Gershman (18:52.771)
+Yeah, yeah, yeah, yeah.
+
+
+Dustin Hilgaertner (19:19.812)
+wouldn't just blow up in customer spaces is that you have to have a process that would, you know, produce quality at the end. You can think of it as like if you had a factory with an assembly line producing a type of food or, you know, potato chip, you at some point in the process are going to want someone to taste the potato chips over time to make sure that they're not getting worse or they're not. You probably have something that's looking at the potatoes to see which ones have
+
+
+Danny Gershman (19:44.046)
+Mm-hmm.
+
+
+Dustin Hilgaertner (19:48.794)
+know, rot in them and flipping them out of the assembly line.
+
+
+Danny Gershman (19:52.879)
+So essentially the S DLC is a a mechanism for quality control, like akin to like you said, food, right? And quality control has it could be bugs, it could be security issues, it could be compliance or regulatory pro things.
+
+
+Dustin Hilgaertner (20:03.514)
+Mm-hmm.
+
+
+Dustin Hilgaertner (20:07.492)
+For the same reason that all that industrial machinery works to keep the quality of the factory up, that doesn't disappear when you go into the digital world. You just need digital versions of them.
+
+
+Danny Gershman (20:16.216)
+Gotcha. Okay, cool. So keep going.
+
+
+Dustin Hilgaertner (20:19.982)
+So.
+
+
+leave off. anyway, mean, when you're the software development lifecycle exists for that way. When humans ran it, they had kind of like a loose Lucy goosey way of doing it. We, you know, we call it agile and we have DevSecOps and we have pipelines.
+
+
+Danny Gershman (20:44.185)
+Fun f funny thing about Agile, right? When you go and look, Agile manifesto was created in a ski lodge in Utah in 2001. And you know what the manifesto says? Is that we value humans over tools and processes. So okay, keep going. Yes.
+
+
+Dustin Hilgaertner (20:47.716)
+Mm-hmm.
+
+
+Dustin Hilgaertner (20:55.224)
+Mm.
+
+
+Dustin Hilgaertner (21:03.48)
+Yeah. Well, then maybe this is the anti-agile manifesto where we're starting to prefer the AI tools. But in many ways,
+
+
+Danny Gershman (21:15.682)
+We've we value agents over humans.
+
+
+Dustin Hilgaertner (21:25.262)
+The humans are still the important part of the factory. They are still the essential part of the factory because the only way that you know that the factory is producing quality is because you have human taste testers at the moment. you know, you know, you know, fast forward seven months from now and maybe it's different. You know, we're going to have to re-keep on doing this podcast to talk about the evolution of the STLC.
+
+
+Danny Gershman (21:50.657)
+Yeah.
+
+
+Dustin Hilgaertner (21:52.826)
+But like I said, in the beginning, when we first had this podcast, we were saying, if you ship code into production without a human looking at it, you are putting your customers at risk. You are doing something that is borderline negligent. Now this is back in the day when you could hardly keep cloud, in fact, cloud code didn't even exist. You could hardly keep cursor and things like that on task for like 10 minutes without it going off from la la land and creating features you didn't even ask for.
+
+
+Now it's a completely different picture. These agents are incredibly smart. They're very good at working for long periods of time and following your intent. There's certainly a learning curve. It's still, you have to be a software engineer to get probably the best out of it. Although sometimes I see non-software engineers pick it up as well. But they've gotten much better at staying on task and understanding intent and thinking, thinking through all the
+
+
+edge cases and things like that. And then when you start to build a company out of them, meaning you have one coding, you have one coming up with the tickets, you have one verifying, you have one doing code reviews and et cetera, when you build sort of an AI company out of these things, you can approach qualities that in my opinion are better than humans. And that's why I was surprised by that statistic because I was like, back in the beginning, that statistic I would definitely think was untrue. But now I believe
+
+
+Danny Gershman (23:11.02)
+Mm-hmm, mm-hmm.
+
+
+Dustin Hilgaertner (23:19.288)
+that statistic is true for the people who are the most mature in AI software development lifecycle. I still think that the vast majority of people who are using AI are probably producing things that have security holes in them or vibe coding to some extent. But I think that like the pendulum is swinging more in the direction of AI code being better.
+
+
+Danny Gershman (23:25.027)
+Mm-hmm.
+
+
+Mm-hmm.
+
+
+Danny Gershman (23:37.09)
+Mm-hmm, mm-hmm.
+
+
+Danny Gershman (23:49.463)
+Yeah, I mean to your point about the long tail of it, if if like things keep going the way they're going, like it's only going to get better. Like humans aren't going to get better at code reviewing. Like they're just not. So like a machine that's trained to do code reviewing and has evals running on it will inherently get better.
+
+
+Dustin Hilgaertner (23:49.518)
+He did.
+
+
+Dustin Hilgaertner (24:10.072)
+At this point, if you're sleeping on AI and you think it's going to go back in the direction of human development, then you must think that there's a plateau. Even if there's a plateau, think human development is over, but there's going be a downturn or some sort of huge negative that comes out of it. Like, know, Skynet and Terminators, in which case, okay, we're going back to human coding. But the most likely scenario based on the trend is that humans are being removed more and more from the SDLC process.
+
+
+Danny Gershman (24:17.364)
+Yeah.
+
+
+Danny Gershman (24:23.15)
+Yeah.
+
+
+Dustin Hilgaertner (24:39.894)
+And as this AI permeates into other industries, human, that same analogy will happen in every industry. Right. and does that mean that humans are completely out of the picture? No. Like I said, they are the factory workers. They are the assembly line. When you go into a Tesla factory, you still have humans there that are making sure that, the assembly line doesn't get jammed up that are taking quality tests, you know,
+
+
+probably doing millimit measurements and watching the measurements on the different materials being fabricated to make sure they're within the bounds of what they consider quality. And then more importantly, when they find something that isn't high quality, how do you fix it? It requires somebody with a knowledge of that system and they have to have a systematic approach. In the Tesla factory, when a door doesn't come out the right millimeter,
+
+
+Danny Gershman (25:17.272)
+Mm-hmm.
+
+
+Dustin Hilgaertner (25:37.914)
+you know, tolerances, they don't pick up a hammer and start hitting it. They start figuring out how they can fine tune the assembly line so that it doesn't happen again. And that's this similar approach to how engineers are now what their essential quality is, is as the orchestrator of these agents. In many cases, they're still running the agents on their own machine. They're still overseeing the agents. Some companies are, moving in the direction where
+
+
+Danny Gershman (25:46.819)
+Yeah.
+
+
+Dustin Hilgaertner (26:07.736)
+the agents are completely autonomous and the humans are more of like...
+
+
+like the creative director of the game, but the agents are developing the game. Or you're the product manager of the software or the CTO of the software company and the agents are the engineers themselves. you're taking, which by the way is the reason why in many cases, middle management of software companies are picking up AI faster. It's why
+
+
+Danny Gershman (26:22.51)
+Mm-hmm.
+
+
+Dustin Hilgaertner (26:46.454)
+Anthropic is hiring CTOs, think is the top title that they hire. They're not hiring CTOs because they think that they write the best code by hand. They're hiring CTOs because they're very good at delegating at that level. And the AI is taking care of everything below that level. You need someone who understands how to get high quality out of neural networks that are orchestrated and they're not
+
+
+Danny Gershman (26:55.726)
+Mm-hmm.
+
+
+Danny Gershman (27:03.374)
+Mm.
+
+
+Danny Gershman (27:07.106)
+Mm-hmm.
+
+
+Dustin Hilgaertner (27:16.472)
+you know, the CTO is not reading the code and not, so they're already attuned to that kind of way of working. Now, something that's happened probably in the last six months or less is this idea of an outer loop now. The dots, the grokbot, the duet from Claude. It's the idea that not only do you have your AI, your TUI or your Claude code,
+
+
+Danny Gershman (27:19.03)
+Right. Mm-hmm.
+
+
+Danny Gershman (27:38.403)
+Mm-hmm.
+
+
+Dustin Hilgaertner (27:46.094)
+But now there's an outer loop of orchestrating all the Claude codes or orchestrating like a long running task that maybe goes for months or years. You know, the idea of agents waking up every day or a few times a day or, you know, on current triggers and then taking performing actions and acting like a long running loop. So there's an inner loop of development. There's an outer loop of like the software development.
+
+
+Danny Gershman (27:50.254)
+Mm-hmm.
+
+
+Dustin Hilgaertner (28:15.492)
+life cycle and keeping it on track and finding exceptions. And then the humans are elevating themselves further up the hypothetical org chart of AI and humans. So that's been pretty exciting to watch happen.
+
+
+Danny Gershman (28:32.239)
+So like let's look at the I mean there's this whole like software development lifecycle concept, you know, and you could argue that it was created by humans, for humans, so like way software is specified, then it's coded, then you might test it, like then you might commit it, then you might have more testing, then you might, you know, review it.
+
+
+Dustin Hilgaertner (29:01.348)
+Okay.
+
+
+Danny Gershman (29:01.698)
+Then you release it, then you might test it again. Like a lot of these steps are made for humans. So like it are is is the AI SDLC mirroring a process that was built for humans? Or do you collapse that? And do you fundamentally think about how software cause at the end of the day, like
+
+
+Dustin Hilgaertner (29:05.327)
+Mm-hmm.
+
+
+Danny Gershman (29:29.419)
+I don't want to be involved in the fabrication of software. Like I want a layer, like you said, where like you know I don't look at
+
+
+Dustin Hilgaertner (29:32.062)
+Yeah.
+
+
+Danny Gershman (29:39.733)
+I most days don't even look at the Tui anymore or look at Crow or anything. Is that Grok I have a chief of staff in Grokbot that talks to me and says that Crow is hung up and Crow is talking. My Crow Grokbot is talking to Crow over MCP and just alerts me when it needs my attention. And then I might just talk directly to Crow. to the chief of staff or to Crow. Or I might open Crow to see what's going on.
+
+
+Dustin Hilgaertner (29:44.538)
+Mm-hmm.
+
+
+Yeah. Mm.
+
+
+Danny Gershman (30:09.196)
+But yeah, so I think at the end of the day, like I care less about the factory. But if I'm building the factory, what would I do differently? If I if you could design the software delivery today that was never created by humans, how would you design it? Like blow up the whole thing. Imagine it doesn't exist. What would you build?
+
+
+Dustin Hilgaertner (30:27.066)
+Well, I think you're trying to hit a moving target, you know, and that moving target is moving at three generations per seven months at this point and increasing speed. like,
+
+
+Danny Gershman (30:34.764)
+Mm-hmm.
+
+
+Dustin Hilgaertner (30:47.566)
+I know that sounds like a cop out because oftentimes I'll be asked like, what would you design today? And I think what's more important than like, here's the exact recipe. I think what's important is you need to first embrace the idea that whatever you build today is going to almost be throw away in three or four months. So you need to adopt the idea that like,
+
+
+Danny Gershman (31:09.8)
+Mm-hmm. Mm-hmm.
+
+
+Dustin Hilgaertner (31:17.312)
+you need to be reinventing yourself at least as often as AI is. And that means you need to throw out your assumptions. Like the AI STLC that I had seven, let's say a year ago is radically different than what it is today. Like almost unrecognizable, right? A year ago, I spent 99 % of my time in the coding agent.
+
+
+Danny Gershman (31:19.531)
+Yeah.
+
+
+Danny Gershman (31:41.016)
+Well let me f
+
+
+Dustin Hilgaertner (31:46.97)
+Steering it making sure that it wasn't going off on some tangent and now I am hardly ever in the coding agent at all Yeah
+
+
+Danny Gershman (31:52.835)
+Well let me let
+
+
+Danny Gershman (31:56.718)
+Let me frame it another way, like pull requests. Like would you would you want pull requests? Like would you want have stand-ups? would you would you write tickets? Like, are these just human constructs that we have retrofitted the SDLC with because they existed for humans?
+
+
+Dustin Hilgaertner (32:11.243)
+Mm-hmm.
+
+
+Dustin Hilgaertner (32:19.706)
+Hmm.
+
+
+Dustin Hilgaertner (32:23.738)
+I think it would be hubris to say no. But the reality is that the dust hasn't settled, so nobody's 100 % sure what is going to stand the test of time. Which is why sometimes non-engineers discover things that engineers don't because engineers are in the box and that non-engineers come in and ask for something that's ridiculous and then get something.
+
+
+Danny Gershman (32:47.756)
+Right, right.
+
+
+Yeah. Like send it as a pull request, and they're like, I got the shit done without a pull request.
+
+
+Dustin Hilgaertner (32:55.148)
+Like the new meme of what is it? What's his name? XCY or YCX or you know what I'm talking about? you have to watch that video. There's, I, you know, I'm gonna get, I'm probably hitting a lightning rod in the internet because a lot of people probably know who he is. But I had never heard of him before. I think I had seen like the three letters before that are his tag. So I'd known of him.
+
+
+Danny Gershman (33:06.25)
+No, no, I don't. Yeah. Okay.
+
+
+Dustin Hilgaertner (33:24.27)
+but not really seen him or know what he does. And I guess he's a non-engineer and he, guess, is an influencer, podcaster, does videos, YouTuber. And he, I guess, started software developing with Claude and he's just yelling at Claude. He's like, okay, we're gonna cook. We're gonna do this. We're gonna do that. And he's like, it's pretty fun to watch. And, you know.
+
+
+Danny Gershman (33:27.211)
+Mm.
+
+
+Danny Gershman (33:48.749)
+Uh-huh.
+
+
+Dustin Hilgaertner (33:51.193)
+whether it's ironically or not, some engineers are saying, wow, this is a new type of prompt engineering. But regardless of whether you laugh or not, or think that that's a good method or not, I think that he's onto something, he's showing something, he's showing the idea that like, this is, I think what he's doing is probably closer to the future.
+
+
+Danny Gershman (33:58.446)
+Mm.
+
+
+Dustin Hilgaertner (34:20.334)
+than what a lot of people are doing. Although he's taking a hyperbolic version of
+
+
+Danny Gershman (34:24.108)
+It r it reminds me of it reminds me of Idiocracy. Do you remember that movie, the Mike Judge movie? Where he's like, change the channel, like you know, like you have the dumbest person ever, like people have no intelligence, and it's like, you know.
+
+
+Dustin Hilgaertner (34:29.082)
+Yeah.
+
+
+Hehehe... Hehehe...
+
+
+But this is, this is entertaining, right? Like when I watched the video, like I couldn't help but just laugh. It was great.
+
+
+Danny Gershman (34:45.422)
+Yeah. Well I think what you're p I think what you're I think what you're pointing to is that like people that are not used to a discipline of doing things might approach that as like, well you can't do it that way. Like that's not how it's done. This is how it's always been done. And then someone comes in and is like, Well, you've given me the power and like I can accomplish the same thing.
+
+
+Dustin Hilgaertner (34:55.93)
+Hmm.
+
+
+Dustin Hilgaertner (35:02.777)
+Mm-hmm.
+
+
+Danny Gershman (35:11.555)
+that you do without the limitations of your way of thinking and possibly discover something that you would never discover because you're inside of that like those parameters that you've been like, you know, writing software for 30 years. And like I'm willing to to try different things, but many people are just like, you know, that's not the way that you write software. Like you have to have tests and there has to be a PR. And a PR has to be a a single unit of work. And
+
+
+Dustin Hilgaertner (35:15.513)
+Yeah.
+
+
+Dustin Hilgaertner (35:27.001)
+Yeah.
+
+
+Danny Gershman (35:41.198)
+You know, and and you have to have a ticket and you know, and and and you you didn't have tests and you your code coverage broke and and none of these things necessarily like to your point, like do those things really matter in the long run? Because at the end result the at the end of the day, what you're really looking for is an outcome. You're looking for output. And yes, you want quality output, but how you get there may not be the same way that you've gotten there traditionally.
+
+
+Dustin Hilgaertner (35:48.522)
+Mm-hmm.
+
+
+Dustin Hilgaertner (36:00.922)
+Yeah, mean once again we took a lot of heat for saying things like that and we'll take a lot of heat because it's still a lightning rod but you know
+
+
+There's a difference between a programmer and a software engineer. A software engineer is a problem solver and software happens to be the way they're solving those problems. A programmer is someone who writes code. And I think there's a lot of people out there who have software engineer in their title who are really just programmers. And I'm not saying that in a disparaging way. I'm just saying that as like,
+
+
+Danny Gershman (36:37.231)
+Mm-hmm.
+
+
+Dustin Hilgaertner (36:51.99)
+You know, some people, some people delivered the mail by a horse and some people were expert horse riders, right? When the car came out, the person who delivered the mail by horse was like, this is amazing, right? Like I can deliver the mail even faster now. Right. And the people who were, who were doing that because they loved horse riding were like, this is hard. This takes all the, the fun out of it. This takes.
+
+
+Danny Gershman (37:00.431)
+Mm-hmm.
+
+
+Danny Gershman (37:07.791)
+Mm-hmm.
+
+
+Dustin Hilgaertner (37:21.542)
+This is like, it's soulless, you know? And what's funny is this, hear the same things out of the software engineer or out of the, you know, people who write code and identify that way. For me, and I'm not saying, I'm not even saying this is good or bad. I'm not saying that those people are wrong. I'm just saying that for me personally, I got involved with software engineering because I love the idea that you could solve amazing.
+
+
+complicated problems. love the idea of automation, the idea that like you could do something once and then it would happen for you forever. So to me, AI is like almost is the completion of that journey that I was always on, right? Like to me, the automation that was deterministic, I hated that it was brittle when it would break, when things changed and you know, I'd build it once and then I'd have to maintain it over time because it would, the inputs would change over time and it, you know,
+
+
+Danny Gershman (38:03.823)
+Mm-hmm.
+
+
+Dustin Hilgaertner (38:17.722)
+than edge case but now AI is almost more well it definitely is it's like the
+
+
+It's like the automation that, that, that yeah, it's like a universal automation where it's like, if, if, if the input slightly changes, the AI just will figure it out. They'll be like, who cares? I'll figure it out.
+
+
+Danny Gershman (38:30.029)
+It's a universal parser of of data.
+
+
+Danny Gershman (38:39.565)
+Yeah, it reminds me of a it reminds me of a project that we did in Hawaii, with a parser. But anyway, I I
+
+
+Dustin Hilgaertner (38:47.332)
+Yeah, bravo. So, but yeah, I mean, I love that. To me, it's like, you it's like you found a new material that fixes all the problems with the old material. That's the way I look at it. I look at it as like, wow, I can automate and I can solve even bigger problems now. But for folks out there who really identified and love the coding and
+
+
+Danny Gershman (38:54.889)
+huh.
+
+
+Danny Gershman (39:01.645)
+Mm-hmm. Mm-hmm.
+
+
+Dustin Hilgaertner (39:19.13)
+felt like that was somehow linked to their identity in some way. can understand why that is distressing to them. Now, what I would say to them in response, which may or may not be something that they care about, I would say the future is that you can solve even bigger problems now. You can solve 10 problems at the same time as opposed to focusing on one. Now, I don't know if that's something that
+
+
+they care about or not, but that's at least what I love about it.
+
+
+Danny Gershman (39:53.284)
+Mm-hmm.
+
+
+Danny Gershman (40:01.519)
+When we think about
+
+
+Danny Gershman (40:08.077)
+Like testing. So like I think that's a big thing that we're focused on right now is you know, you have this like you know, you have the c the agents that are coding, you have the agents that are code reviewing, you might have agents writing specs, turning specs into epics, epics into tickets, agents writing code, agents writing tests, pipelines that run, agents that review code.
+
+
+Dustin Hilgaertner (40:14.074)
+Mm-hmm.
+
+
+Dustin Hilgaertner (40:23.514)
+you
+
+
+Danny Gershman (40:37.004)
+Agents that take that code and then refine it based off the review. And even reviews have multiple angles. You could do a security review, blah blah blah. You could do a compliance review. And then the code gets merged and gets deployed into production. So how do you move at kind of like that same speed when you like something we were talking about the other day was like
+
+
+Dustin Hilgaertner (40:41.246)
+Mm-hmm.
+
+
+Danny Gershman (41:04.181)
+All of these sort of tests might be at a low fidelity level, and maybe some of your pre-tests might be at a high fidelity level. How do you sort of like wrangle with the high fidelity testing that's that's been traditionally done by maybe by humans or some level of automation?
+
+
+Dustin Hilgaertner (41:10.81)
+You
+
+
+Dustin Hilgaertner (41:22.49)
+Well, mean, once again, everything moves so quickly that it's like whatever I say now is probably there's million different ways, million million different ways to skin the cat here. But I think that what you want to do is probably when you write the tickets, you want to think about after it's in production from that point. So the
+
+
+Danny Gershman (41:31.853)
+Yeah, yeah, just talk about now.
+
+
+Dustin Hilgaertner (41:49.134)
+So the agent that's writing the tickets probably wants to do some of the pre-thought about like, do I verify that this works after it's deployed? Or, know, at the various stages, you want to have it pre-think about what the verification steps would be. And then when you're...
+
+
+contemplating a release, you can accumulate all those tickets that are part of the release and accumulate all the verification steps as part of a post-release verification list. And then you can have agents that are waking up and looking at that list after the release and acting like users. And then you compound that with things like feature flags and things that have already existed before AI.
+
+
+And people have done rolling releases where they roll it out to like 10 % and then 20 % or they roll it out to like the alpha users and then the people who want advanced. Well, you can think of...
+
+
+Danny Gershman (42:44.302)
+Mm-hmm. Mm-hmm. Yep. Load some kinda load some kind of load balancing, A-B testing, canary rollouts. Yep.
+
+
+Dustin Hilgaertner (42:51.436)
+Yeah. Well, you could think of it like there could be a community of agents that wake up that are like your, first 10 % that you roll it out to. Why can't you have agents in production, waking up and approximating what users are, right? Doing, what you would consider the high touch workflows that, that, that every user or a lot of users use on a daily basis, creating an account, inviting someone to it, creating a new thing, blah, blah. Doing all the things that your product does.
+
+
+Danny Gershman (43:06.935)
+Mm.
+
+
+Dustin Hilgaertner (43:21.336)
+that you would consider like the golden paths and have agents wake up and do that. And then you can roll it out to the agents first in production and they can do a further verification, the things that you couldn't test before it was in production. And then you want to evaluate that verification list, the list of things to verify about tickets after each release. And what you'll find is in the beginning and probably for, you know, it will reduce over time.
+
+
+is you want to look at what the agent can test and which things it requires a human to do. There'll be certain things that require a human, like for instance, there might be a thing you roll out for Work OS or something like that, like a vendor, a third party vendor integration, and it requires a human to go log in because they don't have an MCP or maybe the agent doesn't have that MCP yet or something like that. So you'll end up with certain verification steps that require a human to go verify it.
+
+
+Danny Gershman (43:57.551)
+Mm-hmm.
+
+
+Danny Gershman (44:06.457)
+Slack.
+
+
+Dustin Hilgaertner (44:18.424)
+And what you want to do is you want to add those to a shortlist. Like if you're wondering what the engineers are doing in this whole process, you want to hand those problems to the engineer and say, Hey, how can we make this list? A hundred percent agents can do it. Right. and then that's the kind of loops that your engine, your humans are working on are those problems. then hell, once you get a pattern with that, build an agent that does that for you and evaluates what the human needs to do or what, what tests a human.
+
+
+Danny Gershman (44:30.573)
+Right, right.
+
+
+Dustin Hilgaertner (44:46.742)
+Needs to do and turn those into things. So you want to create those types of flywheels? And You know once you build a system like this what you start to realize is is that in the future AI Developed software will be the most verified and most tested software that ever came out before no human software would ever be as good as or have at this many eyes
+
+
+Danny Gershman (44:47.703)
+Exactly. Mm-hmm.
+
+
+Danny Gershman (45:09.891)
+Yeah, good.
+
+
+No.
+
+
+Dustin Hilgaertner (45:15.698)
+intelligent eyes combing through it. Now, will there still be bugs and still be security flaws or zero days that weren't a bug when it came out, but become a bug in the future? Absolutely. But I think that AI in production will be even quicker at finding those things than humans were, right?
+
+
+Danny Gershman (45:41.242)
+What about companies that don't adopt so like I'm just thinking like if if I as an organization have a a like highly productive AI software development lifecycle, meaning like I have a better than human ability to deliver software that is high quality.
+
+
+Dustin Hilgaertner (45:58.586)
+Mm-hmm.
+
+
+Danny Gershman (46:07.297)
+and meets the needs of my customers. Well software services, whatever, whatever, whatever you're delivering your software for, right? So let's just pull that part out of it. Am I at a significant like in in this new sort of like frontier we're in? Like granted like a year from now like model providers might do this themselves. Although I I don't know that that they will be able to do all of it end to end.
+
+
+Dustin Hilgaertner (46:09.847)
+Okay.
+
+
+Mm-hmm.
+
+
+Dustin Hilgaertner (46:29.106)
+Mm-hmm.
+
+
+Danny Gershman (46:35.619)
+But let's just say that that doesn't exist right now. Like am I at a competitive advantage right now if I have the ability to deliver fast software that's w higher quality faster than my competitors?
+
+
+Dustin Hilgaertner (46:49.825)
+Yeah, of course. I think anyone who has a functioning AI SDLC is a huge advantage against their competitors because what you'll find is that prior to AI when you would go to a customer or a potential customer and they either had some sort of feedback that was negative about the product
+
+
+or if they had some sort of condition about why they weren't buying, you would have to either lick your wounds and say, we'll get them next quarter when that feature is released. Or you would have to completely foobar your current sprint and say, we got to add this to the sprint and we need to get this bug fix in. And engineers are familiar with that.
+
+
+Right. some, some are more familiar with that than others, because there's some dysfunctional companies that would do that every five seconds. And we all have war stories from that. when you have an AI SDLC and the engineers are elevated one level up and you, and these things are assembly lines. it's, it's, it's more like just feeding coal into the engine. You're just.
+
+
+When new things come in, in fact, you're probably recording your phone call, you, with AI, and then you can have AIs just say, hey, let's build the tickets off of this phone call, what we found, and let's get them into the AIS CLC. And it comes out the other end, 30 minutes later, you're retesting it. You know, so many things become like, not nos, but like, okay, we'll do that for you. Let's meet next week and we'll demo it for you. Like, it's kind of...
+
+
+Danny Gershman (48:25.881)
+Mm-hmm.
+
+
+Dustin Hilgaertner (48:34.286)
+I don't want say it's hard to lose a client, but it's like the way you would lose a client in the past was that a competitor came out with some feature that you could fast follow on. And that feature was so important that the client left or, you know, they were less money or you fucked up in some way and they, and they abandoned and they canceled.
+
+
+Danny Gershman (48:51.097)
+Mm-hmm.
+
+
+Danny Gershman (48:55.405)
+Well well your your point is it's like I think what you're saying is like the reason why SAS is dead is that like the moat around I have more money and more engineers than you doesn't act as like a way to guard me from like being ahead of you. And or like an early stage startup that is not well funded can react very quickly to the needs of a customer and possibly find, you know
+
+
+Dustin Hilgaertner (49:08.568)
+Mm-hmm.
+
+
+Danny Gershman (49:25.643)
+a customer you know like whereas like whereas in the past like a customer might look at you as like, these guys they don't you know they're not gonna be able to meet our needs. Like those those sort sort of things don't become as big of an issue as they used to.
+
+
+Dustin Hilgaertner (49:34.81)
+Mm-hmm.
+
+
+Well, SaaS companies are, I look at it as like the final boss or the final iteration, the most advanced iteration of the industrial revolution, right? And I'm stealing this from somebody that we might have to put in the byline at the end of the video. I can't remember where it's from. I watched it.
+
+
+and I lost it. But there's a, think.
+
+
+Danny Gershman (50:10.393)
+Well say it in your own way so we're not stealing it.
+
+
+Dustin Hilgaertner (50:13.292)
+I think his name was, was Eric and he did something recently, a presentation in front of an AI conference a couple of days ago or a week ago or something. And he was talking about how, you know, you should be making money with software and not from software because software is becoming cheaper and cheaper and easier to make. Right. So there will be a time in the future where, like you said, the frontier models are baked in with this AI SDLC and the outer loop is in the model and you're going even have to have Grokbot or build these verification steps.
+
+
+Danny Gershman (50:30.991)
+Mm-hmm.
+
+
+Danny Gershman (50:39.191)
+Yeah. Yeah.
+
+
+Dustin Hilgaertner (50:42.81)
+And at which point anybody who can, I, you know, probably engineers will still be better at it. think, I think sometimes I use this analogy. If I had like, let's just fast forward to the future and say, AI is so amazing. It's Aladdin's lamp. You can ask for anything you want. Who's going to build a better house? Me who knows nothing about carpentry and houses or master craftsman. The master craftsman is going to know how to ask the genie for the proper house. And I'm going to build a house.
+
+
+Danny Gershman (51:00.463)
+Sure.
+
+
+Danny Gershman (51:06.477)
+I just I'm just gonna ask for a cave.
+
+
+Dustin Hilgaertner (51:09.946)
+I know 100 % that the house I build with a genie, I'll live in it for a few, I'll be like, why did I put the laundry room here? I should have put it here, you know? But a developer is gonna understand how to build the layout of a house, because he sold thousands of houses already. Yeah. yeah. So I...
+
+
+Danny Gershman (51:13.079)
+Yeah.
+
+
+Danny Gershman (51:26.447)
+Well I'm gonna live by myself and just have one big room and everything's gonna be together. There's no need for walls.
+
+
+Context is K. We don't need walls.
+
+
+Dustin Hilgaertner (51:38.682)
+boy. I... Well, we're going. We don't need walls. So I think that like, you're never going to get away from the fact that the subject matter expert, when given a magic wand, is still going to produce a better subject matter thing than you are. So I think that software engineers will still probably be able to produce software better than most people.
+
+
+Danny Gershman (51:46.335)
+Mm.
+
+
+Dustin Hilgaertner (52:04.75)
+But the price of software will go down to almost zero because anyone could just imagine what they want and make it overnight. So I think that like you need to get in the mindset of like software is still incredibly powerful. I don't think software is going anywhere, but the idea that you're going to be able to sell software at the exorbitant prices that you could in the past, I think is over. I think that people easily are, or decide to build it themselves.
+
+
+Danny Gershman (52:16.281)
+Mm-hmm.
+
+
+Dustin Hilgaertner (52:29.016)
+And I think the models are going to get better and better and better and that the price of them building itself is going to go down over time, not go up. now, you know.
+
+
+Danny Gershman (52:38.99)
+I agree with you, but I think that future is not that close. Like, I think it's still several years away. And and I mean that to say, like, I think some people are building that, but that where it's generally available to the degree that nobody like somebody could drop in and say, I want this software that does all these things and it just gets built and it's done is is years away. But yes, I I know what you're saying.
+
+
+Dustin Hilgaertner (53:06.187)
+Yeah. But, this fellow who I thought it was pretty brilliant, he had a little slide that he showed where it had four quadrants of the Industrial Revolution. And it talked about how prior to the Industrial Revolution,
+
+
+you had custom and expensive, meaning everything you bought was custom. Like if you bought a shirt, the tailor like measure you and made your shirt for you. If you were like a peasant in the middle evil times, you probably had like one or two shirts that you could afford and you just washed them and wore them every day. and everything was expensive because it was custom made by hand. and then the industrial revolution happened and that's where we got,
+
+
+general and cheap. Meaning nothing is custom made for you anymore, but it's cheap, right? You could, it's made in a mass assembly line. We build it, generic so that everyone is getting something satisfactory to them. And then it's cheap. that's the selling point is like, can get it. cheap. and I think SAS is a version of that. It's like a generic product. It's not custom for you, right?
+
+
+It's not what you would have built if you were gonna build your CRM. But it checks all the boxes of what you need and checks a whole bunch of boxes you don't need. But because it's built for everybody and it's a volume, like you're getting it for cheap, in comparison to building it yourself. And then he had another quadrant, which was marketing. Marketing was how to make something
+
+
+Danny Gershman (54:41.615)
+Mm-hmm.
+
+
+Dustin Hilgaertner (54:59.362)
+generic expensive, right? In other words, like my bag is the same assembly line as your bag, but my branding is better than yours. So I'm selling Gucci and you're selling Under Armour. They're probably both made in the same factory, right? Or using the same techniques, but one person is able to make theirs through marketing expensive, right? And then the final quadrant was AI and AI
+
+
+Danny Gershman (55:01.699)
+Mm-hmm.
+
+
+Danny Gershman (55:10.787)
+Mm-hmm, mm-hmm. Yeah.
+
+
+Dustin Hilgaertner (55:28.086)
+is going to make everything custom and cheap. Meaning you will be able to get exactly what you want and it will be cheap. And I think that that's the world we're moving into is that everything will be custom to you and will be cheap.
+
+
+Danny Gershman (55:45.815)
+Yeah. We should do a whole episode on user interfaces.
+
+
+Dustin Hilgaertner (55:50.36)
+Yeah.
+
+
+Danny Gershman (55:51.571)
+so yeah, I mean before we close out, I I just thought it would be obviously we'll keep talking about the SDLC. There's a lot more to cover. I went back and looked at our episode a year ago. and you know, like we make like like you know, we make prognostications in these episodes about the future. So I thought it would be good to like look back on things that we said a year ago and see what held up and what didn't.
+
+
+So a year ago we talked about shadow AI and zero trust for models. And we got that right. IBM's 2026 breach report says that shadow AI was involved in 43% of security instance instance incidents, up from 20%, and those breaches cost five point three nine million on average. And now zero trust for AI agents is a mainstream conversation.
+
+
+The other one was slop and model collapse. The results are mixed on that. A thousand, one thousand government AI engineers. I was closer on that. The tech force, US Tech Force onboarded 500, half its goal.
+
+
+Dustin Hilgaertner (56:59.498)
+you
+
+
+Yeah.
+
+
+Danny Gershman (57:09.923)
+Dustin, you integrator point held up. 92% of small businesses have started using AI, but only 10% have actually integrated AI, which is actually really small. So what we miss is that the US, the real US constraint turned out to be data center politics and power, not central planning. we also talked about data centers in space.
+
+
+StarCloud 1 ran an H1 in orbit, and the company is now valued at 2.3 billion, but StarCloud 2 doesn't fly until next year. The absolute zero cooling was wrong. A vacuum doesn't cool anything for you, so you can only shed heat by radiating it. space isn't a freezer, it's a thermos.
+
+
+Dustin Hilgaertner (57:48.93)
+Yeah, the radiators.
+
+
+Dustin Hilgaertner (57:57.263)
+Yeah.
+
+
+Danny Gershman (57:58.423)
+generative AI and AI to AI attacks was dead on. URL's die call was early. OpenAI reportedly shut down the standalone Atlas browser in August. Agents attacking agents is a real now. ARS reported a flaw where one agent spread malicious prompts to other agents.
+
+
+Dustin Hilgaertner (58:07.77)
+Okay.
+
+
+Danny Gershman (58:20.621)
+Michael Burry's OpenAI and GPU depreciation. I was mostly right. And your no fraud hold held. OpenAI reports expects to return 45 billion this year. Chat GPT share slipped under 50 cent, 50%, Gemini about 28%. And yeah, that was it. So pretty interesting. We're we're mostly right when we say shit. but sometimes.
+
+
+Dustin Hilgaertner (58:38.788)
+Yeah, you flip a coin and I'll be right.
+
+
+Danny Gershman (58:48.848)
+No, we're mostly we're mostly right on on what we say. So so maybe we should be picking lottery numbers. Or asking or asking AI to pick lottery numbers and stocks.
+
+
+Dustin Hilgaertner (58:53.782)
+okay.
+
+
+Dustin Hilgaertner (58:59.314)
+Yeah. Yeah. Yeah.
+
+
+Danny Gershman (59:06.561)
+So anyway, so yeah, I mean I I think this is great. I th would love to keep chatting about the SDLC. Maybe we should pick on something more specific and and drill into it and keep going deeper on the SDLC.
+
+
+Dustin Hilgaertner (59:22.38)
+Yeah. as a final thought, just to give you an idea of something I did that was kind of funny was, or fun, was I just purchased, I went back to chat GPT. I haven't been on chat GPT in a while, but the new Astra model is amazing. And, I, I, I just said, you know what? I want to take a step back. I only want to talk to you through ADRs. and I want you to wake up every day.
+
+
+And code the next step in this game, let's say. And so every day I have this like rock bot come up and tell me about the PRs it created. And then all I do every day is I look at the PRs. I load up the game with that PR and play it a little bit. And I approve the PR or I don't approve the PR and I write an ADR if I feel like it's moving in the wrong direction. And it's like a whole engineering team that's like completely.
+
+
+Danny Gershman (59:57.08)
+Hmm.
+
+
+Dustin Hilgaertner (01:00:20.216)
+Like I don't even have to do anything with it's like creating PRs on its own, three PRs a day. And all I have to do is look at the PR, you know, my free time and say, Hey, does this look cool? Play around and render or whatever. and, and you know, it's making me an Xbox game. So we'll see how that goes. And the graphics that come out of Astra are amazing. Like.
+
+
+Danny Gershman (01:00:21.816)
+Interesting.
+
+
+Hmm.
+
+
+Danny Gershman (01:00:33.294)
+Interesting.
+
+
+Danny Gershman (01:00:38.243)
+Very cool. Awesome.
+
+
+Danny Gershman (01:00:43.129)
+What are you using for your graphics engine?
+
+
+Dustin Hilgaertner (01:00:47.45)
+Right now it's just browser-based, but I'm eventually going to go into the Xbox Developer Program and go that route. Xbox, yeah, there's a way to make the browser-based game react to the controller. And there's like a middle ground developer program.
+
+
+Danny Gershman (01:00:57.369)
+So it's using HTML and CSS basically. Okay.
+
+
+Dustin Hilgaertner (01:01:11.794)
+that doesn't require me to go through all the steps that the real deal developer program does that I'll do eventually if I feel like the game has any legs to it. but I just want, it wasn't about like making any money or making a real game. was mostly just to see if this method of, if I could take, if I could take one step back and not even like have this part-time engineering team working on something and I can just control it through ADRs and through like, you know, like, Hey, I think the game should go in this direction versus that direction.
+
+
+Danny Gershman (01:01:19.631)
+Cool.
+
+
+Danny Gershman (01:01:25.912)
+Hmm.
+
+
+Dustin Hilgaertner (01:01:40.762)
+I have some thoughts about something I might do one day as a side project that relates to that. Like an application that develops itself and a website that is kind of like the user's vote on what they want or there's some sort of like consortium that controls it and the game kind of moves on its own based on that. I thought it was a cool idea.
+
+
+Danny Gershman (01:01:45.017)
+Cool.
+
+
+Danny Gershman (01:01:57.167)
+Mm.
+
+
+Danny Gershman (01:02:02.701)
+Yeah, I actually played around with an idea like that, so I'd be curious to see where that goes.
+
+
+Cool. Well thanks everybody for joining. See you soon.
+
+
+Dustin Hilgaertner (01:02:13.882)
+Take care.
